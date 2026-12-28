@@ -24,10 +24,10 @@ async function tee(p,id){
     $('olek').textContent='';if(id)teade[id]=t;else yldviga=t;return false}
   finally{toos=false;joonista()}}
 const sonum=x=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
-  return x.keel==='ru'?`Здравствуйте! Это ваша личная ссылка в приложение RGK: ${l}\nОткройте её на телефоне и записывайте там рабочие часы каждый день. Не пересылайте ссылку другим.`:`Tere! See on sinu isiklik link RGK äppi: ${l}\nAva see telefonis ja pane oma töötunnid seal iga päev kirja. Ära saada linki teistele.`};
+  return x.keel==='en'?`Hello! This is your personal link to the RGK app: ${l}\nOpen it on your phone and fill in your working hours there every day. Do not send the link to others.`:x.keel==='ru'?`Здравствуйте! Это ваша личная ссылка в приложение RGK: ${l}\nОткройте её на телефоне и записывайте там рабочие часы каждый день. Не пересылайте ссылку другим.`:`Tere! See on sinu isiklik link RGK äppi: ${l}\nAva see telefonis ja pane oma töötunnid seal iga päev kirja. Ära saada linki teistele.`};
 // Valmis sõnum mehele, kelle tunnid on kirja panemata. Saadab Raigo ise.
 const meelde=(x,d)=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
-  return x.keel==='ru'?`Здравствуйте! В приложении RGK не записаны ваши рабочие часы${x.viimane?`, последняя запись за ${kp(x.viimane)}`:''}. Запишите их, пожалуйста, сегодня: ${l}`:`Tere! Sinu töötunnid on RGK äppi kirja panemata${x.viimane?`, viimane kirje on ${kp(x.viimane)}`:''}. Palun pane need täna kirja: ${l}`};
+  return x.keel==='en'?`Hello! Your working hours are not filled in in the RGK app${x.viimane?`, the last entry is for ${kp(x.viimane)}`:''}. Please fill them in today: ${l}`:x.keel==='ru'?`Здравствуйте! В приложении RGK не записаны ваши рабочие часы${x.viimane?`, последняя запись за ${kp(x.viimane)}`:''}. Запишите их, пожалуйста, сегодня: ${l}`:`Tere! Sinu töötunnid on RGK äppi kirja panemata${x.viimane?`, viimane kirje on ${kp(x.viimane)}`:''}. Palun pane need täna kirja: ${l}`};
 const wa=(x,s)=>`https://wa.me/${x.tel.replace(/^00/,'')}?text=${encodeURIComponent(s)}`;
 // Tähtajad: [mis, kuupäev]
 const tahtajad=x=>[['töölepingu lõpp',x.leping],['tervisekontroll',x.tervis],...(x.paberid||[]).map(k=>[k.nimi,k.kuni])].filter(k=>k[1]).sort((a,b)=>a[1]<b[1]?-1:1);

@@ -44,12 +44,36 @@ s2:'Трудовой договор',s2o:'Готовим договор по в�
 s4:'Правила рабочего дня',s4n:'Я всё прочитал(а) и понял(а)',s4t:'Прочитано',loe:'Прочитать правила',
 juhised:['Приходите вовремя. Если опаздываете или не можете прийти, сообщите нам до начала рабочего дня.','На объекте носите каску, защитную обувь и сигнальную одежду.','Приходить на работу после алкоголя или наркотиков нельзя.','Записывайте часы в это приложение каждый день. Если на объекте есть бумажный табель, подпишите его в конце месяца.','Если работать опасно, остановитесь и скажите руководителю работ. При несчастном случае звоните 112, потом нам.','По вопросам зарплаты, отпуска и выходных пишите нам, а не клиенту.'],
 s5:'Первый рабочий день',s5o:'Место, время и контакт появятся здесь, когда работа будет подтверждена.',algus:'Начало',klient:'Клиент',aadress:'Объект',ametS:'Работа',koht:'Место сбора',kontakt:'Контакт на объекте',kaasa:'Возьмите с собой документ и карту работника (töötajakaart).',rent:'Это арендная работа: ваш работодатель мы, а работой руководит клиент.',kell:'в',
-s6:'Инструктаж по безопасности на объекте',s6o:'Проводится до начала работы. Без него начинать работу нельзя. После инструктажа отметьте это здесь.',s6kes:'Кто провёл инструктаж?',s6kp:'В какой день?',s6n:'Инструктаж проведён',s6v:'Напишите имя инструктора и правильный день.'}};
+s6:'Инструктаж по безопасности на объекте',s6o:'Проводится до начала работы. Без него начинать работу нельзя. После инструктажа отметьте это здесь.',s6kes:'Кто провёл инструктаж?',s6kp:'В какой день?',s6n:'Инструктаж проведён',s6v:'Напишите имя инструктора и правильный день.'},
+en:{tunnidNupp:'Hours',pakettNupp:'Starting work',kysimus:'If you have questions, write or call:',
+paigaldaH:'Put RGK on your phone',paigaldaP:'It then opens from an icon and works without a signal too.',paigaldaN:'Install the app',
+meeleN:'Remind me in the evening',meeleP:'If your hours are not filled in on the evening of a working day, you get a notification on your phone.',meeleOn:'The reminder is on.',meeleV:'Turn off',meeleViga:'That did not work. Allow RGK notifications on your phone and try again.',
+teretulemast:'Welcome',teretulemastP:'If you are looking for work, fill in the form. If you already work with us, open the personal link we sent you.',ankeetN:'Fill in the job form',
+kasH:'We have your form',kasP:'Thank you! We will contact you when we have suitable work. If you come to work with us, your contract details, instructions and hours will open right here.',ankeetM:'Fill in the form again',
+lopp:'Your work with us has ended',loppP:'Thank you for your work! Your hours are below. If you would like to work with us again, fill in the form.',
+vana:'This link no longer works',vanaP:'Ask us for a new link.',laen:'Loading…',ootan:'There is no internet. Open the app again when you have a signal.',
+saatmisel:'Sending…',kohal:'Everything received',ootab:n=>`Waiting for signal: ${n}`,
+uus:'Add a day',muudan:'Change a day',paev:'Which day?',tana:'Today',eile:'Yesterday',muupaev:'Another day',muuobjekt:'Another site',avaMarkus:'Add a note',mis:'Were you at work?',objekt:'Site',objektP:'Name of the site or place',tunnid:'How many hours?',louna:'Is the lunch break included in the hours?',miks:'Why were you not at work?',markus:'Note',vaba:'(optional)',
+salvesta:'Save the day',salvestaM:'Save the change',teine:'Add a second site for the same day',maha:'Half an hour less',juurde:'Half an hour more',korras:'Saved.',kustutatud:'The day is deleted.',
+ek:'Previous month',jk:'Next month',h:'h',kokku:(p,h)=>`${h} hours, ${p} ${p===1?'working day':'working days'}`,tyhi:'Nothing is filled in for this month yet.',
+muuda:'Change',kustuta:'Delete',kindel:'Yes, delete',katkesta:'Keep',saadetud:'Received',saatmata:'Waiting to be sent',kinni:'Confirmed',vigane:'Not accepted, please check',lsees:'lunch included',lmaha:'lunch deducted',puudus:'Not at work',
+lukus:'This month is confirmed. If something is wrong, write to us.',
+v_paev:'Choose today or an earlier day.',v_objekt:'Write which site you worked on.',v_topelt:'This site is already filled in for this day. Change it in the list below.',v_tunnid:'Write the hours, for example 8 or 8.5.',v_palju:'The hours for this day add up to more than 24.',v_louna:'Choose one.',v_pohjus:'Choose a reason.',v_lukus:'This month is already confirmed.',
+pakettH:'Starting work',s1:'Details for the contract',s1p:'For the contract and the employment register. Only RGK Karu Grupp OÜ sees these details.',tehtudKp:'Sent',muudaAndmeid:'Send the details again',saadaAndmed:'Send the details',
+a_nimi:'First and last name as in your document',a_ik:'Estonian personal code (isikukood). If you do not have one yet, your date of birth',kleebiL:'I have a personal link',kleebiP:'Paste the link here',kleebiN:'Open',kleebiV:'This is not the right link. Copy all of it from the message.',puuduP:'Days not filled in',oo:'Put a night shift under the day it started.',ei_alga:'Hours open here on your first working day.',a_elu:'Home address',a_konto:'Bank account number (IBAN). If you do not have an account yet, leave it empty',a_epost:'Email',a_luba:'Do you have a residence permit or a visa?',a_kaart:'Do you have a construction site worker card (töötajakaart)?',a_riided:'Clothing and shoe size',a_maks:'Should we apply your tax-free allowance?',
+l_ei:'Not needed',l_luba:'Residence permit',l_viisa:'Visa',jah:'Yes',ei:'No',lubaP:'We will ask separately for photos of your residence permit or visa and a photo of your face for the card.',
+v_puudu:'Fill in your name and address and answer all the choices.',v_isikukood:'Check the personal code (11 digits) or write your date of birth like this: 12.05.1990.',v_konto:'Check the account number. It starts with country letters, for example EE.',v_vork:'It was not sent. Check your internet and try again.',
+s2:'Employment contract',s2o:'We prepare the contract with your details. We sign it before your first working day.',s2t:'Signed',s3:'Construction site worker card',s3o:'If you do not have a card, we order one for you.',s3t:'You have it',
+s4:'Working day rules',s4n:'I have read and understood this',s4t:'Read',loe:'Read the rules',
+juhised:['Come on time. If you are late or cannot come, tell us before the working day starts.','On site, wear a helmet, safety shoes and high-visibility clothing.','You must not come to work after using alcohol or drugs.','Fill in your hours in this app every day. If the site also has a paper timesheet, get it signed at the end of the month.','If the work is dangerous, stop and tell the site manager. If there is an accident, call 112 and then us.','About pay, holiday and days off, write to us, not to the client.'],
+s5:'First working day',s5o:'You will see the place, time and contact here when the work is confirmed.',algus:'Start',klient:'Client',aadress:'Site',ametS:'Work',koht:'Meeting point',kontakt:'Contact on site',kaasa:'Bring your identity document and worker card.',rent:'This is temporary agency work: we are your employer and the client directs the work.',kell:'at',
+s6:'Safety briefing on site',s6o:'This is done before work starts. You must not start work without it. After the briefing, fill it in here.',s6kes:'Who gave the briefing?',s6kp:'On what day?',s6n:'I was briefed',s6v:'Write the name of the person who briefed you and the correct day.'}};
+const AMET_EN={'Abitööline':'general labourer','Armeerija':'rebar fixer','Betoneerija':'concrete worker','Elektrik':'electrician','Fassaaditööline':'facade worker','Keevitaja':'welder','Lihvija':'grinder','Maaler':'painter','Müürsepp':'bricklayer','Puusepp':'carpenter','Santehnik':'plumber','Üldehitaja':'general builder'};
 const AMET_RU={'Abitööline':'подсобный рабочий','Armeerija':'арматурщик','Betoneerija':'бетонщик','Elektrik':'электрик','Fassaaditööline':'фасадчик','Keevitaja':'сварщик','Lihvija':'шлифовщик','Maaler':'маляр','Müürsepp':'каменщик','Puusepp':'плотник','Santehnik':'сантехник','Üldehitaja':'рабочий на общестроительные работы'};
-const KUUD={et:'Jaanuar Veebruar Märts Aprill Mai Juuni Juuli August September Oktoober November Detsember'.split(' '),ru:'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ')};
-const NADAL={et:'E T K N R L P'.split(' '),ru:'Пн Вт Ср Чт Пт Сб Вс'.split(' ')};
-const V={liik:[['too','Jah','Да'],['puudu','Ei','Нет']],louna:[['sees','Jah, on sees','Да, входит'],['maha','Ei, on maha arvatud','Нет, вычтен']],
-pohjus:[['haige','Haige','Болезнь'],['vaba','Vaba päev','Выходной'],['seis','Objektil polnud tööd','На объекте не было работы'],['muu','Muu põhjus','Другая причина']]};
+const KUUD={et:'Jaanuar Veebruar Märts Aprill Mai Juuni Juuli August September Oktoober November Detsember'.split(' '),ru:'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' '),en:'January February March April May June July August September October November December'.split(' ')};
+const NADAL={et:'E T K N R L P'.split(' '),ru:'Пн Вт Ср Чт Пт Сб Вс'.split(' '),en:'Mon Tue Wed Thu Fri Sat Sun'.split(' ')};
+const V={liik:[['too','Jah','Да','Yes'],['puudu','Ei','Нет','No']],louna:[['sees','Jah, on sees','Да, входит','Yes, included'],['maha','Ei, on maha arvatud','Нет, вычтен','No, deducted']],
+pohjus:[['haige','Haige','Болезнь','Sick'],['vaba','Vaba päev','Выходной','Day off'],['seis','Objektil polnud tööd','На объекте не было работы','No work on site'],['muu','Muu põhjus','Другая причина','Other reason']]};
 const $=i=>document.getElementById(i),puhas=s=>String(s).replace(/\s+/g,' ').trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
@@ -61,16 +85,16 @@ function loeTunnid(s){s=s.trim().replace(',','.');const m=s.match(/^(\d{1,2}):([
 // Telefonis on: isiklik võti, viimane seis serverist ja päevad, mis ootavad saatmist.
 // #e= avab mehe äpi juhile ajutiselt, nii et telefonis midagi ei muutu.
 // #a= tuleb kodulehe ankeedist. Kui telefonis on juba kellegi võti, jääb see alles.
-const m=location.hash.match(/^#([mea])=([0-9a-f]{40})(et|ru)?$/),ajutine=m?.[1]==='e';
+const m=location.hash.match(/^#([mea])=([0-9a-f]{40})(et|ru|en)?$/),ajutine=m?.[1]==='e';
 let S={ootel:{},...(ajutine?{}:RGK.loe())};
 if(m&&m[2]!==S.v&&!(m[1]==='a'&&S.v)){
   // Teise mehe link samas telefonis: eelmise mehe saatmata päevad jäävad alles ja lähevad oma nime alt.
   const muud={...S.muud};if(S.v&&Object.keys(S.ootel).length)muud[S.v]=S.ootel;
   S={v:m[2],ootel:muud[m[2]]||{},keel:ajutine?'et':m[3]||S.keel,j:S.j,muud};delete S.muud[m[2]]}
 if(location.hash)try{history.replaceState(null,'',location.pathname)}catch{}
-let keel=S.keel in T?S.keel:/^(ru|uk|be)/.test(navigator.language||'')?'ru':'et';
+let keel=S.keel in T?S.keel:{et:'et',ru:'ru',uk:'ru',be:'ru'}[(navigator.language||'et').slice(0,2).toLowerCase()]||'en';
 let kuu=tana().slice(0,7),muudan=null,puudutatud=false,kustutan=null,avatud=tana(),vaade='',viga='',saadan=false,uuesti=false,kysitud=false,paigaldus=null,vorm,muuP=false,muuO=false,muuM=false;
-const t=()=>T[keel],nr=()=>keel==='ru'?2:1,silt=(r,k)=>V[r].find(x=>x[0]===k)?.[nr()]||'';
+const t=()=>T[keel],nr=()=>({et:1,ru:2,en:3})[keel],silt=(r,k)=>V[r].find(x=>x[0]===k)?.[nr()]||'';
 const hoia=()=>ajutine||RGK.hoia({...S,keel}),seis=()=>S.seis||null;
 function elus(){const r=new Map((seis()?.tunnid||[]).map(k=>[k.id,k]));
   for(const [id,k] of Object.entries(S.ootel))k.kustuta?r.delete(id):r.set(id,{...k,id,ootab:true});
@@ -107,7 +131,7 @@ function joonista(tasa){
   const s=t(),x=seis(),halb=viga==='voti',tootaja=!halb&&(x?.roll==='tootaja'||x?.roll==='lopetanud');
   document.documentElement.lang=keel;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=s[e.dataset.t]);
-  for(const k of ['et','ru'])$('k-'+k).setAttribute('aria-pressed',k===keel);
+  for(const k of ['et','ru','en'])$('k-'+k).setAttribute('aria-pressed',k===keel);
   joonistaSeis();
   const vv=halb?['vana','vanaP','']:!S.v?['teretulemast','teretulemastP','ankeetN']:!x?[kysitud?'ootan':'laen','','']:x.roll==='kandidaat'?['kasH','kasP','ankeetM']:x.roll==='lopetanud'?['lopp','loppP','ankeetM']:null;
   $('vastuvott').hidden=!vv;
@@ -208,7 +232,7 @@ const vali=(i,x,read)=>`<fieldset><legend>${x}</legend><div class="chips">${read
 const vli=(i,x,l='')=>`<div class="f"><label class="lab" for="${i}">${x}</label><input id="${i}" type="text" autocomplete="off" ${l}></div>`;
 function joonistaPakett(k){
   const s=t(),i=k.info,rida=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:'';
-  const ametN=keel==='ru'?AMET_RU[k.amet]||k.amet:k.amet;
+  const ametN={ru:AMET_RU,en:AMET_EN}[keel]?.[k.amet]||k.amet;
   $('sammud').innerHTML=samm(1,k.andmed,s.s1,(k.andmed?`<p>${s.tehtudKp} ${kp(k.andmed)}</p>`:`<p>${s.s1p}</p>`)+(k.andmed&&!andmedLahti?(k.leping?'':`<button type="button" class="link" id="ava-andmed">${s.muudaAndmeid}</button>`):
     `<form id="andmed" novalidate style="margin-top:14px">${vli('a-nimi',s.a_nimi,`value="${esc(seis().nimi)}" maxlength="80"`)}${vli('a-ik',s.a_ik,'inputmode="decimal" maxlength="14"')}${vli('a-elu',s.a_elu,'maxlength="160"')}${vli('a-konto',s.a_konto,'maxlength="42" autocapitalize="characters"')}${vli('a-epost',s.a_epost,'inputmode="email" maxlength="120"')}${vali('luba',s.a_luba,[['ei',s.l_ei],['elamisluba',s.l_luba],['viisa',s.l_viisa]])}${vali('kaart',s.a_kaart,[['jah',s.jah],['ei',s.ei]])}${vli('a-riided',s.a_riided,'maxlength="60"')}${vali('maks',s.a_maks,[['jah',s.jah],['ei',s.ei]])}<p class="vaike">${s.lubaP}</p><p class="err" id="e-andmed" role="alert"></p><button class="btn pea" type="submit">${s.saadaAndmed}</button></form>`))
   +samm(2,k.leping,s.s2,`<p>${k.leping?s.s2t+' '+kp(k.leping):s.s2o}</p>`)
@@ -247,7 +271,7 @@ $('meele-nupp').onclick=async()=>{const b=$('meele-nupp'),x=seis();b.disabled=tr
 
 /* ---- üldine ---- */
 function vaheta(k){if(k===keel)return;keel=k;if(seis()?.teavitus)caches.open('rgk-keel').then(c=>c.put('keel',new Response(k))).catch(()=>{});hoia();$('teade').textContent='';joonista();if(S.v&&seis())RGK.kysi({a:'keel',v:S.v,keel}).catch(()=>{})}
-$('k-et').onclick=()=>vaheta('et');$('k-ru').onclick=()=>vaheta('ru');
+$('k-et').onclick=()=>vaheta('et');$('k-ru').onclick=()=>vaheta('ru');$('k-en').onclick=()=>vaheta('en');
 for(const v of ['tunnid','pakett'])$('v-'+v).onclick=()=>{vaade=v;joonista();scrollTo(0,0)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();paigaldus=e;$('paigalda').hidden=!S.v});
 addEventListener('appinstalled',()=>{paigaldus=null;$('paigalda').hidden=true});

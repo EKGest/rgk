@@ -15,7 +15,7 @@ header .in{padding-block:14px 20px}
 .ules{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0}
 .keel{display:flex;flex:none;border:1.5px solid var(--hele);border-radius:6px;overflow:hidden}
-.keel button{min-height:44px;padding:0 13px;border:0;background:none;color:inherit;font:600 16px/1 Archivo,"Golos Text",Arial,sans-serif;cursor:pointer}
+.keel button{min-height:44px;padding:0 9px;border:0;background:none;color:inherit;font:600 15px/1 Archivo,"Golos Text",Arial,sans-serif;cursor:pointer}
 .keel button[aria-pressed=true]{background:var(--hele);color:#1a303e}
 .keel button:focus-visible{outline:3px solid currentColor;outline-offset:-6px;text-decoration:underline}
 #kes{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
