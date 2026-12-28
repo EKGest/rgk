@@ -60,12 +60,13 @@ function loeTunnid(s){s=s.trim().replace(',','.');const m=s.match(/^(\d{1,2}):([
 
 // Telefonis on: isiklik võti, viimane seis serverist ja päevad, mis ootavad saatmist.
 // #e= avab mehe äpi juhile ajutiselt, nii et telefonis midagi ei muutu.
-const m=location.hash.match(/^#([me])=([0-9a-f]{40})$/),ajutine=m?.[1]==='e';
+// #a= tuleb kodulehe ankeedist. Kui telefonis on juba kellegi võti, jääb see alles.
+const m=location.hash.match(/^#([mea])=([0-9a-f]{40})(et|ru)?$/),ajutine=m?.[1]==='e';
 let S={ootel:{},...(ajutine?{}:RGK.loe())};
-if(m&&m[2]!==S.v){
+if(m&&m[2]!==S.v&&!(m[1]==='a'&&S.v)){
   // Teise mehe link samas telefonis: eelmise mehe saatmata päevad jäävad alles ja lähevad oma nime alt.
   const muud={...S.muud};if(S.v&&Object.keys(S.ootel).length)muud[S.v]=S.ootel;
-  S={v:m[2],ootel:muud[m[2]]||{},keel:ajutine?'et':S.keel,j:S.j,muud};delete S.muud[m[2]]}
+  S={v:m[2],ootel:muud[m[2]]||{},keel:ajutine?'et':m[3]||S.keel,j:S.j,muud};delete S.muud[m[2]]}
 if(location.hash)try{history.replaceState(null,'',location.pathname)}catch{}
 let keel=S.keel in T?S.keel:/^(ru|uk|be)/.test(navigator.language||'')?'ru':'et';
 let kuu=tana().slice(0,7),muudan=null,puudutatud=false,kustutan=null,avatud=tana(),vaade='',viga='',saadan=false,uuesti=false,kysitud=false,paigaldus=null,vorm,muuP=false,muuO=false,muuM=false;
