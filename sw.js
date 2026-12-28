@@ -1,5 +1,5 @@
 // Äpi failid on telefonis olemas ka levita. Uus versioon tuleb võrgust, kui see on käes.
-const NIMI = 'rgk-2', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'ikoon-192.png'];
+const NIMI = 'rgk-3', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'karu-192.png', 'karu-mark.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== NIMI && x !== 'rgk-keel').map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
@@ -11,5 +11,5 @@ self.addEventListener('fetch', e => {
 });
 // Õhtune meeldetuletus: server saadab tühja märguande, tekst on siin.
 self.addEventListener('push', e => e.waitUntil(caches.match('keel').then(r => r ? r.text() : 'et').then(k => self.registration.showNotification('RGK', {
-  body: k === 'ru' ? 'Запишите сегодняшние рабочие часы.' : 'Pange tänased töötunnid kirja.', icon: 'ikoon-192.png', tag: 'tunnid'}))));
+  body: k === 'ru' ? 'Запишите сегодняшние рабочие часы.' : 'Pange tänased töötunnid kirja.', icon: 'karu-192.png', badge: 'karu-mark.png', tag: 'tunnid'}))));
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({type: 'window'}).then(a => { const k = a.find(x => !/juht|klient|ankeet/.test(x.url)); return k ? k.focus() : self.clients.openWindow('./'); })); });
