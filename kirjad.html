@@ -90,6 +90,6 @@ function joonista(){
 function vastus(x){return el('div',{c:'v'},[el('b',{},x.firma),el('div',{c:x.staatus==='vastas'?'m':'bad'},x.staatus),el('div',{},x.tekst)])}
 function avamine(){var b=el('button',{c:'p suur',onclick:function(){kysi('link',{},'Saadan…').then(function(){lukus(false);b.disabled=true;teade('Kui küsisid linki viimase kahe minuti jooksul juba korra, uut kirja ei tule.');$('sisu').replaceChildren(el('h2',{},'Vaata oma Gmaili'),el('p',{},'Kiri „RGK kirjade leht: sinu link“ jõuab kohale umbes minutiga. Ava link samas telefonis.'),el('p',{c:'m'},'Kui kirja ei ole, vaata ka rämpsposti.'))}).catch(function(){})}},'Saada link minu Gmaili');
  $('arv').replaceChildren();$('jarg').textContent='';$('sisu').replaceChildren(el('h2',{},'See telefon ei ole veel lubatud'),el('p',{},'Leht avaneb ainult Raigo isikliku lingiga. Vajuta nuppu ja link tuleb sinu Gmaili. Seda on vaja teha igas seadmes üks kord.'),b);lukus(false)}
-if(V)kysi('seis',{},'Laen…').then(function(r){S=r;joonista()}).catch(function(e){if(/Link ei kehti/.test(e.message)){avamine();teade('Selle seadme link enam ei kehti. Küsi uus.',1)}});else avamine();
+if(V)kysi('seis',{},'Laen, see võtab umbes 10 sekundit…').then(function(r){S=r;joonista()}).catch(function(e){if(/Link ei kehti/.test(e.message)){avamine();teade('Selle seadme link enam ei kehti. Küsi uus.',1)}});else avamine();
 addEventListener('hashchange',function(){location.reload()});
 </script></body></html>
