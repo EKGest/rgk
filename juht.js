@@ -242,5 +242,10 @@ $('sisu').addEventListener('submit',async e=>{if('valja' in e.target.dataset)ret
 function liigu(d){const [a,k]=kuu.split('-').map(Number);kuu=iso(new Date(a,k-1+d,1)).slice(0,7);tee({a:'koik'})}
 $('otsi').oninput=()=>{otsing=$('otsi').value.trim();joonista()};
 $('eelmine').onclick=()=>liigu(-1);$('jargmine').onclick=()=>liigu(1);$('uuenda').onclick=()=>{teade={};tee({a:'koik'})};
+// Kaks vajutust: esimene küsib üle, teine vahetab.
+$('kadus').hidden=!S.j;
+$('uuslink').onclick=async()=>{const b=$('uuslink');if(!b.dataset.kindel){b.dataset.kindel=1;b.textContent='Jah, vaheta kohe';return}
+  b.disabled=true;const r=await tee({a:'juhiUusVoti',kindel:true,aadress:minuAadress});b.disabled=false;delete b.dataset.kindel;b.textContent='Vaheta link ära';
+  if(r){S={...RGK.loe(),j:r.uusJuhiVoti};RGK.hoia(S)}$('uuslink-teade').textContent=r?'Link on vahetatud. Uus link on sinu Gmailis.':'Ei läinud läbi. Vana link kehtib edasi, proovi uuesti.'};
 loeTeavitus();if(S.j)tee({a:'koik'});else{yldviga=VEAD.voti;joonista()}
 }
