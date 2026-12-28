@@ -16,6 +16,17 @@
 <section id="teade" hidden><p id="teade-tekst" style="margin:0" role="alert"></p><button type="button" class="btn" id="uuesti" data-t="uuesti">Proovi uuesti</button></section>
 <div id="sisu" hidden>
 <section id="valmis" hidden><h2 id="valmis-h"></h2><p id="valmis-p" style="margin:0"></p></section>
+<section id="soov-kast" hidden><h2 data-t="mis_edasi">Mis saab edasi?</h2>
+<div id="soov-valmis" hidden><p id="soov-tekst"></p><button type="button" class="btn" id="soov-muuda" data-t="muuda">Muuda vastust</button></div>
+<form id="soov" novalidate>
+<fieldset><legend class="a" data-t="vali">Valige üks. Vastus jõuab otse meieni.</legend><div class="chips"><label><input type="radio" name="valik" id="s-edasi" value="edasi"><span data-t="edasi">Samad töölised jätkavad</span></label><label><input type="radio" name="valik" id="s-juurde" value="juurde"><span data-t="juurde">Vajan veel töölisi</span></label><label><input type="radio" name="valik" id="s-labi" value="labi"><span data-t="labi">Töö saab läbi</span></label></div></fieldset>
+<div id="s-juurde-kast" hidden><div class="f"><label class="lab" for="s-amet" data-t="amet">Keda vajate?</label><select id="s-amet"></select></div>
+<div class="f"><label class="lab" for="s-mitu" data-t="mitu">Mitu?</label><input type="text" id="s-mitu" inputmode="numeric" maxlength="2" value="1"></div></div>
+<div class="f" id="s-kp-kast" hidden><label class="lab" for="s-kp"><span id="s-kp-nimi"></span> <span class="opt" data-t="vaba">(võib jätta tühjaks)</span></label><input type="date" id="s-kp"></div>
+<div class="f" id="s-lisa-kast" hidden><label class="lab" for="s-lisa"><span data-t="lisa">Lisainfo</span> <span class="opt" data-t="vaba">(võib jätta tühjaks)</span></label><textarea id="s-lisa" rows="3" maxlength="500"></textarea></div>
+<p class="err" id="s-viga" role="alert"></p>
+<button class="btn pea" type="submit" id="s-saada" data-t="vasta">Saada vastus</button>
+</form></section>
 <section><h2 id="pealkiri"></h2><p id="summa"></p><div id="mehed"></div></section>
 <section id="vastus"><h2 data-t="kas">Kas tunnid on õiged?</h2>
 <form id="vorm" novalidate>

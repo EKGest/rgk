@@ -83,6 +83,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:15px}
 <h2 data-t="s3"></h2>
 <div class="f"><label class="lab" for="nimi" data-t="nimi"></label><input type="text" id="nimi" maxlength="80" autocomplete="name"><p class="err" id="e-nimi" role="alert"></p></div>
 <div class="f"><label class="lab" for="tel" data-t="tel"></label><input type="tel" id="tel" maxlength="30" autocomplete="tel" placeholder="+372"><p class="err" id="e-tel" role="alert"></p></div>
+<div class="f"><label class="lab" for="soovitas"><span data-t="soovitas"></span> <span class="opt" data-t="vaba"></span></label><input type="text" id="soovitas" maxlength="80" autocomplete="off" data-p="soovitasP"></div>
 <fieldset><legend data-t="nous"></legend><div class="chips" id="nousolek"></div><p class="err" id="e-nous" role="alert"></p><p class="vaike" data-t="stopp"></p></fieldset>
 <button class="btn pea" type="submit" id="edasi" data-t="edasi"></button>
 </section>
@@ -115,7 +116,7 @@ tood:'Kus viimati töötasite ja mida tegite?',toodP:'Näiteks: kortermaja Talli
 oskus:'Mis teil olemas on?',keeled:'Mis keeltes saate tööl hakkama?',
 s2:'Millal ja kus',algus:'Millal saate alustada?',kp:'Mis kuupäevast?',elu:'Kus te elate?',eluP:'Linn või vald',piirk:'Kus olete valmis töötama?',
 luba:'Kas teil on õigus Eestis töötada?',tasu:'Mis tunnitasu ootate, kätte?',tasuP:'Eurot tunnis',vaba:'(võib jätta tühjaks)',
-s3:'Kuidas teiega ühendust saada',nimi:'Ees- ja perekonnanimi',tel:'Telefon',
+s3:'Kuidas teiega ühendust saada',nimi:'Ees- ja perekonnanimi',tel:'Telefon',soovitas:'Kes teid soovitas?',soovitasP:'Soovitaja nimi',
 nous:'Kas võime teie andmed alles hoida ja pakkuda teile ka järgmisi töid?',
 stopp:'Kasutame andmeid ainult teile töö leidmiseks. Kui te enam pakkumisi ei soovi, vastake STOPP ja eemaldame teid nimekirjast.',
 edasi:'Vaata ankeet üle',valmis:'Vaadake ankeet üle ja saatke ära',juhis:'Ankeet jõuab otse meieni.',saada:'Saada ankeet',saadan:'Saadan…',eilainud:'Ankeet ei läinud läbi. Kontrollige internetti ja proovige uuesti või saatke see WhatsAppis.',palju:'Täna on ankeete liiga palju. Saatke see WhatsAppis.',
@@ -128,7 +129,7 @@ tood:'Где вы работали в последнее время и что д
 oskus:'Что у вас есть?',keeled:'На каких языках можете общаться на работе?',
 s2:'Когда и где',algus:'Когда можете начать?',kp:'С какого числа?',elu:'Где вы живёте?',eluP:'Город или волость',piirk:'Где готовы работать?',
 luba:'Есть ли у вас право работать в Эстонии?',tasu:'Какую оплату в час вы ждёте, на руки?',tasuP:'Евро в час',vaba:'(можно не заполнять)',
-s3:'Как с вами связаться',nimi:'Имя и фамилия',tel:'Телефон',
+s3:'Как с вами связаться',nimi:'Имя и фамилия',tel:'Телефон',soovitas:'Кто вас порекомендовал?',soovitasP:'Имя этого человека',
 nous:'Можно сохранить ваши данные и предлагать вам другую работу в будущем?',
 stopp:'Данные нужны нам только для того, чтобы найти вам работу. Если вы не хотите получать предложения о работе, ответьте СТОП, и мы удалим вас из базы.',
 edasi:'Проверить анкету',valmis:'Проверьте анкету и отправьте её',juhis:'Анкета придёт прямо к нам.',saada:'Отправить анкету',saadan:'Отправляю…',eilainud:'Анкета не отправилась. Проверьте интернет и попробуйте ещё раз или отправьте её в WhatsApp.',palju:'Сегодня слишком много анкет. Отправьте её в WhatsApp.',
@@ -141,7 +142,7 @@ tood:'Where did you work most recently and what did you do?',toodP:'For example:
 oskus:'What do you have?',keeled:'Which languages can you use at work?',
 s2:'When and where',algus:'When can you start?',kp:'From what date?',elu:'Where do you live?',eluP:'Town or municipality',piirk:'Where are you willing to work?',
 luba:'Do you have the right to work in Estonia?',tasu:'What hourly pay do you expect, after tax?',tasuP:'Euros per hour',vaba:'(optional)',
-s3:'How to contact you',nimi:'First and last name',tel:'Phone',
+s3:'How to contact you',nimi:'First and last name',tel:'Phone',soovitas:'Who recommended you?',soovitasP:"That person's name",
 nous:'May we keep your details and offer you other work in the future?',
 stopp:'We use your details only to find you work. If you no longer want job offers, reply STOP and we will remove you from our list.',
 edasi:'Check the form',valmis:'Check the form and send it',juhis:'The form comes straight to us.',saada:'Send the form',saadan:'Sending…',eilainud:'The form was not sent. Check your internet and try again, or send it on WhatsApp.',palju:'We have received too many forms today. Please send it on WhatsApp.',
@@ -157,7 +158,7 @@ algused:['radio',[['kohe','Kohe','Сразу','Immediately'],['nad','Nädala joo
 piirkonnad:['checkbox',[['ko','Kodu lähedal','Рядом с домом','Close to home'],['ha','Tallinn ja Harjumaa','Таллинн и Харьюмаа','Tallinn and Harju County'],['ee','Üle Eesti','По всей Эстонии','Anywhere in Estonia'],['ma','Vajan majutust','Нужно жильё','I need accommodation']]],
 load:['radio',[['jah','Jah','Да','Yes'],['ei','Vajan tööluba','Нужно разрешение на работу','I need a work permit'],['ts','Ei tea täpselt','Точно не знаю','Not sure']]],
 nousolek:['radio',[['jah','Jah','Да','Yes'],['ei','Ei','Нет','No']]]};
-const VALJAD=['muu','tood','kp','elu','tasu','nimi','tel'],VOTI='tooankeet';
+const VALJAD=['muu','tood','kp','elu','tasu','nimi','tel','soovitas'],VOTI='tooankeet';
 const $=i=>document.getElementById(i),t=i=>$(i).value.trim().replace(/[ \t]+/g,' ');
 let keel=/^#(et|ru|en)$/.test(location.hash)?location.hash.slice(1):{et:'et',ru:'ru',uk:'ru',be:'ru'}[(navigator.language||'et').slice(0,2).toLowerCase()]||'en';
 let valik={},aastad={},samm='vorm';
@@ -230,7 +231,7 @@ function koosta(){
     ...rida('Saab alustada',['Могу начать','Can start'],algus(1),algus(n)),
     ...rida('Elukoht',['Место жительства','Lives in'],t('elu')),...list('Valmis töötama',['Где готов работать','Willing to work'],'piirkonnad'),
     ...list('Õigus Eestis töötada',['Право работать в Эстонии','Right to work in Estonia'],'load'),
-    ...rida('Tasu ootus kätte, €/h',['Оплата на руки, €/ч','Pay after tax, €/h'],t('tasu')),
+    ...rida('Tasu ootus kätte, €/h',['Оплата на руки, €/ч','Pay after tax, €/h'],t('tasu')),...rida('Soovitas',['Рекомендовал(а)','Recommended by'],t('soovitas')),
     ...list('Andmed võib alles hoida ja tööd pakkuda',['Можно хранить данные и предлагать работу','May keep details and offer work'],'nousolek')].join('\n');
 }
 function taidaValmis(){const s=koosta();$('tekst').textContent=s;$('wa').href=`https://wa.me/${TEL}?text=${encodeURIComponent(s)}`}
@@ -241,7 +242,7 @@ $('kopeeri').onclick=async()=>{let k='kop';
   $('k-teade').textContent=T[keel][k]+TEL_KIRJAS+'.'};
 $('saada').onclick=async()=>{
   const b=$('saada'),s=T[keel];b.disabled=true;b.textContent=s.saadan;$('e-saada').textContent='';
-  try{const h=RGK.loe(),tekst=koosta(),v=await RGK.kysi({a:'ankeet',v:h.v,nimi:t('nimi'),tel:t('tel'),keel,tekst,kokkuvote:tekst.split('\n')[1],hoida:on('nousolek','jah'),lisa:$('lisa-vali').value});
+  try{const h=RGK.loe(),tekst=koosta(),v=await RGK.kysi({a:'ankeet',v:h.v,nimi:t('nimi'),tel:t('tel'),keel,tekst,kokkuvote:tekst.split('\n')[1],hoida:on('nousolek','jah'),soovitas:t('soovitas'),lisa:$('lisa-vali').value});
     RGK.hoia({...h,v:v.v,keel});try{localStorage.removeItem(VOTI)}catch{}
     location.href='index.html'}
   catch(x){$('e-saada').textContent=x.message==='palju'?s.palju:s.eilainud;$('varu').hidden=false}
