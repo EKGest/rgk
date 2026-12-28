@@ -28,6 +28,9 @@ label{display:block;margin:12px 0 4px}textarea,input{width:100%;border:1px solid
 #teade{position:sticky;top:0;z-index:1;padding:10px 16px;background:var(--soft)}#teade:empty{display:none}
 .proov{background:var(--soft);padding:14px;border-radius:6px;margin-top:20px}
 dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:18px}dialog::backdrop{background:#0009}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 14px}nav button[aria-current=page]{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
+select{font:inherit;color:inherit;width:100%;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px}
+.tel{display:flex;align-items:center;justify-content:center;min-height:54px;margin:10px 0;border-radius:6px;background:var(--on);color:var(--onink);font-weight:700;text-decoration:none}main a:not(.tel){color:var(--on)}
 </style></head><body>
 <header><div><h1>RGK kirjad</h1><dl id="arv"></dl><p id="jarg"></p></div></header>
 <div id="teade" role="status"></div>
@@ -37,7 +40,7 @@ dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:m
 var AADRESS='https://script.google.com/macros/s/AKfycbyWFNa9QtcIVcW7ogrS0WqbRgpGqRv17Q6HN5I4UFTkwbXULlfCLEmhUCxYyikuHDbuUA/exec';
 var V=(location.hash.match(/^#v=([0-9a-f]{64})$/)||[])[1]||'';
 try{if(V){localStorage.setItem('rgk-kirjad',V);history.replaceState(null,'',location.pathname)}else V=localStorage.getItem('rgk-kirjad')||''}catch(e){}
-var S=null,lahti={},firmad={},pohjad=null;
+var S=null,lahti={},firmad={},pohjad=null,vaade='rgk',H=null,sordi='';
 var KUU=['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
 var LIIK={objekt:'Objektikiri',ehitus:'Kiri ehitusfirmale',tootmine:'Kiri tootmisfirmale','üld':'Üldkiri','järel':'Järelkiri'};
 function $(i){return document.getElementById(i)}
@@ -69,14 +72,39 @@ function etapp(e){
  d.append(nupud);
  if(lahti[e.id]==='k'){var k=el('div',{c:'n',style:'display:block'});e.naited.forEach(function(x){k.append(el('div',{c:'m'},LIIK[x.liik]+(x.liik==='järel'?'':', näiteks '+x.firma)),el('pre',{},[el('b',{},x.teema),x.sisu]))});
   if(e.staatus==='ootab')k.append(el('button',{onclick:function(){kysi('pohjad',{},'Laen…').then(function(r){pohjad=r;muuda()}).catch(function(){})}},'Muuda kirja teksti'));d.append(k)}
- if(lahti[e.id]==='f'){var f=el('div',{c:'n',style:'display:block'});(firmad[e.id]||[]).forEach(function(x){f.append(el('div',{c:'f'},[el('div',{},[el('b',{},x.firma||x.epost),el('div',{c:'m'},x.epost+(x.staatus==='ootab'?'':' · '+x.staatus+(x.pohjus?': '+x.pohjus:'')))]),x.staatus==='ootab'?el('button',{'aria-label':'Jäta välja '+x.firma,onclick:function(){kask('jata',{id:x.id},x.firma+' jäi välja.').then(function(){x.staatus='välja';joonista()})}},'Jäta välja'):null]))});d.append(f)}
+ if(lahti[e.id]==='f'){var f=el('div',{c:'n',style:'display:block'});f.append(el('label',{'for':'sort'+e.id},'Järjesta'),jarjestus(e.id));sorditud(firmad[e.id]||[]).forEach(function(x){f.append(el('div',{c:'f'},[el('div',{},[el('b',{},x.firma||x.epost),el('div',{c:'m'},x.epost+(x.staatus==='ootab'?'':' · '+x.staatus+(x.pohjus?': '+x.pohjus:''))),andmed(x)?el('div',{c:'m'},andmed(x)):null,x.objekt?el('div',{c:'m'},'Objekt: '+x.objekt):null]),x.staatus==='ootab'?el('button',{'aria-label':'Jäta välja '+x.firma,onclick:function(){kask('jata',{id:x.id},x.firma+' jäi välja.').then(function(){x.staatus='välja';joonista()})}},'Jäta välja'):null]))});d.append(f)}
  if(e.staatus==='ootab'&&o.ootab){d.append(el('button',{c:'p suur',onclick:function(){kinnitaAken('Kinnitad: '+e.nimi+'?',lubadus(e)+' Rohkem ma sinult nende kirjade kohta ei küsi.','Jah, '+kirju(o.ootab)+' võib minna',function(){kask('kinnita',{id:e.id,arv:o.ootab},e.proov?'Proovikirjad läksid RGK postkasti.':'Kinnitatud. Edasi käib kõik ise.')})}},'Kinnita etapp'))}
  return d}
 function muuda(){var m=$('sisu');m.replaceChildren(el('h2',{},'Kirja tekst'),el('p',{c:'m'},'Muudatus kehtib etappidele, mida sa ei ole veel kinnitanud. Loobumise rida ja allkiri lisatakse ise. Sulgudes sõnad täidab süsteem.'));
  Object.keys(LIIK).forEach(function(k){var t=el('input',{value:pohjad[k].teema,id:'t'+k}),s=el('textarea',{value:pohjad[k].sisu,id:'s'+k});m.append(el('h3',{style:'margin-top:24px'},LIIK[k]),el('label',{'for':'t'+k},'Pealkiri'),t,el('label',{'for':'s'+k},'Kiri'),s,el('div',{c:'n'},[el('button',{c:'p',onclick:function(){kysi('tekst',{liik:k,teema:t.value,sisu:s.value}).then(function(r){S=r;lukus(false);teade(LIIK[k]+' on salvestatud.')}).catch(function(){})}},'Salvesta'),el('button',{onclick:function(){joonista();scrollTo(0,0)}},'Tagasi etappide juurde')]))});lukus(false);scrollTo(0,0)}
+function raha(n){return n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mln €':Math.round(n/1000)+' tuhat €'}
+function andmed(x){return x.t==null?'':[x.t===1?'1 töötaja':x.t+' töötajat','käive '+raha(x.kaive),x.mk,x.ala].filter(Boolean).join(', ')}
+function sorditud(l){if(!sordi)return l;return l.slice().sort(function(a,b){return sordi==='mk'?String(a.mk||'Ü').localeCompare(String(b.mk||'Ü'),'et'):sordi==='objekt'?(b.objekt?1:0)-(a.objekt?1:0):(b[sordi]==null?-1:b[sordi])-(a[sordi]==null?-1:a[sordi])})}
+function jarjestus(id){var s=el('select',{id:'sort'+id,onchange:function(){sordi=s.value;joonista();$('sort'+id).focus()}},[['','Saatmise järjekord'],['t','Töötajaid, suuremad ees'],['kaive','Käive, suuremad ees'],['mk','Maakond'],['objekt','Hankemonitori objektid ees']].map(function(x){return el('option',{value:x[0]},x[1])}));s.value=sordi;return s}
+function ava(v){vaade=v;teade('');if(v==='helista'&&!H){kysi('helista',{},'Laen nimekirja…').then(function(r){H=r;joonista()}).catch(function(){vaade='rgk'});return}joonista();scrollTo(0,0)}
+function arvud(l){$('arv').replaceChildren.apply($('arv'),l.map(function(x){return el('div',{},[el('dt',{},x[0]),el('dd',{},String(x[1]))])}))}
+function helistaVaade(m){
+ arvud([['Täna helistatud',H.tehtud],['Täna veel',H.read.length],['Ootab kokku',H.kokku]]);$('jarg').textContent='Firmad, kellel on objekt käsil ja kes kirjale ei vastanud.';
+ if(!H.luba){m.append(el('p',{},'Nimekiri täitub siis, kui oled andnud loa hankemonitori lugeda.'));return}
+ if(!H.read.length){m.append(el('p',{},H.tehtud>=10?'Tänased kümme on tehtud.':'Täna ei ole kellelegi helistada.'));return}
+ H.read.forEach(function(x){function t(n,u){return function(){kysi('kone',{kood:x.kood,firma:x.firma,tulemus:n,uuesti:u||''}).then(function(r){H=r;joonista();teade(x.firma+': '+n+'.')}).catch(function(){})}}
+  var d=el('section',{c:'e'},[el('h3',{},x.firma),el('p',{},x.objekt),el('p',{c:'m'},['Pakkuda: '+x.paku,x.miks,x.kes?'Küsi: '+x.kes:'',x.kiri?'Kiri läks '+x.kiri+' päeva tagasi':'',x.eelmine?'Eelmine kõne: '+x.eelmine:''].filter(Boolean).join('. ')+'.'),el('a',{c:'tel',href:'tel:'+x.tel.replace(/[^\d+]/g,'')},'Helista '+x.tel)]);
+  var n=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
+  d.append(el('div',{c:'n'},[el('button',{onclick:t('huvitatud')},'Huvitatud'),el('button',{onclick:t('ei vastanud')},'Ei vastanud'),el('button',{onclick:t('hiljem',n)},'Kahe nädala pärast'),el('button',{c:'bad',onclick:function(){kinnitaAken(x.firma+' ei soovi?','Sellele firmale ei lähe enam ühtegi RGK kirja ega kõnet.','Jah, ei soovi',t('ei soovi'))}},'Ei soovi')]));m.append(d)})}
+function sponsoriVaade(m){var l=S.sponsorid||[],tana=S.nyyd.slice(0,10);function mitu(f){return l.filter(f).length}
+ arvud([['Saadetud',mitu(function(x){return x.kiri})],['Ootab',mitu(function(x){return!x.kiri&&x.staatus==='ootab'})],['Vastanud',mitu(function(x){return x.vastus})]]);
+ $('jarg').textContent='Kirjad lähevad sinu isiklikust Gmailist. Siin on seis, saatmist see leht ei tee.';
+ if(/^https:/.test(S.sponsorileht))m.append(el('p',{},el('a',{href:S.sponsorileht,target:'_blank',rel:'noopener'},'Loe sponsorite kirju')));
+ var on=[];l.forEach(function(x){if(on.indexOf(x.etapp)<0)on.push(x.etapp)});
+ on.forEach(function(e){var r=l.filter(function(x){return x.etapp===e}),d=el('section',{c:'e'},[el('h3',{},e.replace(/^S/,'')+'. etapp, '+r.length+(r.length===1?' ettevõte':' ettevõtet'))]);
+  r.forEach(function(x){var s=x.vastus?'vastas: '+x.vastus:x.kiri?'saadetud '+kp(x.kiri):x.staatus==='ootab'?(x.paev?(x.paev<tana?'plaanis oli ':'plaanis ')+kp(x.paev):'kuupäeva ei ole'):x.staatus==='tingimus'?'ainult siis, kui varasem ettevõte ei vasta':x.staatus;
+   d.append(el('div',{c:'f'},el('div',{},[el('b',{},x.firma),el('div',{c:'m'},s+(x.kanal==='vorm'?', nende kodulehe vorm':x.kanal==='helista'&&x.staatus==='ootab'?', enne helista':''))])))});m.append(d)});
+ if(!l.length)m.append(el('p',{},'Sponsorite nimekirja ei ole.'))}
 function joonista(){
  var m=$('sisu');m.replaceChildren();if(!S)return;var a=S.arv;
- $('arv').replaceChildren.apply($('arv'),[['Saadetud',a.saadetud],['Ajastatud',a.ajastatud],['Vastanud',a.vastas],['Keeldunud',a.loobus],['Tagasi põrganud',a.porge]].map(function(x){return el('div',{},[el('dt',{},x[0]),el('dd',{},String(x[1]))])}));
+ m.append(el('nav',{'aria-label':'Osad'},[['rgk','Kirjad'],['helista','Helista'],['sponsorid','Sponsorid']].map(function(x){var b=el('button',{onclick:function(){ava(x[0])}},x[1]);if(vaade===x[0])b.setAttribute('aria-current','page');return b})));
+ if(vaade==='helista'){helistaVaade(m);lukus(false);return}if(vaade==='sponsorid'){sponsoriVaade(m);lukus(false);return}
+ arvud([['Saadetud',a.saadetud],['Ajastatud',a.ajastatud],['Vastanud',a.vastas],['Keeldunud',a.loobus],['Tagasi põrganud',a.porge]]);
  $('jarg').textContent=!S.sees?'Saatmine on peatatud. '+S.pohjus:S.jargmine?'Järgmine saatmine: '+kp(S.jargmine)+' kell '+kl(S.kell[0]):'Järgmine saatmine: ükski etapp ei ole veel kinnitatud.';
  if(a.gmailis)m.append(el('p',{c:'m'},'Ajastatud kirjadest '+a.gmailis+' on ajastatud otse Gmailis, nende üle see leht ei otsusta.'));
  if(!S.sees)m.append(el('button',{c:'p suur',onclick:function(){kask('saatmine',{sees:true},'Saatmine käib jälle.')}},'Luba saatmine uuesti'));
