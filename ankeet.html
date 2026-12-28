@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tööankeet</title>
+<meta name="theme-color" content="#ffd21f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikoon-192.png">
+<link rel="stylesheet" href="stiil.css">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#161612);--ink:light-dark(#191914,#f3f2ea);--muted:light-dark(#5b5a50,#b3b1a3);
+--line:light-dark(#bdbbae,#4b4a40);--soft:light-dark(#f2f1ea,#24241d);--on:light-dark(#191914,#ffd21f);--onink:light-dark(#fff,#191914);
+--hi:#ffd21f;--bad:light-dark(#b3231a,#ff9c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.in{max-width:680px;margin:0 auto;padding-inline:20px}
+header{background:var(--hi);color:#191914}
+header .in{padding-block:16px 30px}
+.ules{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;font-weight:600}
+.keel{display:flex;border:2px solid #191914;border-radius:8px;overflow:hidden;margin-left:auto}
+.keel button{min-height:44px;padding:0 16px;border:0;background:none;color:#191914;font:600 16px/1 "Golos Text",Arial,sans-serif;cursor:pointer}
+.keel button[aria-pressed=true]{background:#191914;color:#fff}
+.keel button:focus-visible{outline:3px solid #191914;outline-offset:-6px;text-decoration:underline}
+h1{font-size:clamp(32px,8.5vw,46px);line-height:1.06;font-weight:800;letter-spacing:-.02em;margin:26px 0 12px;text-wrap:balance}
+header p{margin:0;max-width:50ch}
+section{padding-block:32px;border-bottom:1px solid var(--line)}
+h2{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 18px}
+fieldset{border:0;margin:0 0 28px;padding:0}
+.f{margin-bottom:28px}
+section>:last-child{margin-bottom:0}
+legend,.lab{display:block;font-weight:600;margin:0 0 8px;padding:0}
+.opt,.hint{font-weight:400;color:var(--muted)}
+.hint{margin:-4px 0 10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:8px 15px;border:1.5px solid var(--line);border-radius:8px;font-size:16px;line-height:1.3}
+.chips input:checked+span{background:var(--on);border-color:var(--on);color:var(--onink);font-weight:600}
+.chips input:focus-visible+span,.btn:focus-visible,a:focus-visible,.f input:focus-visible,.lisa input:focus-visible,.rida input:focus-visible,textarea:focus-visible{outline:3px solid light-dark(#8a6d00,#fff);outline-offset:2px}
+#aastad:not(:empty){margin-top:16px;border-top:2px solid var(--ink)}
+.rida{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rida b{font-weight:600;overflow-wrap:anywhere}
+.rida span{display:flex;align-items:center;gap:8px;flex:none}
+.rida input{width:76px!important;text-align:center;font-weight:600}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:50px;padding:12px 14px;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px}
+textarea{min-height:100px;resize:vertical;display:block}
+::placeholder{color:var(--muted);opacity:1}
+.err{color:var(--bad);font-weight:600;font-size:16px;margin:8px 0 0}
+.err:empty{display:none}
+.lisa{margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 18px;border-radius:8px;border:2px solid var(--on);background:none;color:var(--on);font:600 18px/1.2 "Golos Text",Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer;margin-top:12px}
+.btn.pea{background:var(--on);color:var(--onink)}
+.tekst{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:8px;padding:18px;margin:0 0 10px;font:inherit;font-size:16px}
+.vaike{color:var(--muted);font-size:15px;margin:14px 0 0}
+#valmis:focus{outline:none}
+footer{padding-block:24px 40px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="ules"><span id="firma"></span><div class="keel"><button type="button" id="k-et" lang="et">Eesti</button><button type="button" id="k-ru" lang="ru">Русский</button></div></div>
+<h1 data-t="h1"></h1><p data-t="sisse"></p>
+</div></header>
+<main class="in">
+<form id="vorm" novalidate>
+<section>
+<h2 data-t="s1"></h2>
+<fieldset><legend data-t="amet"></legend><p class="hint" data-t="mitu"></p><div class="chips" id="ametid"></div>
+<div class="lisa" id="muu-kast" hidden><label class="lab" for="muu" data-t="muu"></label><input type="text" id="muu" maxlength="80"></div>
+<div id="aastad"></div><p class="err" id="e-amet" role="alert"></p></fieldset>
+<div class="f"><label class="lab" for="tood" data-t="tood"></label><textarea id="tood" maxlength="600" data-p="toodP"></textarea></div>
+<fieldset><legend data-t="oskus"></legend><div class="chips" id="oskused"></div></fieldset>
+<fieldset><legend data-t="keeled"></legend><div class="chips" id="keeled"></div></fieldset>
+</section>
+<section>
+<h2 data-t="s2"></h2>
+<fieldset><legend data-t="algus"></legend><div class="chips" id="algused"></div>
+<div class="lisa" id="kp-kast" hidden><label class="lab" for="kp" data-t="kp"></label><input type="date" id="kp"></div>
+<p class="err" id="e-algus" role="alert"></p></fieldset>
+<div class="f"><label class="lab" for="elu" data-t="elu"></label><input type="text" id="elu" maxlength="80" autocomplete="address-level2" data-p="eluP"><p class="err" id="e-elu" role="alert"></p></div>
+<fieldset><legend data-t="piirk"></legend><div class="chips" id="piirkonnad"></div></fieldset>
+<fieldset><legend data-t="luba"></legend><div class="chips" id="load"></div></fieldset>
+<div class="f"><label class="lab" for="tasu"><span data-t="tasu"></span> <span class="opt" data-t="vaba"></span></label><input type="text" id="tasu" maxlength="40" inputmode="decimal" data-p="tasuP"></div>
+</section>
+<section>
+<h2 data-t="s3"></h2>
+<div class="f"><label class="lab" for="nimi" data-t="nimi"></label><input type="text" id="nimi" maxlength="80" autocomplete="name"><p class="err" id="e-nimi" role="alert"></p></div>
+<div class="f"><label class="lab" for="tel" data-t="tel"></label><input type="tel" id="tel" maxlength="30" autocomplete="tel" placeholder="+372"><p class="err" id="e-tel" role="alert"></p></div>
+<fieldset><legend data-t="nous"></legend><div class="chips" id="nousolek"></div><p class="err" id="e-nous" role="alert"></p><p class="vaike" data-t="stopp"></p></fieldset>
+<button class="btn pea" type="submit" id="edasi" data-t="edasi"></button>
+</section>
+</form>
+<section id="valmis" tabindex="-1" hidden>
+<h2 data-t="valmis"></h2>
+<p class="hint" data-t="juhis"></p>
+<pre class="tekst" id="tekst"></pre>
+<input type="text" id="lisa-vali" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+<button class="btn pea" type="button" id="saada" data-t="saada"></button>
+<p class="err" id="e-saada" role="alert"></p>
+<div id="varu" hidden><a class="btn" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
+<button class="btn" type="button" id="kopeeri" data-t="kopeeri"></button></div>
+<p class="vaike" id="k-teade" role="status"></p>
+<button class="btn" type="button" id="muuda" data-t="muuda"></button>
+<button class="btn" type="button" id="uus" data-t="uus"></button>
+</section>
+</main>
+<footer class="in" id="jalus"></footer>
+<script src="seaded.js"></script>
+<script>
+{
+// SEADED: siin muudetakse firma nimi ja WhatsAppi number.
+const FIRMA='RGK Karu Grupp',FIRMA_ANDMED='RGK Karu Grupp OÜ, registrikood 17359254';
+const TEL='37254740446',TEL_KIRJAS='+372 5474 0446';
+
+const T={et:{h1:'Otsite tööd? Täitke ankeet',sisse:'Vastake küsimustele ja saatke ankeet ära. Selleks kulub umbes kolm minutit.',
+s1:'Mida oskate',amet:'Mis tööd teete?',mitu:'Võite valida mitu.',muu:'Mis amet?',a:'aastat',aastaid:'Kogemus aastates',
+tood:'Kus viimati töötasite ja mida tegite?',toodP:'Näiteks: kortermaja Tallinnas, 2024–2026, raketised ja valu',
+oskus:'Mis teil olemas on?',keeled:'Mis keeltes saate tööl hakkama?',
+s2:'Millal ja kus',algus:'Millal saate alustada?',kp:'Mis kuupäevast?',elu:'Kus te elate?',eluP:'Linn või vald',piirk:'Kus olete valmis töötama?',
+luba:'Kas teil on õigus Eestis töötada?',tasu:'Mis tunnitasu ootate, kätte?',tasuP:'Eurot tunnis',vaba:'(võib jätta tühjaks)',
+s3:'Kuidas teiega ühendust saada',nimi:'Ees- ja perekonnanimi',tel:'Telefon',
+nous:'Kas võime teie andmed alles hoida ja pakkuda teile ka järgmisi töid?',
+stopp:'Kasutame andmeid ainult teile töö leidmiseks. Kui te enam pakkumisi ei soovi, vastake STOPP ja eemaldame teid nimekirjast.',
+edasi:'Vaata ankeet üle',valmis:'Vaadake ankeet üle ja saatke ära',juhis:'Ankeet jõuab otse meieni.',saada:'Saada ankeet',saadan:'Saadan…',eilainud:'Ankeet ei läinud läbi. Kontrollige internetti ja proovige uuesti või saatke see WhatsAppis.',palju:'Täna on ankeete liiga palju. Saatke see WhatsAppis.',
+wa:'Saada WhatsAppis',kopeeri:'Kopeeri tekst',muuda:'Muuda vastuseid',uus:'Alusta uuesti',
+abi:'Kui WhatsApp ei avane, kopeerige tekst ja saatke numbrile ',kop:'Tekst on kopeeritud. Saatke see numbrile ',mark:'Tekst on märgitud, kopeerige see käsitsi ja saatke numbrile ',
+v_amet:'Valige vähemalt üks töö.',v_muu:'Kirjutage, mis ametit oskate.',v_aasta:'Kirjutage iga valitud töö juurde aastad, näiteks 3. Kui kogemust pole, kirjutage 0.',v_algus:'Valige, millal saate alustada.',v_kp:'Valige kuupäev, tänane või hilisem.',v_elu:'Kirjutage linn või vald.',v_nimi:'Kirjutage oma nimi.',v_tel:'Kontrollige telefoninumbrit.',v_nous:'Valige jah või ei.'},
+ru:{h1:'Ищете работу? Заполните анкету',sisse:'Ответьте на вопросы и отправьте анкету. Это займёт около трёх минут.',
+s1:'Что вы умеете',amet:'Какую работу вы делаете?',mitu:'Можно выбрать несколько.',muu:'Какая профессия?',a:'лет',aastaid:'Опыт в годах',
+tood:'Где вы работали в последнее время и что делали?',toodP:'Например: жилой дом в Таллинне, 2024–2026, опалубка и заливка',
+oskus:'Что у вас есть?',keeled:'На каких языках можете общаться на работе?',
+s2:'Когда и где',algus:'Когда можете начать?',kp:'С какого числа?',elu:'Где вы живёте?',eluP:'Город или волость',piirk:'Где готовы работать?',
+luba:'Есть ли у вас право работать в Эстонии?',tasu:'Какую оплату в час вы ждёте, на руки?',tasuP:'Евро в час',vaba:'(можно не заполнять)',
+s3:'Как с вами связаться',nimi:'Имя и фамилия',tel:'Телефон',
+nous:'Можно сохранить ваши данные и предлагать вам другую работу в будущем?',
+stopp:'Данные нужны нам только для того, чтобы найти вам работу. Если вы не хотите получать предложения о работе, ответьте СТОП, и мы удалим вас из базы.',
+edasi:'Проверить анкету',valmis:'Проверьте анкету и отправьте её',juhis:'Анкета придёт прямо к нам.',saada:'Отправить анкету',saadan:'Отправляю…',eilainud:'Анкета не отправилась. Проверьте интернет и попробуйте ещё раз или отправьте её в WhatsApp.',palju:'Сегодня слишком много анкет. Отправьте её в WhatsApp.',
+wa:'Отправить в WhatsApp',kopeeri:'Скопировать текст',muuda:'Изменить ответы',uus:'Начать заново',
+abi:'Если WhatsApp не открывается, скопируйте текст и отправьте на номер ',kop:'Текст скопирован. Отправьте его на номер ',mark:'Текст выделен, скопируйте его вручную и отправьте на номер ',
+v_amet:'Выберите хотя бы одну работу.',v_muu:'Напишите, какая у вас профессия.',v_aasta:'Напишите стаж для каждой выбранной работы, например 3. Если опыта нет, напишите 0.',v_algus:'Выберите, когда можете начать.',v_kp:'Выберите дату: сегодня или позже.',v_elu:'Напишите город или волость.',v_nimi:'Напишите ваше имя.',v_tel:'Проверьте номер телефона.',v_nous:'Выберите да или нет.'}};
+// Valikud: [võti, eesti, vene]. Võtit ei muudeta, sest selle järgi jääb pooleli ankeet meelde.
+const V={
+ametid:['checkbox',[['bet','Betoneerija','Бетонщик'],['arm','Armeerija','Арматурщик'],['kee','Keevitaja','Сварщик'],['luk','Lukksepp','Слесарь'],['yld','Üldehitaja','Строитель-универсал'],['kip','Kipsitööd','Гипсокартонщик'],['maa','Maaler, krohvija','Маляр, штукатур'],['myy','Müürsepp','Каменщик'],['fas','Fassaad, soojustus','Фасадчик, утепление'],['kat','Katusetööd','Кровельщик'],['puu','Puusepp','Плотник'],['san','Santehnik','Сантехник'],['ele','Elektrik','Электрик'],['abi','Abitööline','Разнорабочий'],['too','Tootmine, ladu','Производство, склад'],['tos','Tõstukijuht','Водитель погрузчика'],['muu','Muu amet','Другая профессия']]],
+oskused:['checkbox',[['jl','B-kategooria juhiluba','Права категории B'],['au','Oma auto','Своя машина'],['tr','Oma tööriistad','Свой инструмент'],['jo','Loen jooniseid','Читаю чертежи'],['ks','Keevitaja tunnistus','Удостоверение сварщика'],['ts','Tõstuki luba','Права на погрузчик или подъёмник']]],
+keeled:['checkbox',[['et','Eesti','Эстонский'],['ru','Vene','Русский'],['en','Inglise','Английский'],['fi','Soome','Финский']]],
+algused:['radio',[['kohe','Kohe','Сразу'],['nad','Nädala jooksul','В течение недели'],['kuu','Kuu aja jooksul','В течение месяца'],['kp','Kindlast kuupäevast','С определённой даты'],['ei','Praegu tööd ei otsi','Сейчас работу не ищу']]],
+piirkonnad:['checkbox',[['ko','Kodu lähedal','Рядом с домом'],['ha','Tallinn ja Harjumaa','Таллинн и Харьюмаа'],['ee','Üle Eesti','По всей Эстонии'],['ma','Vajan majutust','Нужно жильё']]],
+load:['radio',[['jah','Jah','Да'],['ei','Vajan tööluba','Нужно разрешение на работу'],['ts','Ei tea täpselt','Точно не знаю']]],
+nousolek:['radio',[['jah','Jah','Да'],['ei','Ei','Нет']]]};
+const VALJAD=['muu','tood','kp','elu','tasu','nimi','tel'],VOTI='tooankeet';
+const $=i=>document.getElementById(i),t=i=>$(i).value.trim().replace(/[ \t]+/g,' ');
+let keel=/^#(et|ru)$/.test(location.hash)?location.hash.slice(1):/^(ru|uk|be)/.test(navigator.language||'')?'ru':'et';
+let valik={},aastad={},samm='vorm';
+const on=(r,k)=>(valik[r]||[]).includes(k),nr=()=>keel==='ru'?2:1;
+const seis=()=>({valik,aastad,samm,keel,v:Object.fromEntries(VALJAD.map(i=>[i,$(i).value]))});
+function salvesta(){try{localStorage.setItem(VOTI,JSON.stringify(seis()))}catch{}window.claude?.hot?.snapshot?.(seis)}
+function taasta(d){if(!d||typeof d!=='object')return;
+  for(const r in V){const o=V[r][1].map(x=>x[0]);valik[r]=Array.isArray(d.valik?.[r])?d.valik[r].filter(k=>o.includes(k)):[]}
+  for(const [k] of V.ametid[1])if(typeof d.aastad?.[k]==='string')aastad[k]=d.aastad[k];
+  for(const i of VALJAD)if(typeof d.v?.[i]==='string')$(i).value=d.v[i]}
+function joonistaAastad(){
+  const k=$('aastad');k.textContent='';
+  for(const x of V.ametid[1].filter(x=>on('ametid',x[0]))){
+    const r=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),n=document.createElement('input');
+    r.className='rida';b.textContent=x[0]==='muu'&&t('muu')||x[nr()];b.dataset.k=x[0];
+    n.type='text';n.inputMode='decimal';n.maxLength=4;n.id='aasta-'+x[0];n.value=aastad[x[0]]||'';n.setAttribute('aria-label',T[keel].aastaid+': '+b.textContent);
+    n.oninput=()=>{aastad[x[0]]=n.value;$('e-amet').textContent='';salvesta()};
+    s.append(n,T[keel].a);r.append(b,s);k.append(r)}
+}
+function kastid(){$('muu-kast').hidden=!on('ametid','muu');$('kp-kast').hidden=!on('algused','kp')}
+function joonista(){
+  const s=T[keel];document.documentElement.lang=keel;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=s[e.dataset.t]);
+  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=s[e.dataset.p]);
+  document.querySelectorAll('.err').forEach(e=>e.textContent='');
+  for(const k of ['et','ru'])$('k-'+k).setAttribute('aria-pressed',k===keel);
+  for(const r in V)$(r).innerHTML=V[r][1].map(x=>`<label><input type="${V[r][0]}" name="${r}" id="${r}-${x[0]}" value="${x[0]}"${on(r,x[0])?' checked':''}><span>${x[nr()]}</span></label>`).join('');
+  $('firma').textContent=FIRMA;$('jalus').textContent=[FIRMA_ANDMED,'WhatsApp '+TEL_KIRJAS].filter(Boolean).join(', ');
+  $('k-teade').textContent='';
+  joonistaAastad();kastid();if(samm==='valmis')taidaValmis();
+}
+function vaheta(k){keel=k;joonista();salvesta()}
+$('k-et').onclick=()=>vaheta('et');$('k-ru').onclick=()=>vaheta('ru');
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#(et|ru)$/);if(m)vaheta(m[1])});
+$('vorm').addEventListener('change',e=>{
+  const r=e.target.name;if(!V[r])return;
+  valik[r]=[...document.querySelectorAll(`input[name="${r}"]:checked`)].map(x=>x.value);
+  if(r==='ametid')joonistaAastad();
+  const v={ametid:'e-amet',algused:'e-algus',nousolek:'e-nous'}[r];if(v)$(v).textContent='';
+  kastid();salvesta()});
+$('vorm').addEventListener('input',e=>{
+  const v={muu:'e-amet',kp:'e-algus',elu:'e-elu',nimi:'e-nimi',tel:'e-tel'}[e.target.id];if(v)$(v).textContent='';
+  if(e.target.id==='muu')joonistaAastad();salvesta()});
+const arv=k=>(aastad[k]||'').trim().replace(',','.'),arvOk=k=>/^\d{1,2}(\.\d)?$/.test(arv(k))&&+arv(k)<=60;
+const tana=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+function kontrolli(){
+  const s=T[keel],vead=[],viga=(e,f,k)=>{$(e).textContent=k?s[k]:'';if(k)vead.push(f)};
+  const a=valik.ametid||[],halb=V.ametid[1].map(x=>x[0]).find(k=>a.includes(k)&&!arvOk(k));
+  if(!a.length)viga('e-amet','ametid-bet','v_amet');else if(a.includes('muu')&&!t('muu'))viga('e-amet','muu','v_muu');else viga('e-amet','aasta-'+halb,halb?'v_aasta':'');
+  if(!valik.algused?.length)viga('e-algus','algused-kohe','v_algus');else viga('e-algus','kp',on('algused','kp')&&!($('kp').value>=tana())?'v_kp':'');
+  viga('e-elu','elu',t('elu')?'':'v_elu');viga('e-nimi','nimi',t('nimi')?'':'v_nimi');
+  viga('e-tel','tel',t('tel').replace(/\D/g,'').length>=7?'':'v_tel');viga('e-nous','nousolek-jah',valik.nousolek?.length?'':'v_nous');
+  if(vead.length){const e=$(vead[0]);e.focus({preventScroll:true});e.scrollIntoView({block:'center'})}
+  return !vead.length;
+}
+// Ankeedi esimene rida ütleb eesti keeles kohe ära, kes, mida ja millal. Vene keeles täitjal on read mõlemas keeles.
+function koosta(){
+  const ru=keel==='ru',kp=$('kp').value.split('-').reverse().join('.');
+  const nimed=(r,i)=>V[r][1].filter(x=>on(r,x[0])).map(x=>x[i]);
+  const ametid=i=>V.ametid[1].filter(x=>on('ametid',x[0])).map(x=>(x[0]==='muu'?t('muu'):x[i])+' '+arv(x[0]).replace('.',',')+(i===1?' a':' л.')).join(', ');
+  const algus=i=>on('algused','kp')?kp:nimed('algused',i)[0];
+  const rida=(e,r,ve,vr)=>ve?[ru?`${e} / ${r}: ${ve}${vr&&vr!==ve?' / '+vr:''}`:`${e}: ${ve}`]:[];
+  const list=(e,r,k)=>rida(e,r,nimed(k,1).join(', '),nimed(k,2).join(', '));
+  const pea=on('algused','ei')?'PRAEGU EI OTSI':'VABA '+(on('algused','kp')?'ALATES '+kp:algus(1).toUpperCase());
+  return ['TÖÖANKEET',[pea,ametid(1),t('elu'),t('nimi')].join(' | '),'',
+    ...rida('Nimi','Имя',t('nimi')),...rida('Telefon','Телефон',t('tel')),
+    ...rida('Amet ja kogemus','Профессия и опыт',ametid(1),ametid(2)),
+    ...rida('Viimased tööd','Последняя работа',t('tood')),
+    ...list('Olemas','Есть','oskused'),...list('Keeled','Языки','keeled'),
+    ...rida('Saab alustada','Могу начать',algus(1),algus(2)),
+    ...rida('Elukoht','Место жительства',t('elu')),...list('Valmis töötama','Где готов работать','piirkonnad'),
+    ...list('Õigus Eestis töötada','Право работать в Эстонии','load'),
+    ...rida('Tasu ootus kätte, €/h','Оплата на руки, €/ч',t('tasu')),
+    ...list('Andmed võib alles hoida ja tööd pakkuda','Можно хранить данные и предлагать работу','nousolek')].join('\n');
+}
+function taidaValmis(){const s=koosta();$('tekst').textContent=s;$('wa').href=`https://wa.me/${TEL}?text=${encodeURIComponent(s)}`}
+function naita(k){samm=k;if(k==='valmis')taidaValmis();$('vorm').hidden=k!=='vorm';$('valmis').hidden=k!=='valmis';salvesta()}
+$('vorm').addEventListener('submit',e=>{e.preventDefault();if(!kontrolli())return;naita('valmis');$('valmis').focus({preventScroll:true});$('valmis').scrollIntoView()});
+$('kopeeri').onclick=async()=>{let k='kop';
+  try{await navigator.clipboard.writeText($('tekst').textContent)}catch{getSelection().selectAllChildren($('tekst'));k='mark'}
+  $('k-teade').textContent=T[keel][k]+TEL_KIRJAS+'.'};
+$('saada').onclick=async()=>{
+  const b=$('saada'),s=T[keel];b.disabled=true;b.textContent=s.saadan;$('e-saada').textContent='';
+  try{const h=RGK.loe(),tekst=koosta(),v=await RGK.kysi({a:'ankeet',v:h.v,nimi:t('nimi'),tel:t('tel'),keel,tekst,kokkuvote:tekst.split('\n')[1],hoida:on('nousolek','jah'),lisa:$('lisa-vali').value});
+    RGK.hoia({...h,v:v.v,keel});try{localStorage.removeItem(VOTI)}catch{}
+    location.href='index.html'}
+  catch(x){$('e-saada').textContent=x.message==='palju'?s.palju:s.eilainud;$('varu').hidden=false}
+  b.disabled=false;b.textContent=T[keel].saada};
+$('muuda').onclick=()=>{naita('vorm');scrollTo(0,0)};
+$('uus').onclick=()=>{valik={};aastad={};VALJAD.forEach(i=>$(i).value='');samm='vorm';joonista();naita('vorm');try{localStorage.removeItem(VOTI)}catch{}scrollTo(0,0)};
+try{taasta(JSON.parse(localStorage.getItem(VOTI)))}catch{}
+joonista();
+window.claude?.hot?.ready?.(d=>{if(!d?.v)return;taasta(d);if(d.keel in T)keel=d.keel;joonista();if(d.samm==='valmis')naita('valmis')});
+}
+</script>
+</body>
+</html>

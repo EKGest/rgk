@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>RGK mehed</title>
+<link rel="manifest" href="juht.webmanifest">
+<link rel="icon" href="ikoon-192.png">
+<link rel="stylesheet" href="stiil.css">
+</head>
+<body>
+<header><div class="in">
+<div class="ules"><h1>RGK mehed</h1><button type="button" class="link" id="uuenda">Uuenda</button></div>
+<p id="seis"><span id="kokku"></span><span id="olek" role="status"></span></p>
+</div></header>
+<main class="in">
+<section id="teade" hidden><p id="teade-tekst" style="margin:0"></p></section>
+<div id="sisu" hidden>
+<section id="tahele" hidden><h2>Vaata üle</h2><div id="tahele-read"></div></section>
+<section id="uued" hidden><h2>Uued ankeedid</h2><div id="uued-read"></div></section>
+<section><div class="kuu"><button type="button" class="nool" id="eelmine" aria-label="Eelmine kuu">‹</button><h2 id="kuu-nimi"></h2><button type="button" class="nool" id="jargmine" aria-label="Järgmine kuu">›</button></div><p id="summa"></p><div class="f" id="otsi-kast" hidden><label class="lab" for="otsi">Otsi meest või klienti</label><input type="text" id="otsi" autocomplete="off"></div><div id="mehed"></div></section>
+<section id="kliendid-kast" hidden><h2>Tunnid kliendi kaupa</h2><div id="kliendid"></div></section>
+<section><details id="lisa-kast"><summary>Lisa mees, kes on juba tööl</summary>
+<form id="lisa" novalidate style="margin-top:12px">
+<div class="f"><label class="lab" for="l-nimi">Ees- ja perekonnanimi</label><input type="text" id="l-nimi" maxlength="80" autocomplete="off"></div>
+<div class="f"><label class="lab" for="l-tel">Telefon</label><input type="tel" id="l-tel" maxlength="20" placeholder="+372" autocomplete="off"></div>
+<div class="f"><label class="lab" for="l-klient">Klient <span class="opt">(võib jätta tühjaks)</span></label><input type="text" id="l-klient" maxlength="80" autocomplete="off"></div>
+<fieldset><legend>Keel</legend><div class="chips"><label><input type="radio" name="keel" value="ru" checked><span>Vene</span></label><label><input type="radio" name="keel" value="et"><span>Eesti</span></label></div></fieldset>
+<p class="err" id="e-lisa" role="alert"></p><button class="btn pea" type="submit">Lisa mees</button></form></details></section>
+<section id="reserv-kast" hidden><details><summary id="reserv-nimi"></summary><div id="reserv"></div></details></section>
+<section id="lopp-kast" hidden><details><summary id="lopp-nimi"></summary><div id="lopetanud"></div></details></section>
+</div>
+</main>
+<footer class="in"><p class="vaike">Isikukood ja kontonumber on ainult sinu Google’i tabelis lehel Lepinguandmed, siin neid ei näidata.</p></footer>
+<script src="seaded.js"></script>
+<script src="juht.js"></script>
+</body>
+</html>

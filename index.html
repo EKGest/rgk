@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>RGK Karu Grupp</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikoon-192.png">
+<link rel="apple-touch-icon" href="ikoon-192.png">
+<link rel="stylesheet" href="stiil.css">
+</head>
+<body>
+<header><div class="in">
+<div class="ules"><span class="logo">RGK Karu Grupp</span><div class="keel"><button type="button" id="k-et" lang="et">Eesti</button><button type="button" id="k-ru" lang="ru">Русский</button></div></div>
+<p id="seis"><span id="seis-nimi"></span><span id="seis-sync" role="status"></span></p>
+<nav class="vaated" id="vaated" hidden><button type="button" id="v-tunnid" data-t="tunnidNupp"></button><button type="button" id="v-pakett" data-t="pakettNupp"></button></nav>
+</div></header>
+<main class="in">
+<section id="vastuvott" hidden><h2 id="vv-pealkiri"></h2><p id="vv-tekst"></p><a class="btn pea" id="vv-ankeet" href="ankeet.html"></a><p class="vaike" id="vv-abi"></p><details id="kleebi"><summary data-t="kleebiL"></summary><form id="kleebi-vorm" novalidate><label class="lab" for="kleebi-link" data-t="kleebiP"></label><input type="text" id="kleebi-link" autocomplete="off"><p class="err" id="e-kleebi" role="alert"></p><button class="btn" type="submit" data-t="kleebiN"></button></form></details></section>
+<section id="paigalda" hidden><h2 data-t="paigaldaH"></h2><p data-t="paigaldaP" style="margin:0"></p><button class="btn pea" type="button" id="paigalda-nupp" data-t="paigaldaN"></button></section>
+<div id="vaade-tunnid" hidden>
+<section id="lisa" tabindex="-1">
+<div class="f" id="puudu-paevad" hidden><p class="lab" data-t="puuduP"></p><div class="chips" id="puudu-read"></div></div>
+<h2 id="vormi-pealkiri"></h2>
+<form id="vorm" novalidate>
+<div class="f"><p class="lab" id="paev-silt" data-t="paev"></p><div class="chips"><button type="button" id="tana" data-t="tana"></button><button type="button" id="eile" data-t="eile"></button><button type="button" id="muupaev" data-t="muupaev"></button></div><div id="paev-kast"><input type="date" id="paev" aria-labelledby="paev-silt"></div><p class="vaike" id="oo" data-t="oo" style="margin-top:6px"></p><p class="err" id="e-paev" role="alert"></p></div>
+<fieldset><legend data-t="mis"></legend><div class="chips" id="liik"></div></fieldset>
+<div id="too">
+<div class="f"><label class="lab" for="objekt" data-t="objekt"></label><div class="chips" id="objektid"></div><input type="text" id="objekt" maxlength="80" autocomplete="off"><p class="err" id="e-objekt" role="alert"></p></div>
+<div class="f"><label class="lab" for="tunnid" data-t="tunnid"></label><div class="samm"><button type="button" id="maha">−</button><input type="text" id="tunnid" inputmode="decimal" maxlength="5" autocomplete="off"><button type="button" id="juurde">+</button></div><p class="err" id="e-tunnid" role="alert"></p></div>
+<fieldset><legend data-t="louna"></legend><div class="chips" id="louna"></div><p class="err" id="e-louna" role="alert"></p></fieldset>
+</div>
+<fieldset id="puudu" hidden><legend data-t="miks"></legend><div class="chips" id="pohjus"></div><p class="err" id="e-pohjus" role="alert"></p></fieldset>
+<button type="button" class="link" id="ava-markus" data-t="avaMarkus" style="margin-bottom:8px"></button>
+<div class="f" id="markus-kast" hidden><label class="lab" for="markus"><span data-t="markus"></span> <span class="opt" data-t="vaba"></span></label><input type="text" id="markus" maxlength="140" autocomplete="off"></div>
+<button class="btn pea" type="submit" id="salvesta"></button>
+<button class="btn" type="button" id="teine" data-t="teine" hidden></button>
+<p id="teade" role="status"></p>
+</form>
+</section>
+<section>
+<div class="kuu"><button type="button" class="nool" id="eelmine">‹</button><h2 id="kuu-nimi"></h2><button type="button" class="nool" id="jargmine">›</button></div>
+<p id="summa"></p>
+<div class="paevad" id="kalender"></div>
+<div id="loend"></div>
+</section>
+</div>
+<div id="vaade-pakett" hidden><section><h2 data-t="pakettH"></h2><div id="sammud"></div></section></div>
+</main>
+<footer class="in"><p class="vaike"><span data-t="kysimus"></span> <a href="https://wa.me/37254740446">+372 5474 0446</a></p><p class="vaike">RGK Karu Grupp OÜ</p></footer>
+<script src="seaded.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
