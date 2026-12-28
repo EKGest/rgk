@@ -11,23 +11,23 @@
 <link rel="stylesheet" href="stiil.css">
 </head>
 <body>
-<header><div class="in"><div class="ules"><span class="logo">RGK Karu Grupp</span></div><p id="seis"><span id="klient"></span><span id="olek" role="status">Laen…</span></p></div></header>
+<header><div class="in"><div class="ules"><span class="logo">RGK Karu Grupp</span><div class="keel"><button type="button" id="k-et" lang="et" aria-label="Eesti keeles">ET</button><button type="button" id="k-ru" lang="ru" aria-label="На русском">RU</button><button type="button" id="k-en" lang="en" aria-label="In English">EN</button></div></div><p id="seis"><span id="klient"></span><span id="olek" role="status"></span></p></div></header>
 <main class="in">
-<section id="teade" hidden><p id="teade-tekst" style="margin:0" role="alert"></p><button type="button" class="btn" id="uuesti">Proovi uuesti</button></section>
+<section id="teade" hidden><p id="teade-tekst" style="margin:0" role="alert"></p><button type="button" class="btn" id="uuesti" data-t="uuesti">Proovi uuesti</button></section>
 <div id="sisu" hidden>
 <section id="valmis" hidden><h2 id="valmis-h"></h2><p id="valmis-p" style="margin:0"></p></section>
 <section><h2 id="pealkiri"></h2><p id="summa"></p><div id="mehed"></div></section>
-<section id="vastus"><h2>Kas tunnid on õiged?</h2>
+<section id="vastus"><h2 data-t="kas">Kas tunnid on õiged?</h2>
 <form id="vorm" novalidate>
-<div class="f"><label class="lab" for="nimi">Teie nimi</label><input type="text" id="nimi" maxlength="80" autocomplete="name"></div>
-<div class="f" id="markus-kast" hidden><label class="lab" for="markus">Mis on valesti? Kirjutage mees, päev ja õiged tunnid</label><textarea id="markus" rows="4" maxlength="500"></textarea></div>
+<div class="f"><label class="lab" for="nimi" data-t="nimi">Teie nimi</label><input type="text" id="nimi" maxlength="80" autocomplete="name"></div>
+<div class="f" id="markus-kast" hidden><label class="lab" for="markus" data-t="markus">Mis on valesti? Kirjutage mees, päev ja õiged tunnid</label><textarea id="markus" rows="4" maxlength="500"></textarea></div>
 <p class="err" id="viga" role="alert"></p>
 <button class="btn pea" type="submit" id="jah">Kinnitan tunnid</button>
 <button class="btn" type="button" id="ei">Midagi on valesti</button>
 </form></section>
 </div>
 </main>
-<footer class="in"><p class="vaike">Küsimuste korral: <a href="tel:+37254740446">+372 5474 0446</a></p><p class="vaike">RGK Karu Grupp OÜ</p></footer>
+<footer class="in"><p class="vaike"><span data-t="kysi">Küsimuste korral:</span> <a href="tel:+37254740446">+372 5474 0446</a></p><p class="vaike">RGK Karu Grupp OÜ</p></footer>
 <script src="seaded.js"></script>
 <script src="klient.js"></script>
 </body>

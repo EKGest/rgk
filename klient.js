@@ -1,32 +1,48 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KUUD='Jaanuari Veebruari Märtsi Aprilli Mai Juuni Juuli Augusti Septembri Oktoobri Novembri Detsembri'.split(' '),PAEV='E T K N R L P'.split(' ');
-const kp=p=>p.slice(0,10).split('-').reverse().join('.'),arv=h=>String(Math.round(h*100)/100).replace('.',',');
+// Klient valib keele ise ja telefon jätab selle meelde. Venekeelne telefon alustab vene keeles.
+const T={
+et:{kuud:'Jaanuari Veebruari Märtsi Aprilli Mai Juuni Juuli Augusti Septembri Oktoobri Novembri Detsembri'.split(' '),paev:'E T K N R L P'.split(' '),leht:'Töötundide kinnitamine',laen:'Laen…',saadan:'Saadan…',uuesti:'Proovi uuesti',kas:'Kas tunnid on õiged?',nimi:'Teie nimi',markus:'Mis on valesti? Kirjutage mees, päev ja õiged tunnid',kysi:'Küsimuste korral:',
+  tunnid:(k,a)=>`${k} ${a} töötunnid`,kokku:(n,h,p)=>`${n} ${n===1?'mees':'meest'}, kokku ${h} h. Viimane päev kirjas ${p}.`,tyhi:'Tunde ei ole kirjas.',sees:'lõuna on tundide sees',maha:'lõuna on maha arvatud',
+  kinnitatud:'Tunnid on kinnitatud',kaes:'Teie märkus on käes',aitah:(n,p,k)=>`${n}, ${p} kell ${k}. Aitäh!`,parandame:m=>`„${m}“ Vaatame selle üle ja anname teada. Pärast parandamist saate tunnid siinsamas kinnitada.`,mis:'Kirjutage, mis on valesti.',saada:'Saada märkus',jah:'Kinnitan tunnid',tagasi:'Tagasi',ei:'Midagi on valesti',levi:'Ei läinud läbi. Kontrollige internetti ja proovige uuesti.',
+  viga:{voti:'See link enam ei kehti. Küsige meilt uus link.',puudu:'Kirjutage oma nimi.',muutus:'Tunnid muutusid vahepeal. Vaadake need uuesti üle ja kinnitage siis.',kinni:'Keegi teine salvestab just, proovige uuesti.'}},
+ru:{kuud:'январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь'.split(' '),paev:'Пн Вт Ср Чт Пт Сб Вс'.split(' '),leht:'Подтверждение рабочих часов',laen:'Загружаю…',saadan:'Отправляю…',uuesti:'Попробовать ещё раз',kas:'Часы указаны верно?',nimi:'Ваше имя',markus:'Что неверно? Напишите имя рабочего, день и правильные часы',kysi:'Если есть вопросы:',
+  tunnid:(k,a)=>`Рабочие часы за ${k} ${a}`,kokku:(n,h,p)=>`Рабочих: ${n}, всего ${h} ч. Последний записанный день: ${p}.`,tyhi:'Часы не записаны.',sees:'обед входит в часы',maha:'обед вычтен',
+  kinnitatud:'Часы подтверждены',kaes:'Ваше замечание получено',aitah:(n,p,k)=>`${n}, ${p} в ${k}. Спасибо!`,parandame:m=>`«${m}» Мы проверим и сообщим вам. После исправления вы сможете подтвердить часы на этой же странице.`,mis:'Напишите, что неверно.',saada:'Отправить замечание',jah:'Подтверждаю часы',tagasi:'Назад',ei:'Есть ошибка',levi:'Не отправилось. Проверьте интернет и попробуйте ещё раз.',
+  viga:{voti:'Эта ссылка больше не действует. Попросите у нас новую.',puudu:'Напишите своё имя.',muutus:'За это время часы изменились. Проверьте их ещё раз и затем подтвердите.',kinni:'Сейчас сохраняет кто-то другой, попробуйте ещё раз.'}},
+en:{kuud:'January February March April May June July August September October November December'.split(' '),paev:'Mon Tue Wed Thu Fri Sat Sun'.split(' '),leht:'Confirm working hours',laen:'Loading…',saadan:'Sending…',uuesti:'Try again',kas:'Are the hours correct?',nimi:'Your name',markus:"What's wrong? Write the worker's name, the day and the correct hours",kysi:'Questions?',
+  tunnid:(k,a)=>`Working hours, ${k} ${a}`,kokku:(n,h,p)=>`${n} ${n===1?'worker':'workers'}, ${h} h in total. Last day entered: ${p}.`,tyhi:'No hours entered.',sees:'lunch is included in the hours',maha:'lunch is deducted',
+  kinnitatud:'The hours are confirmed',kaes:'We have your comment',aitah:(n,p,k)=>`${n}, ${p} at ${k}. Thank you!`,parandame:m=>`“${m}” We'll check it and let you know. Once it's corrected, you can confirm the hours on this page.`,mis:"Write what's wrong.",saada:'Send comment',jah:'Confirm the hours',tagasi:'Back',ei:"Something's wrong",levi:"It didn't go through. Check your internet connection and try again.",
+  viga:{voti:'This link is no longer valid. Please ask us for a new one.',puudu:'Enter your name.',muutus:'The hours have changed in the meantime. Please check them again and then confirm.',kinni:'Someone else is saving right now, please try again.'}}};
+let keel;try{keel=localStorage.getItem('rgk-kliendi-keel')}catch{}if(!T[keel])keel=/^ru/i.test(navigator.language)?'ru':'et';
+const kp=p=>p.slice(0,10).split('-').reverse().join('.'),arv=h=>{const s=String(Math.round(h*100)/100);return keel==='en'?s:s.replace('.',',')};
 const np=p=>{const [a,k,d]=p.split('-').map(Number);return (new Date(a,k-1,d).getDay()+6)%7},summa=r=>r.reduce((s,t)=>s+t.h,0);
 // Võti jääb aadressiribale, et klient saaks lehe uuesti avada.
 const v=location.hash.match(/^#k=([0-9a-f]{40})$/)?.[1];let D=null,vale=false;
-const VEAD={voti:'See link enam ei kehti. Küsige meilt uus link.',puudu:'Kirjutage oma nimi.',muutus:'Tunnid muutusid vahepeal. Vaadake need uuesti üle ja kinnitage siis.',kinni:'Keegi teine salvestab just, proovige uuesti.'};
-const tekst=x=>x.vastus&&VEAD[x.message]||'Ei läinud läbi. Kontrollige internetti ja proovige uuesti.';
-async function lae(){$('teade').hidden=true;$('olek').textContent='Laen…';
+const tekst=x=>x.vastus&&T[keel].viga[x.message]||T[keel].levi;
+async function lae(){$('teade').hidden=true;$('olek').textContent=T[keel].laen;
   try{if(!v){const e=new Error('voti');e.vastus=true;throw e}D=await RGK.kysi({a:'kliendiVaade',v});joonista()}
   catch(x){$('teade').hidden=false;$('teade-tekst').textContent=tekst(x);$('uuesti').hidden=x.vastus&&x.message==='voti'}
   $('olek').textContent=''}
-function joonista(){const [a,k]=D.kuu.split('-'),M=D.mehed,koik=M.flatMap(m=>m.read),ok=D.vastus==='kinnitatud';
-  $('sisu').hidden=false;$('klient').textContent=D.klient;$('pealkiri').textContent=`${KUUD[k-1]} ${a} töötunnid`;
-  $('summa').textContent=koik.length?`${M.length} ${M.length===1?'mees':'meest'}, kokku ${arv(summa(koik))} h. Viimane päev kirjas ${kp(koik.map(t=>t.p).sort().at(-1))}.`:'Tunde ei ole kirjas.';
-  $('mehed').innerHTML=M.map(m=>`<details class="mees" open><summary><span class="y"><span>${esc(m.nimi)}</span><span>${arv(summa(m.read))} h</span></span></summary><table class="tab">${m.read.map(t=>`<tr><td>${PAEV[np(t.p)]} ${kp(t.p).slice(0,5)} ${esc(t.o)}<br><small class="a">${t.l==='sees'?'lõuna on tundide sees':'lõuna on maha arvatud'}</small></td><td>${arv(t.h)} h</td></tr>`).join('')}</table></details>`).join('');
-  $('valmis').hidden=!D.vastus;$('valmis-h').textContent=ok?'Tunnid on kinnitatud':'Teie märkus on käes';
-  $('valmis-p').textContent=ok?`${D.vastas}, ${kp(D.aeg)} kell ${D.aeg.slice(11)}. Aitäh!`:`„${D.markus}“ Vaatame selle üle ja anname teada. Pärast parandamist saate tunnid siinsamas kinnitada.`;
+function joonista(){const s=T[keel],[a,k]=D.kuu.split('-'),M=D.mehed,koik=M.flatMap(m=>m.read),ok=D.vastus==='kinnitatud',h=keel==='ru'?'ч':'h';
+  $('sisu').hidden=false;$('klient').textContent=D.klient;$('pealkiri').textContent=s.tunnid(s.kuud[k-1],a);
+  $('summa').textContent=koik.length?s.kokku(M.length,arv(summa(koik)),kp(koik.map(t=>t.p).sort().at(-1))):s.tyhi;
+  $('mehed').innerHTML=M.map(m=>`<details class="mees" open><summary><span class="y"><span>${esc(m.nimi)}</span><span>${arv(summa(m.read))} ${h}</span></span></summary><table class="tab">${m.read.map(t=>`<tr><td>${s.paev[np(t.p)]} ${kp(t.p).slice(0,5)} ${esc(t.o)}<br><small class="a">${t.l==='sees'?s.sees:s.maha}</small></td><td>${arv(t.h)} ${h}</td></tr>`).join('')}</table></details>`).join('');
+  $('valmis').hidden=!D.vastus;$('valmis-h').textContent=ok?s.kinnitatud:s.kaes;
+  $('valmis-p').textContent=ok?s.aitah(D.vastas,kp(D.aeg),D.aeg.slice(11)):s.parandame(D.markus);
   $('vastus').hidden=ok||!koik.length}
 async function vasta(vastus){const nimi=$('nimi').value.trim(),markus=$('markus').value.trim();
-  $('viga').textContent=!nimi?VEAD.puudu:vastus==='ei'&&!markus?'Kirjutage, mis on valesti.':'';if($('viga').textContent)return;
-  for(const b of ['jah','ei'])$(b).disabled=true;$('olek').textContent='Saadan…';
+  $('viga').textContent=!nimi?T[keel].viga.puudu:vastus==='ei'&&!markus?T[keel].mis:'';if($('viga').textContent)return;
+  for(const b of ['jah','ei'])$(b).disabled=true;$('olek').textContent=T[keel].saadan;
   try{D=await RGK.kysi({a:'kliendiVastus',v,vastus,nimi,markus,jalg:D.jalg});vale=false;vorm();joonista();$('valmis').scrollIntoView()}
   catch(x){if(x.vastus&&x.message==='muutus'){await lae();$('pealkiri').scrollIntoView()}$('viga').textContent=tekst(x)}
   for(const b of ['jah','ei'])$(b).disabled=false;$('olek').textContent=''}
-function vorm(){$('markus-kast').hidden=!vale;$('jah').textContent=vale?'Saada märkus':'Kinnitan tunnid';$('ei').textContent=vale?'Tagasi':'Midagi on valesti'}
+function vorm(){const s=T[keel];$('markus-kast').hidden=!vale;$('jah').textContent=vale?s.saada:s.jah;$('ei').textContent=vale?s.tagasi:s.ei}
 $('ei').onclick=()=>{vale=!vale;$('viga').textContent='';vorm();if(vale)$('markus').focus()};
 $('vorm').addEventListener('submit',e=>{e.preventDefault();vasta(vale?'ei':'jah')});
 $('uuesti').onclick=lae;addEventListener('hashchange',()=>location.reload());
+function tolgi(){document.documentElement.lang=keel;document.title=T[keel].leht;for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[keel][e.dataset.t];for(const l in T)$('k-'+l).setAttribute('aria-pressed',l===keel);$('viga').textContent='';vorm();if(D)joonista()}
+for(const l in T)$('k-'+l).onclick=()=>{keel=l;try{localStorage.setItem('rgk-kliendi-keel',l)}catch{}tolgi();if(!D&&!$('teade').hidden)lae()};
+tolgi();
 lae();
 }
