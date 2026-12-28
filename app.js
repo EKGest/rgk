@@ -136,6 +136,7 @@ function joonista(tasa){
   const vv=halb?['vana','vanaP','']:!S.v?['teretulemast','teretulemastP','ankeetN']:!x?[kysitud?'ootan':'laen','','']:x.roll==='kandidaat'?['kasH','kasP','ankeetM']:x.roll==='lopetanud'?['lopp','loppP','ankeetM']:null;
   $('vastuvott').hidden=!vv;
   if(vv){$('vv-pealkiri').textContent=s[vv[0]];$('vv-tekst').textContent=vv[1]?s[vv[1]]:'';$('vv-ankeet').hidden=!vv[2];$('vv-ankeet').textContent=vv[2]?s[vv[2]]:'';$('vv-ankeet').href='ankeet.html#'+keel;$('vv-abi').textContent=''}
+  $('juhile').hidden=ajutine||!S.j;
   $('kleebi').hidden=!!S.v&&!halb;
   $('paigalda').hidden=!paigaldus||!S.v;
   joonistaMeele(x);
@@ -256,16 +257,20 @@ $('sammud').addEventListener('submit',async e=>{e.preventDefault();const f=e.tar
 
 /* ---- meeldetuletus ---- */
 // Nupp on näha alles siis, kui teavitused on andmepoolel sisse lülitatud.
+// Kui äpp eemaldati ja paigaldati uuesti, on server arvamusel, et teavitus on sees, aga telefonis seda enam ei ole.
+let siinOlemas=true;
+(async()=>{if(!('serviceWorker' in navigator&&'PushManager' in window))return;try{const r=await navigator.serviceWorker.ready;siinOlemas=!!(await r.pushManager.getSubscription())&&Notification.permission==='granted';if(seis())joonistaMeele(seis())}catch{}})();
+const meelSees=x=>x.teavitus&&siinOlemas;
 function joonistaMeele(x){const s=t(),saab=!ajutine&&viga!=='voti'&&x?.roll==='tootaja'&&x.push&&'PushManager' in window&&'serviceWorker' in navigator;
-  $('meele').hidden=!saab;if(!saab)return;$('meele-tekst').textContent=x.teavitus?s.meeleOn:s.meeleP;$('meele-nupp').textContent=x.teavitus?s.meeleV:s.meeleN;$('meele-nupp').className=x.teavitus?'link':'btn'}
+  $('meele').hidden=!saab;if(!saab)return;$('meele-tekst').textContent=meelSees(x)?s.meeleOn:s.meeleP;$('meele-nupp').textContent=meelSees(x)?s.meeleV:s.meeleN;$('meele-nupp').className=meelSees(x)?'link':'btn'}
 $('meele-nupp').onclick=async()=>{const b=$('meele-nupp'),x=seis();b.disabled=true;$('e-meele').textContent='';
   try{const r=await navigator.serviceWorker.ready;let aadress='';
-    if(x.teavitus)await (await r.pushManager.getSubscription())?.unsubscribe();
+    if(meelSees(x))await (await r.pushManager.getSubscription())?.unsubscribe();
     else{if(await Notification.requestPermission()!=='granted')throw 0;
       const voti=Uint8Array.from(atob(x.push.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
       aadress=(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:voti})).endpoint;
       await (await caches.open('rgk-keel')).put('keel',new Response(keel))}
-    const {ok,...v}=await RGK.kysi({a:'teavitus',v:S.v,aadress});S.seis=v;hoia();joonista(true)}
+    const {ok,...v}=await RGK.kysi({a:'teavitus',v:S.v,aadress});S.seis=v;siinOlemas=!!aadress;hoia();joonista(true)}
   catch{$('e-meele').textContent=t().meeleViga}
   b.disabled=false};
 

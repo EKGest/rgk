@@ -96,7 +96,7 @@ ${x.vastatud?'':`<button type="button" class="btn pea" data-t="vastatud" data-id
 let minuAadress='';
 const registreering=async()=>(await navigator.serviceWorker.getRegistrations()).find(r=>r.scope.endsWith('/juht.html'));
 const saabTeavitada=()=>'PushManager' in window&&'serviceWorker' in navigator&&!!D?.push;
-async function loeTeavitus(){if(!('PushManager' in window&&'serviceWorker' in navigator))return;try{minuAadress=(await (await registreering())?.pushManager.getSubscription())?.endpoint||''}catch{}joonista()}
+async function loeTeavitus(){if(!('PushManager' in window&&'serviceWorker' in navigator))return;try{minuAadress=(await (await registreering())?.pushManager.getSubscription())?.endpoint||'';if(Notification.permission!=='granted')minuAadress=''}catch{}joonista()}
 function joonistaTeavitus(){const sees=!!minuAadress&&(D.teated||[]).includes(minuAadress);$('teavita').hidden=!saabTeavitada();
   $('teavita-tekst').textContent=sees?'Teavitus on selles seadmes sees.':'Kui klient saadab päringu, tuleb sulle kohe telefoni teade.';$('teavita-nupp').textContent=sees?'Lülita välja':'Teata mulle uuest päringust';$('teavita-nupp').className=sees?'link':'btn';$('teavita-nupp').dataset.sees=sees?1:''}
 $('teavita-nupp').onclick=async()=>{const b=$('teavita-nupp'),sees=!!b.dataset.sees;b.disabled=true;$('e-teavita').textContent='';
