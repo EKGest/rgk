@@ -1,5 +1,5 @@
 // API on Google'i skripti aadress (lõpeb /exec). Võtmeid ega andmeid siia ei panda, see fail on avalik.
-const API = '';
+const API = 'https://script.google.com/macros/s/AKfycbwJcstjLtdrXFu0VRrggF32_-ftYKVY0sLBWXsfrDHQJF2lyZYGYp8ADDJFHyPtZRkcOQ/exec';
 const RGK = {
   TEL: '37254740446', TEL_KIRJAS: '+372 5474 0446',
   loe() { try { return JSON.parse(localStorage.getItem('rgk')) || {}; } catch { return {}; } },
