@@ -101,3 +101,9 @@ details>summary{min-height:44px;display:flex;align-items:center;font-weight:600;
 .tab{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}.tab td{border-bottom:1px solid var(--line);padding:7px 0;vertical-align:top;overflow-wrap:anywhere}.tab td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
 a{color:inherit}
 @media(prefers-color-scheme:dark){.keel,.nool{color-scheme:dark}}
+textarea{width:100%;padding:12px 14px;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;resize:vertical}
+textarea:focus-visible{outline:3px solid light-dark(#8a6d00,#fff);outline-offset:2px}
+.paber{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);gap:8px;margin-bottom:8px}
+.kirje .hoia,td.hoia{color:var(--bad);font-weight:600}
+.kirje .ok{font-weight:600}
+.meelde{display:inline-flex;align-items:center;font-weight:400}

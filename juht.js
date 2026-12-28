@@ -1,6 +1,7 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KUUD='Jaanuar Veebruar Märts Aprill Mai Juuni Juuli August September Oktoober November Detsember'.split(' ');
+const OMASTAV='jaanuari veebruari märtsi aprilli mai juuni juuli augusti septembri oktoobri novembri detsembri'.split(' ');
 const PAEV='E T K N R L P'.split(' '),POHJUS={haige:'haige',vaba:'vaba päev',seis:'objektil polnud tööd',muu:'muu põhjus'};
 const AMETID='Abitööline Armeerija Betoneerija Elektrik Fassaaditööline Keevitaja Lihvija Maaler Müürsepp Puusepp Santehnik Üldehitaja'.split(' ');
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),tana=()=>iso(new Date());
@@ -14,8 +15,8 @@ const pluss=(p,n)=>{const [a,k,d]=p.split('-').map(Number);return iso(new Date(a
 const m=location.hash.match(/^#j=([0-9a-f]{40})$/);let S=RGK.loe();
 if(m){S={...S,j:m[1]};RGK.hoia(S)}
 if(location.hash)try{history.replaceState(null,'',location.pathname)}catch{}
-let uusObjekt=false,D=null,kuu=tana().slice(0,7),lahti=new Set(),vorm=null,kusi=null,teade={},toos=false,yldviga='',otsing='';
-const VEAD={voti:'See link ei kehti. Ava Google’i tabelis leht „Minu link“.',puudu:'Midagi on täitmata.',aadress:'Kirjuta enne objekti aadress paketti.',kinni:'Keegi teine salvestab just, proovi uuesti.',roll:'See mees ei ole tööl.'};
+let tahtVorm=null,uusObjekt=false,D=null,kuu=tana().slice(0,7),lahti=new Set(),vorm=null,kusi=null,teade={},toos=false,yldviga='',otsing='';
+const VEAD={voti:'See link ei kehti. Ava Google’i tabelis leht „Minu link“.',puudu:'Midagi on täitmata.',aadress:'Kirjuta enne objekti aadress paketti.',kinni:'Keegi teine salvestab just, proovi uuesti.',roll:'See mees ei ole tööl.',kuupaev:'Pane igale tunnistusele nimi ja kuupäev.',lukus:'Klient on need tunnid juba kinnitanud.'};
 async function tee(p,id){
   if(toos)return false;toos=true;$('olek').textContent='Laen…';yldviga='';if(id)delete teade[id];
   try{const v=await RGK.kysi({kuu,...p,v:S.j});D=v;kuu=v.kuu;$('olek').textContent='';return v}
@@ -24,6 +25,20 @@ async function tee(p,id){
   finally{toos=false;joonista()}}
 const sonum=x=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
   return x.keel==='ru'?`Здравствуйте! Это ваша личная ссылка в приложение RGK: ${l}\nОткройте её на телефоне и записывайте там рабочие часы каждый день. Не пересылайте ссылку другим.`:`Tere! See on sinu isiklik link RGK äppi: ${l}\nAva see telefonis ja pane oma töötunnid seal iga päev kirja. Ära saada linki teistele.`};
+// Valmis sõnum mehele, kelle tunnid on kirja panemata. Saadab Raigo ise.
+const meelde=(x,d)=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
+  return x.keel==='ru'?`Здравствуйте! В приложении RGK не записаны ваши рабочие часы${x.viimane?`, последняя запись за ${kp(x.viimane)}`:''}. Запишите их, пожалуйста, сегодня: ${l}`:`Tere! Sinu töötunnid on RGK äppi kirja panemata${x.viimane?`, viimane kirje on ${kp(x.viimane)}`:''}. Palun pane need täna kirja: ${l}`};
+const wa=(x,s)=>`https://wa.me/${x.tel.replace(/^00/,'')}?text=${encodeURIComponent(s)}`;
+// Tähtajad: [mis, kuupäev]
+const tahtajad=x=>[['töölepingu lõpp',x.leping],['tervisekontroll',x.tervis],...(x.paberid||[]).map(k=>[k.nimi,k.kuni])].filter(k=>k[1]).sort((a,b)=>a[1]<b[1]?-1:1);
+const klass=p=>p<=pluss(tana(),30)?' class="hoia"':'';
+function tahtajaOsa(x){
+  if(tahtVorm===x.id){const r=[...(x.paberid||[]),{},{}].slice(0,6),v=(i,n,w)=>`<div class="f"><label class="lab" for="${i}">${n}</label><input id="${i}" type="date" value="${esc(w)}"></div>`;
+    return `<form data-tahtajad="${x.id}" novalidate><h3>Tähtajad</h3>${v('t-leping','Tööleping lõpeb (tähtajatu puhul jäta tühjaks)',x.leping)}${v('t-tervis','Järgmine tervisekontroll',x.tervis)}
+<p class="lab">Tunnistused, load ja kaardid</p>${r.map((k,i)=>`<div class="paber"><input type="text" id="t-n${i}" maxlength="60" value="${esc(k.nimi)}" placeholder="Nimetus" aria-label="Nimetus ${i+1}" autocomplete="off"><input type="date" id="t-k${i}" value="${esc(k.kuni)}" aria-label="Kehtib kuni ${i+1}"></div>`).join('')}
+<p class="err">${esc(teade[x.id])}</p><button class="btn pea" type="submit">Salvesta tähtajad</button><button class="btn" type="button" data-t="tahtei">Jäta tegemata</button></form>`}
+  const r=tahtajad(x);
+  return `<h3>Tähtajad</h3>${r.length?`<table class="tab">${r.map(([n,p])=>`<tr><td>${esc(n[0].toUpperCase()+n.slice(1))}</td><td${klass(p)}>${kp(p)}</td></tr>`).join('')}</table>`:'<p class="a">Ühtegi kuupäeva ei ole kirjas.</p>'}<div class="nupud"><button type="button" class="link" data-t="tahtajad" data-id="${x.id}">${r.length?'Muuda tähtaegu':'Lisa tähtajad'}</button></div>`}
 const SAMMUD=[['Andmed saadetud','Mees saatis lepingu andmed'],['Leping','Tööleping allkirjas',1],['Kaart','Töötajakaart olemas',1],['TÖR','TÖR-i kanne tehtud',1],['Info avatud','Aadress ja kontakt mehele avatud',1],['Juhised loetud','Mees luges juhised'],['Juhendamine','Ohutusjuhendamine objektil']];
 function pakett(x){
   let k=x.pakett;const v=(i,n,w,t='text')=>`<div class="f"><label class="lab" for="p-${i}">${n}</label><input id="p-${i}" type="${t}" value="${esc(w)}" autocomplete="off" maxlength="160"></div>`;
@@ -43,13 +58,22 @@ function tahele(T,L){const r=[],n=tana();
   for(const x of T){const k=x.pakett?.Algus?x.pakett:null;
     if(k&&k.Algus>=pluss(n,-14)&&k.Algus<=pluss(n,3)){const p=['Leping','TÖR','Info avatud'].filter(s=>!k[s]).map(s=>({Leping:'leping',TÖR:'TÖR','Info avatud':'aadress avamata'}[s]));if(p.length)r.push([x.id,`${x.nimi}: ${k.Algus>n?'alustab '+kp(k.Algus):'alustas '+kp(k.Algus)}, puudu ${p.join(', ')}`,1])}
     if(k&&k.Algus<n&&!k.Juhendamine)r.push([x.id,`${x.nimi}: ohutusjuhendamine kirja panemata`,1]);
-    const d=vahe(x.viimane||(k&&k.Algus<n?pluss(k.Algus,-1):''));if(d>=2)r.push([x.id,`${x.nimi}: ${d} tööpäeva tunde kirja panemata`]);
+    const d=vahe(x.viimane||(k&&k.Algus<n?pluss(k.Algus,-1):''));if(d>=2)r.push([x.id,`${x.nimi}: ${d} tööpäeva tunde kirja panemata`,0,x.tel?wa(x,meelde(x)):'']);
+    for(const [t,p] of tahtajad(x))if(p<=pluss(n,30))r.push([x.id,`${x.nimi}: ${t} ${p<n?'oli':p===n?'on täna':'on'}${p===n?'':' '+kp(p)}`,p<=pluss(n,7)?1:0]);
     if(x.puudub&&x.puudub.r!=='vaba'&&x.puudub.p>=pluss(n,-3))r.push([x.id,`${x.nimi}: ${POHJUS[x.puudub.r]} ${kp(x.puudub.p)}`])}
   for(const x of L)if(x.lopp&&!x.torLopp)r.push([x.id,`${x.nimi}: tee TÖR-i lõppkanne hiljemalt ${kp(pluss(x.lopp,10))}`,1]);
+  for(const k of D.kinnitused)if(k.vastus==='viga')r.push(['k:'+k.kuu+k.klient,`${k.klient}, ${KUUD[k.kuu.slice(5)-1].toLowerCase()}: klient ei kinnitanud, ${luhike(k.markus)}`,1]);
   return r.sort((a,b)=>(b[2]||0)-(a[2]||0))}
 function kliendid(koos){const K={};for(const x of koos)for(const t of x.tunnid)if(t.liik==='too'){const k=t.klient||'Klient märkimata';((K[k]??={})[x.id]??={nimi:x.nimi,read:[]}).read.push(t)}return K}
 const kliendiTekst=(n,M)=>{const [a,k]=kuu.split('-'),h=r=>r.reduce((s,t)=>s+t.h,0),v=Object.values(M);
   return [`${n}, ${KUUD[k-1].toLowerCase()} ${a}`,'',...v.flatMap(m=>[`${m.nimi}, kokku ${arv(h(m.read))} h`,...[...m.read].sort((a,b)=>a.p<b.p?-1:1).map(t=>`${kp(t.p)}  ${t.o}  ${arv(t.h)} h, ${t.l==='sees'?'lõuna sees':'lõuna maha arvatud'}`),'']),`Kõik kokku ${arv(v.reduce((s,m)=>s+h(m.read),0))} h`].join('\n')};
+const kinnitus=n=>D.kinnitused.find(k=>k.klient===n&&k.kuu===kuu);
+const kliendiSonum=k=>`Tere! Palun vaadake üle ja kinnitage meie meeste ${OMASTAV[k.kuu.slice(5)-1]} töötunnid: ${new URL('klient.html',location.href).href.split('#')[0]}#k=${k.voti}`;
+const pv=a=>kp(a)+' kell '+a.slice(11);
+function kliendiKinnitus(n,koikKinni){const k=kinnitus(n);
+  if(k?.vastus==='kinnitatud')return `<p class="ok">✓ ${esc(k.vastas)} kinnitas ${pv(k.aeg)}</p>`;
+  if(!k)return koikKinni||n==='Klient märkimata'?'':kusi==='link'+n?`<div class="nupud"><span>Kuu ei ole veel läbi, hiljem lisatud päevi klient enam ei kinnita. Kas teen lingi?</span><button type="button" class="link" data-t="link" data-id="${esc(n)}">Jah</button><button type="button" class="link" data-t="ei">Ei</button></div>`:`<button type="button" class="link" data-t="${kuu>=tana().slice(0,7)?'kysi':'link'}" data-m="link" data-id="${esc(n)}">Tee link kliendile kinnitamiseks</button>`;
+  return `<p${k.vastus==='viga'?' class="hoia"':' class="a"'}>${k.vastus==='viga'?`${esc(k.vastas)} ei kinnitanud (${pv(k.aeg)}): ${esc(k.markus)}`:k.avatud?`Klient avas lingi ${pv(k.avatud)}, kinnitust veel ei ole`:'Link on valmis, klient ei ole seda veel avanud'}</p><div class="nupud"><button type="button" class="link" data-t="saadalink" data-id="${esc(n)}">Saada link</button><button type="button" class="link" data-t="linktagasi" data-id="${esc(n)}">Tühista link</button></div>`}
 const paevi=x=>new Set(x.tunnid.filter(k=>k.liik==='too').map(k=>k.p)).size;
 function kindel(x,mis,nupp,kysi){return kusi===mis+x.id?`<span>${kysi}</span><button type="button" class="link" data-t="${mis}" data-id="${x.id}">Jah</button><button type="button" class="link" data-t="ei">Ei</button>`:`<button type="button" class="link" data-t="kysi" data-m="${mis}" data-id="${x.id}">${nupp}</button>`}
 function mees(x){
@@ -58,8 +82,8 @@ function mees(x){
   const read=[...x.tunnid].sort((a,b)=>a.p<b.p?-1:1).map(t=>`<tr><td>${PAEV[np(t.p)]} ${kp(t.p).slice(0,5)} ${t.liik==='too'?esc(t.o)+(t.l==='sees'?', lõuna sees':', lõuna maha'):POHJUS[t.r]||''}${t.m?`<br><small class="a">${esc(t.m)}</small>`:''}</td><td>${t.liik==='too'?arv(t.h):0} h</td></tr>`).join('');
   return `<details class="mees" data-id="${x.id}"${lahti.has(x.id)?' open':''}><summary><span class="y"><span>${esc(x.nimi)}</span><span>${arv(h)} h</span></span><small${x.roll==='tootaja'&&!tuleb&&d>=2?' class="hoia"':''}>${[esc(x.klient),all,kinni?'kuu kinnitatud':''].filter(Boolean).join(' · ')}</small></summary>
 <p class="err">${esc(teade[x.id])}</p>${read?`<table class="tab">${read}</table><p><b>Kokku ${arv(h)} h, tööpäevi ${paevi(x)}</b></p>`:'<p class="a">Selles kuus tunde ei ole.</p>'}
-<div class="nupud">${!x.tunnid.length?'':kinni?`<button type="button" class="link" data-t="kinnita" data-id="${x.id}" data-v="">Ava kuu uuesti</button>`:kinnitaNupp('kinnita',x.id,'Kinnita kuu tunnid')}</div>
-${x.roll==='tootaja'?pakett(x):x.lopp?`<div class="nupud"><span>TÖR-i lõppkanne${x.torLopp?' tehtud '+kp(x.torLopp):' hiljemalt '+kp(pluss(x.lopp,10))}</span><button type="button" class="link" data-t="torlopp" data-id="${x.id}" data-v="${x.torLopp?'':1}">${x.torLopp?'Võta tagasi':'Tehtud'}</button></div>`:''}
+<div class="nupud">${!x.tunnid.length?'':(x.tunnid.some(k=>k.kinni)?`<button type="button" class="link" data-t="kinnita" data-id="${x.id}" data-v="">Ava kuu uuesti</button>`:'')+(kinni?'':kinnitaNupp('kinnita',x.id,'Kinnita kuu tunnid'))}</div>
+${x.roll==='tootaja'?pakett(x)+tahtajaOsa(x):x.lopp?`<div class="nupud"><span>TÖR-i lõppkanne${x.torLopp?' tehtud '+kp(x.torLopp):' hiljemalt '+kp(pluss(x.lopp,10))}</span><button type="button" class="link" data-t="torlopp" data-id="${x.id}" data-v="${x.torLopp?'':1}">${x.torLopp?'Võta tagasi':'Tehtud'}</button></div>`:''}
 <div class="nupud" style="margin-top:10px">${x.tel?`<a class="link" style="display:flex;align-items:center" target="_blank" rel="noopener" href="https://wa.me/${x.tel.replace(/^00/,'')}?text=${encodeURIComponent(sonum(x))}">Saada äpi link WhatsAppis</a>`:''}${x.roll==='tootaja'?`<a class="link" style="display:flex;align-items:center" target="_blank" rel="noopener" href="index.html#e=${x.voti}">Kirjuta tunde tema eest</a>`:''}</div>
 <details class="veel" data-id="veel-${x.id}"${lahti.has('veel-'+x.id)?' open':''}><summary>Veel</summary><div class="nupud"><button type="button" class="link" data-t="kopeeri" data-id="${x.id}">Kopeeri sõnum lingiga</button>
 ${x.roll==='tootaja'?kindel(x,'lopeta','Töö lõppes','Kas viimane tööpäev on läbi?')+(!x.tunnid.length&&!x.viimane&&!x.pakett&&x.ankeet?`<button type="button" class="link" data-t="tagasi" data-id="${x.id}">Tagasi ankeetide alla</button>`:''):`<button type="button" class="link" data-t="toole" data-id="${x.id}">Võta uuesti tööle</button>`}${kindel(x,'voti','Tee uus link','Vana link lakkab töötamast. Kas teen uue?')}</div></details></details>`}
@@ -69,10 +93,10 @@ function joonista(){
   $('teade').hidden=!yldviga;$('teade-tekst').textContent=yldviga;if(!D)return;$('sisu').hidden=false;
   const [a,k]=kuu.split('-'),R=r=>D.mehed.filter(x=>x.roll===r),T=R('tootaja').sort((x,y)=>x.nimi.localeCompare(y.nimi,'et')),K=R('kandidaat').sort((x,y)=>(x.ankeet?.aeg||'')<(y.ankeet?.aeg||'')?1:-1),L=R('lopetanud');
   const koos=[...T,...L.filter(x=>x.tunnid.length)],V=tahele(T,L),Q=R('reserv');
-  $('tahele').hidden=!V.length;$('tahele-read').innerHTML=V.map(([id,s])=>`<div class="kirje" style="display:block"><button type="button" class="link" style="text-align:start;font-weight:500" data-t="mine" data-id="${id}">${esc(s)}</button></div>`).join('');
+  $('tahele').hidden=!V.length;$('tahele-read').innerHTML=V.map(([id,s,,w])=>`<div class="kirje" style="display:block"><button type="button" class="link" style="text-align:start;font-weight:500" data-t="mine" data-id="${esc(id)}">${esc(s)}</button>${w?`<a class="link meelde" target="_blank" rel="noopener" href="${w}">Tuleta WhatsAppis meelde</a>`:''}</div>`).join('');
   $('otsi-kast').hidden=koos.length<8;
   const KL=kliendid(koos);$('kliendid-kast').hidden=!Object.keys(KL).length;
-  $('kliendid').innerHTML=Object.entries(KL).map(([n,M])=>{const v=Object.values(M),ided=Object.keys(M),kinni=v.every(m=>m.read.every(t=>t.kinni));return `<div class="kirje" style="display:block"><p class="y"><span>${esc(n)}</span><span>${arv(v.reduce((s,m)=>s+m.read.reduce((z,t)=>z+t.h,0),0))} h</span></p><p class="a">${v.length} ${v.length===1?'mees':'meest'}${kinni?', kinnitatud':''}</p>${teade['k:'+n]?`<pre class="tekst" style="margin:6px 0">${esc(teade['k:'+n])}</pre>`:''}<div><button type="button" class="link" data-t="kliendile" data-id="${esc(n)}">Kopeeri tunnid kliendile</button>${kinni?'':kinnitaNupp('kinnitakoik',n,'Kinnita kõik')}</div></div>`}).join('');
+  $('kliendid').innerHTML=Object.entries(KL).map(([n,M])=>{const v=Object.values(M),ided=Object.keys(M),kinni=v.every(m=>m.read.every(t=>t.kinni));return `<div class="kirje klient" data-klient="${esc(n)}" style="display:block"><p class="y"><span>${esc(n)}</span><span>${arv(v.reduce((s,m)=>s+m.read.reduce((z,t)=>z+t.h,0),0))} h</span></p><p class="a">${v.length} ${v.length===1?'mees':'meest'}${kinni?', kinnitatud':''}</p>${teade['k:'+n]?`<pre class="tekst" style="margin:6px 0">${esc(teade['k:'+n])}</pre>`:''}${kliendiKinnitus(n,kinni)}<div><button type="button" class="link" data-t="kliendile" data-id="${esc(n)}">Kopeeri tunnid kliendile</button>${kinni?'':kinnitaNupp('kinnitakoik',n,'Kinnita kõik')}</div></div>`}).join('');
   $('reserv-kast').hidden=!Q.length;$('reserv-nimi').textContent=`Reservis (${Q.length})`;$('reserv').innerHTML=Q.map(kandidaat).join('');
   $('kokku').textContent=`Tööl ${T.length}, uusi ankeete ${K.length}`;
   $('kuu-nimi').textContent=KUUD[k-1]+' '+a;$('jargmine').disabled=kuu>=tana().slice(0,7);
@@ -85,7 +109,12 @@ document.addEventListener('toggle',e=>{const i=e.target.dataset?.id;if(i&&e.targ
 $('sisu').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const {t,id}=b.dataset;
   if(t==='kysi'){kusi=b.dataset.m+id;return joonista()}
   if(t==='ei'){kusi=null;return joonista()}
+  if(t==='mine'&&id.startsWith('k:')){const n=id.slice(9);if(kuu!==id.slice(2,9)){kuu=id.slice(2,9);await tee({a:'koik'})}return document.querySelector(`.klient[data-klient="${CSS.escape(n)}"]`)?.scrollIntoView()}
   if(t==='mine'){lahti.add(id);otsing=$('otsi').value='';const x=D.mehed.find(y=>y.id===id);if(x.roll==='lopetanud')$('lopp-kast').firstElementChild.open=true;joonista();return document.querySelector(`.mees[data-id="${id}"]`)?.scrollIntoView()}
+  if(t==='tahtajad'){tahtVorm=id;delete teade[id];joonista();return document.querySelector('[data-tahtajad]').scrollIntoView()}
+  if(t==='tahtei'){tahtVorm=null;return joonista()}
+  if(t==='saadalink'){const s=kliendiSonum(kinnitus(id));if(navigator.share)try{return await navigator.share({text:s})}catch(x){if(x.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(s);teade['k:'+id]='Kopeeritud, kleebi see kliendile:\n\n'+s}catch{teade['k:'+id]=s}return joonista()}
   if(t==='kliendile'){const s=kliendiTekst(id,kliendid(D.mehed)[id]);try{await navigator.clipboard.writeText(s);teade['k:'+id]='Kopeeritud:\n\n'+s}catch{teade['k:'+id]=s}return joonista()}
   if(t==='vorm'||t==='uusobjekt'){vorm=id;uusObjekt=t==='uusobjekt';joonista();return document.querySelector('[data-pakett]').scrollIntoView()}
   if(t==='tyhista'){vorm=null;return joonista()}
@@ -97,6 +126,8 @@ $('sisu').addEventListener('click',async e=>{const b=e.target.closest('[data-t]'
   if(t==='kustuta')await tee({a:'kustuta',id},id);
   if(t==='torlopp')await tee({a:'torLopp',id,tehtud:!!b.dataset.v},id);
   if(t==='kinnitakoik')await tee({a:'kinnita',ided:Object.keys(kliendid(D.mehed)[id]),tehtud:true});
+  if(t==='link')await tee({a:'kliendiLink',klient:id},'k:'+id);
+  if(t==='linktagasi')await tee({a:'kliendiTagasi',klient:id},'k:'+id);
   if(t==='lopeta')await tee({a:'muudaMees',id,roll:'lopetanud'},id);
   if(t==='voti')await tee({a:'muudaMees',id,uusVoti:true},id);
   if(t==='samm')await tee({a:'samm',id,samm:b.dataset.s,tehtud:!!b.dataset.v},id);
@@ -104,11 +135,14 @@ $('sisu').addEventListener('click',async e=>{const b=e.target.closest('[data-t]'
 $('sisu').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).value;
   if(e.target.id==='lisa'){const r=await tee({a:'lisaMees',nimi:v('l-nimi'),tel:v('l-tel'),klient:v('l-klient'),keel:document.querySelector('[name=keel]:checked').value},'lisa');
     $('e-lisa').textContent=teade.lisa||'';if(r){lahti.add(r.id);e.target.reset();$('lisa-kast').open=false;joonista();document.querySelector(`.mees[data-id="${r.id}"]`).scrollIntoView()}return}
+  if(e.target.dataset.tahtajad){const id=e.target.dataset.tahtajad,paberid=[0,1,2,3,4,5].filter(i=>$('t-n'+i)).map(i=>({nimi:v('t-n'+i).trim(),kuni:v('t-k'+i)}));
+    if(paberid.some(k=>!k.nimi!==!k.kuni)){e.target.querySelector('.err').textContent=VEAD.kuupaev;return}
+    if(await tee({a:'tahtajad',id,leping:v('t-leping'),tervis:v('t-tervis'),paberid},id)){tahtVorm=null;joonista()}return}
   const id=e.target.dataset.pakett,p=Object.fromEntries(['algus','kell','amet','too','klient','aadress','koht','kontakt'].map(i=>[i,v('p-'+i)]));
   if(!p.algus||!p.amet||!p.too){let x=e.target.querySelector('.err');if(!x){x=document.createElement('p');x.className='err';e.target.querySelector('.btn').before(x)}x.textContent='Vali esimene tööpäev, töö ja kelle töö see on.';return}
   if(await tee({a:'pakett',id,pakett:p,uus:uusObjekt},id)){vorm=null;joonista()}});
 function liigu(d){const [a,k]=kuu.split('-').map(Number);kuu=iso(new Date(a,k-1+d,1)).slice(0,7);tee({a:'koik'})}
 $('otsi').oninput=()=>{otsing=$('otsi').value.trim();joonista()};
-$('eelmine').onclick=()=>liigu(-1);$('jargmine').onclick=()=>liigu(1);$('uuenda').onclick=()=>tee({a:'koik'});
+$('eelmine').onclick=()=>liigu(-1);$('jargmine').onclick=()=>liigu(1);$('uuenda').onclick=()=>{teade={};tee({a:'koik'})};
 if(S.j)tee({a:'koik'});else{yldviga=VEAD.voti;joonista()}
 }

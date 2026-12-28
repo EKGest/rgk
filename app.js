@@ -1,6 +1,7 @@
 {
 const T={et:{tunnidNupp:'Tunnid',pakettNupp:'Tööle asumine',kysimus:'Küsimuste korral kirjutage või helistage:',
 paigaldaH:'Pange RGK telefoni',paigaldaP:'Siis avaneb see ikoonist ja töötab ka ilma levita.',paigaldaN:'Paigalda äpp',
+meeleN:'Tuleta mulle õhtul meelde',meeleP:'Kui tunnid on tööpäeva õhtul kirja panemata, tuleb telefoni teade.',meeleOn:'Meeldetuletus on sees.',meeleV:'Lülita välja',meeleViga:'Ei õnnestunud. Lubage telefonis RGK teavitused ja proovige uuesti.',
 teretulemast:'Tere tulemast',teretulemastP:'Kui otsite tööd, täitke ankeet. Kui juba töötate meie juures, avage isiklik link, mille me teile saatsime.',ankeetN:'Täida tööankeet',
 kasH:'Ankeet on käes',kasP:'Aitäh! Võtame ühendust, kui on teile sobiv töö. Kui tulete meile tööle, avanevad siinsamas lepingu andmed, juhised ja tunnid.',ankeetM:'Täida ankeet uuesti',
 lopp:'Teie töö meie juures on lõppenud',loppP:'Aitäh tehtud töö eest! Oma tunde näete allpool. Kui soovite uuesti tööle tulla, täitke ankeet.',
@@ -23,6 +24,7 @@ s5:'Esimene tööpäev',s5o:'Koha, kellaaja ja kontakti näete siin siis, kui t�
 s6:'Tööohutuse juhendamine objektil',s6o:'Tehakse enne töö algust. Ilma selleta tööd alustada ei tohi. Pärast juhendamist pange see siia kirja.',s6kes:'Kes juhendas?',s6kp:'Mis päeval?',s6n:'Mind juhendati',s6v:'Kirjutage juhendaja nimi ja õige päev.'},
 ru:{tunnidNupp:'Часы',pakettNupp:'Выход на работу',kysimus:'Если есть вопросы, пишите или звоните:',
 paigaldaH:'Установите RGK на телефон',paigaldaP:'Приложение откроется с иконки и будет работать даже без интернета.',paigaldaN:'Установить приложение',
+meeleN:'Напоминать мне вечером',meeleP:'Если вечером рабочего дня часы не записаны, на телефон придёт уведомление.',meeleOn:'Напоминание включено.',meeleV:'Выключить',meeleViga:'Не получилось. Разрешите уведомления RGK в телефоне и попробуйте ещё раз.',
 teretulemast:'Добро пожаловать',teretulemastP:'Если вы ищете работу, заполните анкету. Если уже работаете у нас, откройте личную ссылку, которую мы вам прислали.',ankeetN:'Заполнить анкету',
 kasH:'Анкета получена',kasP:'Спасибо! Мы свяжемся с вами, когда будет подходящая работа. Если вы выйдете к нам на работу, здесь же откроются данные для договора, инструкции и часы.',ankeetM:'Заполнить анкету заново',
 lopp:'Ваша работа у нас закончилась',loppP:'Спасибо за работу! Свои часы вы видите ниже. Если хотите снова у нас работать, заполните анкету.',
@@ -72,7 +74,7 @@ const hoia=()=>ajutine||RGK.hoia({...S,keel}),seis=()=>S.seis||null;
 function elus(){const r=new Map((seis()?.tunnid||[]).map(k=>[k.id,k]));
   for(const [id,k] of Object.entries(S.ootel))k.kustuta?r.delete(id):r.set(id,{...k,id,ootab:true});
   return [...r.values()].sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:a.id<b.id?-1:1)}
-const lukus=q=>(seis()?.tunnid||[]).some(k=>k.kinni&&k.p.startsWith(q));
+const lukus=q=>(seis()?.tunnid||[]).some(k=>k.kinni&&!k.kl&&k.p.startsWith(q));
 
 async function sync(){
   if(!S.v)return joonista();
@@ -111,6 +113,7 @@ function joonista(tasa){
   if(vv){$('vv-pealkiri').textContent=s[vv[0]];$('vv-tekst').textContent=vv[1]?s[vv[1]]:'';$('vv-ankeet').hidden=!vv[2];$('vv-ankeet').textContent=vv[2]?s[vv[2]]:'';$('vv-ankeet').href='ankeet.html#'+keel;$('vv-abi').textContent=''}
   $('kleebi').hidden=!!S.v&&!halb;
   $('paigalda').hidden=!paigaldus||!S.v;
+  joonistaMeele(x);
   const pk=x?.roll==='tootaja'&&!halb?x.pakett:null;
   if(!vaade&&x)vaade=pk&&!pk.juhend?'pakett':'tunnid';
   if(!pk)vaade='tunnid';
@@ -159,7 +162,7 @@ function joonistaKuu(){
   $('kalender').innerHTML=html;
   $('loend').innerHTML=read.reverse().map(x=>{const id=esc(x.id);return `<div class="kirje" style="display:block"><p class="y"><span>${NADAL[keel][nadalapaev(x.p)]} ${kp(x.p)}</span><span>${x.liik==='too'?arv(x.h):0} ${s.h}</span></p>
 <p>${x.liik==='too'?esc(x.o)+', '+(x.l==='sees'?s.lsees:s.lmaha):s.puudus+': '+silt('pohjus',x.r).toLowerCase()}</p>${x.m?`<p class="a">${esc(x.m)}</p>`:''}
-<div><span class="a">${x.viga?s.vigane:x.ootab?s.saatmata:x.kinni?s.kinni:s.saadetud}</span>${kinni?'':kustutan===x.id?`<button type="button" class="link" data-kindel="${id}">${s.kindel}</button><button type="button" class="link" data-jata="1">${s.katkesta}</button>`:`<button type="button" class="link" data-muuda="${id}">${s.muuda}</button><button type="button" class="link" data-kustuta="${id}">${s.kustuta}</button>`}</div></div>`}).join('')}
+<div><span class="a">${x.viga?s.vigane:x.ootab?s.saatmata:x.kinni?s.kinni:s.saadetud}</span>${kinni||x.kinni?'':kustutan===x.id?`<button type="button" class="link" data-kindel="${id}">${s.kindel}</button><button type="button" class="link" data-jata="1">${s.katkesta}</button>`:`<button type="button" class="link" data-muuda="${id}">${s.muuda}</button><button type="button" class="link" data-kustuta="${id}">${s.kustuta}</button>`}</div></div>`}).join('')}
 const puhastaVead=()=>document.querySelectorAll('#vorm .err').forEach(e=>e.textContent='');
 const viimane=()=>elus().filter(k=>k.liik==='too').at(-1);
 function uusVorm(p){muuP=muuO=muuM=false;const v=viimane();muudan=null;puudutatud=false;vorm={paev:p,liik:'too',objekt:v?.o||'',tunnid:v?arv(v.h):'8',louna:v?.l||'',pohjus:'',markus:''}}
@@ -226,8 +229,23 @@ $('sammud').addEventListener('submit',async e=>{e.preventDefault();const f=e.tar
   if(!v('a-nimi').trim()||!v('a-elu').trim()||!r('luba')||!r('kaart')||!r('maks')){$('e-andmed').textContent=t().v_puudu;return}
   if(await teeSamm({a:'andmed',andmed:{nimi:v('a-nimi'),isikukood:v('a-ik'),elukoht:v('a-elu'),konto:v('a-konto'),epost:v('a-epost'),luba:r('luba'),kaart:r('kaart'),riided:v('a-riided'),maksuvaba:r('maks')}},'e-andmed',b)){andmedLahti=false;joonista()}});
 
+/* ---- meeldetuletus ---- */
+// Nupp on näha alles siis, kui teavitused on andmepoolel sisse lülitatud.
+function joonistaMeele(x){const s=t(),saab=!ajutine&&viga!=='voti'&&x?.roll==='tootaja'&&x.push&&'PushManager' in window&&'serviceWorker' in navigator;
+  $('meele').hidden=!saab;if(!saab)return;$('meele-tekst').textContent=x.teavitus?s.meeleOn:s.meeleP;$('meele-nupp').textContent=x.teavitus?s.meeleV:s.meeleN;$('meele-nupp').className=x.teavitus?'link':'btn'}
+$('meele-nupp').onclick=async()=>{const b=$('meele-nupp'),x=seis();b.disabled=true;$('e-meele').textContent='';
+  try{const r=await navigator.serviceWorker.ready;let aadress='';
+    if(x.teavitus)await (await r.pushManager.getSubscription())?.unsubscribe();
+    else{if(await Notification.requestPermission()!=='granted')throw 0;
+      const voti=Uint8Array.from(atob(x.push.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+      aadress=(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:voti})).endpoint;
+      await (await caches.open('rgk-keel')).put('keel',new Response(keel))}
+    const {ok,...v}=await RGK.kysi({a:'teavitus',v:S.v,aadress});S.seis=v;hoia();joonista(true)}
+  catch{$('e-meele').textContent=t().meeleViga}
+  b.disabled=false};
+
 /* ---- üldine ---- */
-function vaheta(k){if(k===keel)return;keel=k;hoia();$('teade').textContent='';joonista();if(S.v&&seis())RGK.kysi({a:'keel',v:S.v,keel}).catch(()=>{})}
+function vaheta(k){if(k===keel)return;keel=k;if(seis()?.teavitus)caches.open('rgk-keel').then(c=>c.put('keel',new Response(k))).catch(()=>{});hoia();$('teade').textContent='';joonista();if(S.v&&seis())RGK.kysi({a:'keel',v:S.v,keel}).catch(()=>{})}
 $('k-et').onclick=()=>vaheta('et');$('k-ru').onclick=()=>vaheta('ru');
 for(const v of ['tunnid','pakett'])$('v-'+v).onclick=()=>{vaade=v;joonista();scrollTo(0,0)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();paigaldus=e;$('paigalda').hidden=!S.v});

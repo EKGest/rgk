@@ -1,7 +1,7 @@
 // Äpi failid on telefonis olemas ka levita. Uus versioon tuleb võrgust, kui see on käes.
-const NIMI = 'rgk-1', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'juht.webmanifest', 'manifest.webmanifest', 'ikoon-192.png'];
+const NIMI = 'rgk-2', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'ikoon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== NIMI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== NIMI && x !== 'rgk-keel').map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(fetch(e.request, {cache: 'no-cache'}).then(r => {
@@ -9,3 +9,7 @@ self.addEventListener('fetch', e => {
     return r;
   }).catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => r || Response.error())));
 });
+// Õhtune meeldetuletus: server saadab tühja märguande, tekst on siin.
+self.addEventListener('push', e => e.waitUntil(caches.match('keel').then(r => r ? r.text() : 'et').then(k => self.registration.showNotification('RGK', {
+  body: k === 'ru' ? 'Запишите сегодняшние рабочие часы.' : 'Pange tänased töötunnid kirja.', icon: 'ikoon-192.png', tag: 'tunnid'}))));
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({type: 'window'}).then(a => { const k = a.find(x => !/juht|klient|ankeet/.test(x.url)); return k ? k.focus() : self.clients.openWindow('./'); })); });
