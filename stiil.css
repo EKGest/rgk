@@ -106,3 +106,7 @@ textarea:focus-visible{outline:3px solid light-dark(#2f6382,#fff);outline-offset
 .kirje .hoia,td.hoia{color:var(--bad);font-weight:600}
 .kirje .ok{font-weight:600}
 .meelde{display:inline-flex;align-items:center;font-weight:400}
+.mees .chips+.f{margin-top:12px}
+.taust{margin:6px 0;padding-inline-start:20px}
+.taust li{margin-bottom:4px;overflow-wrap:anywhere}
+.mees .ok{font-weight:600}
