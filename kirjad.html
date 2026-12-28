@@ -3,95 +3,91 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1418);--ink:light-dark(#131e25,#e9eff2);--muted:light-dark(#4f606a,#9fb0ba);--line:light-dark(#b9c5cc,#3a4a54);--soft:light-dark(#ebeff1,#1a252c);--on:light-dark(#1a303e,#8fbbd2);--onink:light-dark(#fff,#0d1418);--bad:light-dark(#a3271b,#ff9d8c)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Archivo,system-ui,sans-serif;padding-bottom:110px}
-header{background:#1a303e;color:#fff;padding:14px 16px}
-h1{font-size:21px;margin:0}header p{margin:2px 0 0;font-size:15px;color:#d3e0e7}
-main,nav{max-width:640px;margin:auto}
-nav{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-nav button{border:0;border-radius:0;background:none;color:var(--muted);min-height:50px;border-bottom:3px solid transparent;padding:0 4px}
-nav button[aria-pressed=true]{color:var(--ink);border-color:var(--on);font-weight:700}
-main{padding:14px 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Archivo,system-ui,sans-serif;padding-bottom:40px}
+header{background:#1a303e;color:#fff}header>div,main{max-width:680px;margin:auto;padding:14px 16px}
+h1{font-size:22px;margin:0 0 10px}h2{font-size:20px;margin:28px 0 6px}h3{font-size:19px;margin:0}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin:0}dt{font-size:14px;color:#d3e0e7}dd{margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+#jarg{margin:12px 0 0;padding-top:10px;border-top:1px solid #4b6272}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 14px;cursor:pointer}
 button:disabled{opacity:.5}
 .p{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
-.bad{color:var(--bad)}
+.p.suur{width:100%;min-height:54px;margin-top:10px}
+.bad{color:var(--bad)}.m{color:var(--muted);font-size:15px}p{margin:6px 0}
 :focus-visible{outline:3px solid var(--on);outline-offset:2px}
-.k{border-bottom:1px solid var(--line);padding:10px 0}
-.r{display:flex;gap:12px;align-items:flex-start}
-.r input[type=checkbox]{width:26px;height:26px;margin:10px 0;flex:none;accent-color:var(--on)}
-.r .t{flex:1;min-width:0;border:0;text-align:left;padding:4px 0;background:none}
-.t b,.t span{display:block;overflow-wrap:anywhere}.m{color:var(--muted);font-size:15px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--soft);padding:12px;border-radius:6px;margin:8px 0}
-.n{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-label{display:block;margin:10px 0 4px}
-textarea,input[type=text],input[type=date],input[type=time]{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;min-height:46px}
-textarea{min-height:300px}
-footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-footer div{max-width:608px;margin:auto}footer button{width:100%;min-height:52px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:18px}
-dialog::backdrop{background:#0009}h2{font-size:19px;margin:18px 0 4px}dialog h2{margin-top:0}
-#teade{padding:10px 16px;background:var(--soft);max-width:640px;margin:auto}#teade:empty{display:none}
-.proov{background:var(--soft);padding:12px;border-radius:6px;margin-top:24px}
-[hidden]{display:none!important}
+.e{border-top:1px solid var(--line);padding:18px 0}
+.e header{all:unset;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.st{font-size:15px;font-weight:700;white-space:nowrap}
+.n{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--soft);padding:12px;border-radius:6px;margin:6px 0 16px}
+pre b{display:block;margin-bottom:10px}
+progress{width:100%;height:10px;accent-color:var(--on)}
+.f{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.f div{min-width:0;overflow-wrap:anywhere}
+.v{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+label{display:block;margin:12px 0 4px}textarea,input{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;min-height:46px}textarea{min-height:260px}
+#teade{position:sticky;top:0;z-index:1;padding:10px 16px;background:var(--soft)}#teade:empty{display:none}
+.proov{background:var(--soft);padding:14px;border-radius:6px;margin-top:20px}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:18px}dialog::backdrop{background:#0009}
 </style></head><body>
-<header><h1>RGK kirjad</h1><p id="kokku">Laen…</p></header>
-<nav><button data-v="kinnita" aria-pressed="true">Kinnita</button><button data-v="teel">Teel</button><button data-v="firmad">Firmad</button></nav>
+<header><div><h1>RGK kirjad</h1><dl id="arv"></dl><p id="jarg"></p></div></header>
 <div id="teade" role="status"></div>
 <main id="sisu"></main>
-<footer hidden><div><button class="p" id="saadaNupp"></button></div></footer>
-<dialog id="aken"><h2 id="akenPeal"></h2><p class="m" id="akenTekst"></p><div class="two"><div><label for="pv">Päev</label><input type="date" id="pv"></div><div><label for="kl">Kell</label><input type="time" id="kl"></div></div><div class="n"><button class="p" id="jah">Saada</button><button id="ei">Tagasi</button></div></dialog>
+<dialog id="aken" aria-labelledby="akenPeal"><h3 id="akenPeal"></h3><p id="akenTekst"></p><button class="p suur" id="jah"></button><div class="n"><button id="ei">Tagasi</button></div></dialog>
 <script>
 var AADRESS='https://script.google.com/macros/s/AKfycbyWFNa9QtcIVcW7ogrS0WqbRgpGqRv17Q6HN5I4UFTkwbXULlfCLEmhUCxYyikuHDbuUA/exec';
 var V=(location.hash.match(/^#v=([0-9a-f]{64})$/)||[])[1]||'';
 try{if(V){localStorage.setItem('rgk-kirjad',V);history.replaceState(null,'',location.pathname)}else V=localStorage.getItem('rgk-kirjad')||''}catch(e){}
-var S=null,vaade='kinnita',valik={},lahti='',muudab='';
+var S=null,lahti={},firmad={},pohjad=null;
+var KUU=['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
+var LIIK={objekt:'Objektikiri',ehitus:'Kiri ehitusfirmale',tootmine:'Kiri tootmisfirmale','üld':'Üldkiri','järel':'Järelkiri'};
 function $(i){return document.getElementById(i)}
 function el(n,a,l){var e=document.createElement(n);Object.keys(a||{}).forEach(function(k){if(k.slice(0,2)==='on')e[k]=a[k];else if(k==='c')e.className=a[k];else if(k in e&&k!=='for')e[k]=a[k];else e.setAttribute(k,a[k])});[].concat(l||[]).forEach(function(x){if(x!=null)e.append(x)});return e}
-function kp(s){s=String(s||'');return s?s.slice(8,10)+'.'+s.slice(5,7)+' kell '+s.slice(11,16):''}
+function kp(s){return Number(s.slice(8,10))+'. '+KUU[Number(s.slice(5,7))-1]}
+function vahemik(a,b){return a===b?kp(a):a.slice(0,7)===b.slice(0,7)?Number(a.slice(8,10))+'. kuni '+kp(b):kp(a)+' kuni '+kp(b)}
+function kl(s){return String(s).replace(/^0/,'').replace(':','.')}
+function kirju(n){return n+(n===1?' kiri':' kirja')}
 function teade(t,b){$('teade').textContent=t||'';$('teade').className=b?'bad':''}
-function kask(teg,a,ok){document.querySelectorAll('button').forEach(function(b){b.disabled=true});teade('Teen…');
- fetch(AADRESS,{method:'POST',body:JSON.stringify({v:V,teg:teg,a:a||{}}),credentials:'omit'}).then(function(r){return r.json()}).then(function(r){if(r.viga)throw new Error(r.viga);uus(r.seis);teade(ok||'')}).catch(function(e){joonista();teade(e.message==='Failed to fetch'||/JSON/.test(e.message)?'Ühendus katkes. Vajuta „Kontrolli kohe“ või ava leht uuesti.':e.message,1)})}
-function uus(r){var esmane=!S;S=r;var m=mustandid();var v={};m.forEach(function(k){v[k.id]=k.id in valik?valik[k.id]:true});valik=v;if(esmane&&!m.length)vaade='teel';joonista()}
-function mustandid(){return S.kirjad.filter(function(k){return k.staatus==='mustand'})}
-function valitud(){return mustandid().filter(function(k){return valik[k.id]})}
-function kirjaTekst(k){return el('pre',{},k.sisu)}
-var LIIK={'kiri 1':'Esimene kiri','kiri 2':'Järelkiri','kiri 3':'Viimane kiri'};
-function kaart(k){
- var o=lahti===k.id,d=el('div',{c:'k'}),r=el('div',{c:'r'});
- if(k.staatus==='mustand')r.append(el('input',{type:'checkbox',checked:!!valik[k.id],'aria-label':'Vali '+k.firma,onchange:function(){valik[k.id]=this.checked;jalus()}}));
- var info=k.staatus==='mustand'?LIIK[k.liik]+' · '+k.epost:k.staatus==='kinnitatud'?'Läheb '+kp(k.saata):k.staatus==='saadetud'?'Saadetud '+kp(k.saadetud):k.staatus+(k.saadetud?' · saadetud '+kp(k.saadetud):'');
- r.append(el('button',{c:'t','aria-expanded':String(o),onclick:function(){lahti=o?'':k.id;muudab='';joonista()}},[el('b',{},k.firma),el('span',{},k.teema),el('span',{c:'m'},info)]));d.append(r);
- if(!o)return d;
- if(muudab===k.id){var t=el('input',{type:'text',value:k.teema,id:'mt'}),s=el('textarea',{value:k.sisu,id:'ms'});
-  d.append(el('label',{'for':'mt'},'Pealkiri'),t,el('label',{'for':'ms'},'Kiri'),s,el('div',{c:'n'},[el('button',{c:'p',onclick:function(){var a={id:k.id,teema:t.value,sisu:s.value};muudab='';kask('muuda',a,'Muudatus salvestatud.')}},'Salvesta'),el('button',{onclick:function(){muudab='';joonista()}},'Loobu')]));return d}
- if(k.markus)d.append(el('p',{},(k.staatus==='vastas'||k.staatus==='loobus'?'Vastus: ':'')+k.markus));
- d.append(kirjaTekst(k));
- if(k.staatus==='mustand')d.append(el('div',{c:'n'},[el('button',{onclick:function(){muudab=k.id;joonista()}},'Muuda'),el('button',{c:'bad',onclick:function(){kask('jata',{id:k.id},k.firma+' jäi välja.')}},'Jäta välja')]));
- if(k.staatus==='kinnitatud')d.append(el('div',{c:'n'},[el('button',{onclick:function(){kask('tagasi',{id:k.id},'Kiri on jälle mustand ega lähe teele.')}},'Võta tagasi')]));
- return d}
-function osa(m,p,l,tyhi){if(!l.length&&!tyhi)return;m.append(el('h2',{},p+(l.length?' ('+l.length+')':'')));if(!l.length)m.append(el('p',{c:'m'},tyhi));l.forEach(function(k){m.append(kaart(k))})}
-function st(){var a=[].slice.call(arguments);return S.kirjad.filter(function(k){return a.indexOf(k.staatus)>=0})}
-function joonista(){
- var m=$('sisu');m.replaceChildren();if(!S){$('kokku').textContent='';document.querySelectorAll('nav button').forEach(function(b){b.disabled=false});return}
- $('kokku').textContent=(S.proov?'Näidis. ':'')+mustandid().length+' ootab kinnitust, '+st('kinnitatud').length+' läheb teele, '+st('vastas').length+' vastas';
- document.querySelectorAll('nav button').forEach(function(b){b.disabled=false;b.setAttribute('aria-pressed',b.dataset.v===vaade)});
- if(!S.sees)m.append(el('p',{c:'bad'},'Saatmine on peatatud. Ükski kiri ei lähe teele.'));
- if(vaade==='kinnita'){var l=mustandid();if(!l.length)m.append(el('p',{},'Kõik kirjad on üle vaadatud.'));l.forEach(function(k){m.append(kaart(k))})}
- else if(vaade==='teel'){osa(m,'Vastused',st('vastas','loobus','põrge'),'Vastuseid veel ei ole.');osa(m,'Vajab vaatamist',st('viga','saatmisel'));osa(m,'Läheb teele',st('kinnitatud'),'Ühtegi kirja ei ole ajastatud.');osa(m,'Saadetud, ootab vastust',st('saadetud'));osa(m,'Peatatud või välja jäetud',st('peatatud','jäetud välja'));
-  m.append(el('div',{c:'n'},[el('button',{c:S.sees?'bad':'p',onclick:function(){kask('saatmine',{sees:!S.sees},S.sees?'Saatmine peatatud.':'Saatmine käib jälle.')}},S.sees?'Peata kogu saatmine':'Luba saatmine')]))}
- else S.firmad.forEach(function(f){m.append(el('div',{c:'k'},[el('b',{},f.firma),el('div',{c:f.staatus==='välja jäetud'?'bad':'m'},f.staatus+(f.pohjus?': '+f.pohjus:'')),el('div',{c:'m'},f.avalause)]))});
- if(S.proov)m.append(el('div',{c:'proov'},[el('b',{},'Näidise nupud'),el('p',{c:'m'},'Päris süsteemis neid ei ole, seal juhtub kõik ise. Kõik kirjad lähevad ainult RGK enda postkasti.'),el('div',{c:'n'},[
-  el('button',{onclick:function(){kask('uus',{},'Uus firma lisatud, mustand on valmis.')}},'Tuli uus firma'),
-  el('button',{onclick:function(){kask('ring',{},'Kontrollisin saatmise aega ja vastuseid.')}},'Kontrolli kohe'),
-  el('button',{onclick:function(){kask('ajahype',{},'Möödus nädal. Vastamata firmadele on uus mustand.')}},'Möödus nädal')])]));
- document.querySelectorAll('button').forEach(function(b){b.disabled=false});jalus()}
-function jalus(){var n=S?valitud().length:0;document.querySelector('footer').hidden=vaade!=='kinnita'||!n||!!muudab;$('saadaNupp').textContent='Saada '+n+(n===1?' kiri':' kirja')}
-document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){vaade=b.dataset.v;lahti=muudab='';teade('');joonista();scrollTo(0,0)}});
-$('saadaNupp').onclick=function(){var n=valitud().length;$('akenPeal').textContent='Saadan '+n+(n===1?' kirja':' kirja');$('akenTekst').textContent='Kõige rohkem '+S.limiit+' kirja päevas. Kuni saatmiseni saad iga kirja tagasi võtta.';if(S.proov){$('pv').value=S.nyyd.slice(0,10);$('kl').value=S.nyyd.slice(11,16)}else{$('pv').value=S.homme;$('kl').value='09:00'}$('pv').min=S.nyyd.slice(0,10);$('aken').showModal()};
+function lukus(j){document.querySelectorAll('button').forEach(function(b){b.disabled=j})}
+function kysi(teg,a,ootel){lukus(true);teade(ootel||'Teen…');return fetch(AADRESS,{method:'POST',body:JSON.stringify({v:V,teg:teg,a:a||{}}),credentials:'omit'}).then(function(r){return r.json()}).then(function(r){if(r.viga)throw new Error(r.viga);teade('');return r.seis}).catch(function(e){lukus(false);teade(e.message==='Failed to fetch'||/JSON/.test(e.message)?'Ühendus katkes. Ava leht uuesti ja vaata, kas tegevus jõudis kohale.':e.message,1);throw e})}
+function kask(teg,a,ok){return kysi(teg,a).then(function(r){S=r;joonista();teade(ok||'')}).catch(function(){})}
+function kinnitaAken(peal,tekst,nupp,f){$('akenPeal').textContent=peal;$('akenTekst').textContent=tekst;$('jah').textContent=nupp;$('jah').onclick=function(){$('aken').close();f()};$('aken').showModal()}
 $('ei').onclick=function(){$('aken').close()};
-$('jah').onclick=function(){if(!$('pv').value||!$('kl').value)return;$('aken').close();var a={idd:valitud().map(function(k){return k.id}),saata:$('pv').value+' '+$('kl').value};kask('kinnita',a,'Kinnitatud. Kirjad lähevad '+kp(a.saata)+'.')};
-if(V)kask('seis',{});else{$('kokku').textContent='';teade('Ava leht oma isikliku lingiga. See on tabelis „PROOV RGK kirjad“ lehel „Ava“.',1)}
+function lubadus(e){var n=e.arv.ootab;
+ if(e.proov)return kirju(n)+' läheb kohe RGK enda postkasti. Ükski firma neid ei saa.';
+ return kirju(n)+' läheb '+n+' firmale tööpäevadel, '+vahemik(e.algus,e.lopp)+', kell '+kl(S.kell[0])+' kuni '+kl(S.kell[1])+', '+e.paevas+' päevas. Kes '+S.jarelvahe+' tööpäevaga ei vasta, saab ühe järelkirja.'}
+function etapp(e){
+ var o=e.arv,d=el('section',{c:'e'}),st={ootab:'Ootab sind',kinnitatud:o.ootab||o.jareloos?'Käib ise':'Valmis',peatatud:'Peatatud'}[e.staatus];
+ d.append(el('header',{},[el('h3',{},e.nimi),el('span',{c:'st'+(e.staatus==='peatatud'?' bad':'')},st)]));
+ if(!e.proov)d.append(el('p',{c:'m'},vahemik(e.algus,e.lopp)));
+ if(e.staatus==='ootab')d.append(el('p',{},lubadus(e)));
+ else{var tehtud=o.saadetud+o.valja;d.append(el('progress',{max:o.kokku,value:tehtud,'aria-label':'Esimesed kirjad'}),el('p',{},'Saadetud '+o.saadetud+', järelkirju '+o.jarel+', ootel '+o.ootab+'. Vastas '+o.vastas+', keeldus '+o.loobus+', põrkas '+o.porge+(o.valja?', välja jäi '+o.valja:'')+'.'))}
+ var nupud=el('div',{c:'n'});
+ nupud.append(el('button',{'aria-expanded':String(lahti[e.id]==='k'),onclick:function(){lahti[e.id]=lahti[e.id]==='k'?'':'k';joonista()}},'Vaata kirju'));
+ nupud.append(el('button',{'aria-expanded':String(lahti[e.id]==='f'),onclick:function(){if(lahti[e.id]==='f'){lahti[e.id]='';joonista();return}kysi('firmad',{id:e.id},'Laen firmasid…').then(function(r){firmad[e.id]=r;lahti[e.id]='f';joonista()}).catch(function(){})}},'Vaata firmasid'));
+ if(e.staatus==='kinnitatud'&&(o.ootab||o.jareloos))nupud.append(el('button',{c:'bad',onclick:function(){kask('peata',{id:e.id},e.nimi+' on peatatud. Selle etapi kirju ei lähe.')}},'Peata'));
+ if(e.staatus==='peatatud')nupud.append(el('button',{c:'p',onclick:function(){kask('jatka',{id:e.id},e.nimi+' käib jälle.')}},'Jätka'));
+ d.append(nupud);
+ if(lahti[e.id]==='k'){var k=el('div',{c:'n',style:'display:block'});e.naited.forEach(function(x){k.append(el('div',{c:'m'},LIIK[x.liik]+(x.liik==='järel'?'':', näiteks '+x.firma)),el('pre',{},[el('b',{},x.teema),x.sisu]))});
+  if(e.staatus==='ootab')k.append(el('button',{onclick:function(){kysi('pohjad',{},'Laen…').then(function(r){pohjad=r;muuda()}).catch(function(){})}},'Muuda kirja teksti'));d.append(k)}
+ if(lahti[e.id]==='f'){var f=el('div',{c:'n',style:'display:block'});(firmad[e.id]||[]).forEach(function(x){f.append(el('div',{c:'f'},[el('div',{},[el('b',{},x.firma||x.epost),el('div',{c:'m'},x.epost+(x.staatus==='ootab'?'':' · '+x.staatus+(x.pohjus?': '+x.pohjus:'')))]),x.staatus==='ootab'?el('button',{'aria-label':'Jäta välja '+x.firma,onclick:function(){kask('jata',{id:x.id},x.firma+' jäi välja.').then(function(){x.staatus='välja';joonista()})}},'Jäta välja'):null]))});d.append(f)}
+ if(e.staatus==='ootab'&&o.ootab){d.append(el('button',{c:'p suur',onclick:function(){kinnitaAken('Kinnitad: '+e.nimi+'?',lubadus(e)+' Rohkem ma sinult nende kirjade kohta ei küsi.','Jah, '+kirju(o.ootab)+' võib minna',function(){kask('kinnita',{id:e.id,arv:o.ootab},e.proov?'Proovikirjad läksid RGK postkasti.':'Kinnitatud. Edasi käib kõik ise.')})}},'Kinnita etapp'))}
+ return d}
+function muuda(){var m=$('sisu');m.replaceChildren(el('h2',{},'Kirja tekst'),el('p',{c:'m'},'Muudatus kehtib etappidele, mida sa ei ole veel kinnitanud. Loobumise rida ja allkiri lisatakse ise. Sulgudes sõnad täidab süsteem.'));
+ Object.keys(LIIK).forEach(function(k){var t=el('input',{value:pohjad[k].teema,id:'t'+k}),s=el('textarea',{value:pohjad[k].sisu,id:'s'+k});m.append(el('h3',{style:'margin-top:24px'},LIIK[k]),el('label',{'for':'t'+k},'Pealkiri'),t,el('label',{'for':'s'+k},'Kiri'),s,el('div',{c:'n'},[el('button',{c:'p',onclick:function(){kysi('tekst',{liik:k,teema:t.value,sisu:s.value}).then(function(r){S=r;lukus(false);teade(LIIK[k]+' on salvestatud.')}).catch(function(){})}},'Salvesta'),el('button',{onclick:function(){joonista();scrollTo(0,0)}},'Tagasi etappide juurde')]))});lukus(false);scrollTo(0,0)}
+function joonista(){
+ var m=$('sisu');m.replaceChildren();if(!S)return;var a=S.arv;
+ $('arv').replaceChildren.apply($('arv'),[['Saadetud',a.saadetud],['Ajastatud',a.ajastatud],['Vastanud',a.vastas],['Keeldunud',a.loobus],['Tagasi põrganud',a.porge]].map(function(x){return el('div',{},[el('dt',{},x[0]),el('dd',{},String(x[1]))])}));
+ $('jarg').textContent=!S.sees?'Saatmine on peatatud. '+S.pohjus:S.jargmine?'Järgmine saatmine: '+kp(S.jargmine)+' kell '+kl(S.kell[0]):'Järgmine saatmine: ükski etapp ei ole veel kinnitatud.';
+ if(a.gmailis)m.append(el('p',{c:'m'},'Ajastatud kirjadest '+a.gmailis+' on ajastatud otse Gmailis, nende üle see leht ei otsusta.'));
+ if(!S.sees)m.append(el('button',{c:'p suur',onclick:function(){kask('saatmine',{sees:true},'Saatmine käib jälle.')}},'Luba saatmine uuesti'));
+ var paris=S.etapid.filter(function(e){return!e.proov});paris.forEach(function(e){m.append(etapp(e))});
+ if(S.sees&&paris.some(function(e){return e.staatus==='kinnitatud'}))m.append(el('div',{c:'n'},[el('button',{c:'bad',onclick:function(){kask('saatmine',{sees:false},'Kõik on peatatud.')}},'Peata kõik')]));
+ var v=S.vastused.filter(function(x){return!x.proov});if(v.length){m.append(el('h2',{},'Viimased vastused'));v.forEach(function(x){m.append(vastus(x))})}
+ var p=S.etapid.filter(function(e){return e.proov})[0];if(p){var b=el('div',{c:'proov'},[el('b',{},'Proovi enne ise läbi'),el('p',{c:'m'},'Väljamõeldud firmad. Kirjad lähevad ainult RGK enda postkasti ja ülemisi arve ei muuda.'),etapp(p)]);
+  if(p.staatus!=='ootab')b.append(el('div',{c:'n'},[el('button',{onclick:function(){kask('ring',{},'Vastused on üle vaadatud.')}},'Vaata vastuseid kohe'),el('button',{onclick:function(){kask('nadal',{},'Vastamata firmad said järelkirja.')}},'Möödus neli päeva'),el('button',{onclick:function(){kask('algusest',{},'Proov on jälle algusest.')}},'Alusta uuesti')]));
+  S.vastused.filter(function(x){return x.proov}).forEach(function(x){b.append(vastus(x))});m.append(b)}
+ lukus(false)}
+function vastus(x){return el('div',{c:'v'},[el('b',{},x.firma),el('div',{c:x.staatus==='vastas'?'m':'bad'},x.staatus),el('div',{},x.tekst)])}
+if(V)kysi('seis',{},'Laen…').then(function(r){S=r;joonista()}).catch(function(){});else teade('Ava leht oma isikliku lingiga. See on tabelis „PROOV RGK kirjad“ lehel „Ava“.',1);
 addEventListener('hashchange',function(){location.reload()});
 </script></body></html>
