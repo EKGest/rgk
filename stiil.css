@@ -110,3 +110,4 @@ textarea:focus-visible{outline:3px solid light-dark(#2f6382,#fff);outline-offset
 .taust{margin:6px 0;padding-inline-start:20px}
 .taust li{margin-bottom:4px;overflow-wrap:anywhere}
 .mees .ok{font-weight:600}
+.nupud a.link{display:inline-flex;align-items:center;min-height:44px}
