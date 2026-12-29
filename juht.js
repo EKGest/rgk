@@ -28,8 +28,18 @@ async function tee(p,id){
 const sonum=x=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
   return x.keel==='en'?`Hello! This is your personal link to the RGK app: ${l}\nOpen it on your phone and fill in your working hours there every day. Do not send the link to others.`:x.keel==='ru'?`Здравствуйте! Это ваша личная ссылка в приложение RGK: ${l}\nОткройте её на телефоне и записывайте там рабочие часы каждый день. Не пересылайте ссылку другим.`:`Tere! See on sinu isiklik link RGK äppi: ${l}\nAva see telefonis ja pane oma töötunnid seal iga päev kirja. Ära saada linki teistele.`};
 // Valmis sõnum mehele, kelle tunnid on kirja panemata. Saadab Raigo ise.
-const meelde=(x,d)=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
-  return x.keel==='en'?`Hello! Your working hours are not filled in in the RGK app${x.viimane?`, the last entry is for ${kp(x.viimane)}`:''}. Please fill them in today: ${l}`:x.keel==='ru'?`Здравствуйте! В приложении RGK не записаны ваши рабочие часы${x.viimane?`, последняя запись за ${kp(x.viimane)}`:''}. Запишите их, пожалуйста, сегодня: ${l}`:`Tere! Sinu töötunnid on RGK äppi kirja panemata${x.viimane?`, viimane kirje on ${kp(x.viimane)}`:''}. Palun pane need täna kirja: ${l}`};
+// Kui puudu on kuni kuus päeva, on need sõnumis kirjas.
+const lyhi=p=>kp(p).slice(0,5),puuduLoend=(x,n=6)=>x.puudu.slice(0,n).map(lyhi).join(', ')+(x.puudu.length>n?' …':'');
+const paevadSonumis=x=>puuduLoend(x)+(x.puudu.length>6?'':'.');
+const meelde=x=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
+  return x.keel==='en'?`Hello! These days are not filled in in the RGK app: ${paevadSonumis(x)} Please fill them in today: ${l}`:x.keel==='ru'?`Здравствуйте! В приложении RGK не записаны эти дни: ${paevadSonumis(x)} Запишите их, пожалуйста, сегодня: ${l}`:`Tere! RGK äpis on need päevad kirja panemata: ${paevadSonumis(x)} Palun pane need täna kirja: ${l}`};
+// Valmis sõnumid tähtaegade kohta mehe keeles. Kas leping pikeneb või lõpeb, otsustab Raigo.
+const TAHT={
+  edasi:{et:p=>`Tere! Sinu tööleping lõpeb ${p}. Soovime sinuga edasi töötada ja lepingut pikendada. Kas oled nõus?`,ru:p=>`Здравствуйте! Ваш трудовой договор заканчивается ${p}. Мы хотим продолжить с вами работу и продлить договор. Вы согласны?`,en:p=>`Hello! Your employment contract ends on ${p}. We would like to keep working with you and extend it. Do you agree?`},
+  lopeb:{et:p=>`Tere! Sinu tööleping lõpeb ${p} ja see on viimane tööpäev. Palun pane kõik tunnid äppi kirja. Aitäh töö eest!`,ru:p=>`Здравствуйте! Ваш трудовой договор заканчивается ${p}, это последний рабочий день. Запишите, пожалуйста, все часы в приложение. Спасибо за работу!`,en:p=>`Hello! Your employment contract ends on ${p} and that is your last working day. Please fill in all your hours in the app. Thank you for your work!`},
+  tervis:{et:p=>`Tere! Sinu tervisekontroll tuleb teha hiljemalt ${p}. Mis päeval sulle sobib?`,ru:p=>`Здравствуйте! Вам нужно пройти медосмотр не позднее ${p}. Какой день вам подходит?`,en:p=>`Hello! Your health check must be done by ${p}. Which day suits you?`},
+  paber:{et:(p,n)=>`Tere! Sinu dokument „${n}“ kehtib kuni ${p}. Kui sul on juba uus, saada palun sellest foto.`,ru:(p,n)=>`Здравствуйте! Ваш документ «${n}» действует до ${p}. Если у вас уже есть новый, пришлите, пожалуйста, фото.`,en:(p,n)=>`Hello! Your document “${n}” is valid until ${p}. If you already have a new one, please send a photo of it.`}};
+const tahtLingid=(x,t,p)=>!x.tel?[]:(t==='töölepingu lõpp'?p<tana()?[]:[['edasi','Küsi, kas ta jätkab'],['lopeb','Kirjuta, et leping lõpeb']]:[[t==='tervisekontroll'?'tervis':'paber','Kirjuta mehele']]).map(([k,n])=>[n,wa(x,TAHT[k][x.keel]?.(kp(p),t)||TAHT[k].et(kp(p),t))]);
 const wa=(x,s)=>`https://wa.me/${waNr(x.tel)}?text=${encodeURIComponent(s)}`;
 // Tähtajad: [mis, kuupäev]
 const tahtajad=x=>[['töölepingu lõpp',x.leping],['tervisekontroll',x.tervis],...(x.paberid||[]).map(k=>[k.nimi,k.kuni])].filter(k=>k[1]).sort((a,b)=>a[1]<b[1]?-1:1);
@@ -76,8 +86,11 @@ function tahele(T,L){const r=[],n=tana();
   for(const x of T){const k=x.pakett?.Algus?x.pakett:null;
     if(k&&k.Algus>=pluss(n,-14)&&k.Algus<=pluss(n,3)){const p=['Leping','TÖR','Info avatud'].filter(s=>!k[s]).map(s=>({Leping:'leping',TÖR:'TÖR','Info avatud':'aadress avamata'}[s]));if(p.length)r.push([x.id,`${x.nimi}: ${k.Algus>n?'alustab '+kp(k.Algus):'alustas '+kp(k.Algus)}, puudu ${p.join(', ')}`,1])}
     if(k&&k.Algus<n&&!k.Juhendamine)r.push([x.id,`${x.nimi}: ohutusjuhendamine kirja panemata`,1]);
-    const d=vahe(x.viimane||(k&&k.Algus<n?pluss(k.Algus,-1):''));if(d>=2)r.push([x.id,`${x.nimi}: ${d} tööpäeva tunde kirja panemata`,0,x.tel?wa(x,meelde(x)):'']);
-    for(const [t,p] of tahtajad(x))if(p<=pluss(n,30))r.push([x.id,`${x.nimi}: ${t} ${p<n?'oli':p===n?'on täna':'on'}${p===n?'':' '+kp(p)}`,p<=pluss(n,7)?1:0]);
+    const q=x.puudu||[],a=x.aeg||{};if(q.length>1||q[0]<x.viimane)r.push([x.id,`${x.nimi}: ${q.length} ${q.length===1?'tööpäev':'tööpäeva tunde'} kirja panemata (${puuduLoend(x,4)})`,0,x.tel?[['Tuleta WhatsAppis meelde',wa(x,meelde(x))]]:[]]);
+    for(const y of a.pikk||[])r.push([x.id,`${x.nimi}: ${lyhi(y.p)} on kirjas ${arv(y.h)} h. Üle 13 tunni päevas ei tohi, küsi, kas see on õige`,1]);
+    if(a.jarjest)r.push([x.id,`${x.nimi}: seitse päeva järjest tööl kuni ${lyhi(a.jarjest)}. Nädalas peab olema vähemalt 36 tundi järjest puhkust`,1]);
+    if(a.nadal)r.push([x.id,`${x.nimi}: keskmiselt ${arv(a.nadal)} h nädalas, seaduse piir on 48`,1]);
+    for(const [t,p] of tahtajad(x))if(p<=pluss(n,30))r.push([x.id,`${x.nimi}: ${t} ${p<n?'oli':p===n?'on täna':'on'}${p===n?'':' '+kp(p)}${t==='töölepingu lõpp'&&p<n?'. Kui ta edasi töötab ja sa viie tööpäeva jooksul teisiti ei ütle, muutub leping tähtajatuks':''}`,p<=pluss(n,7)?1:0,tahtLingid(x,t,p)]);
     if(x.puudub&&x.puudub.r!=='vaba'&&x.puudub.p>=pluss(n,-3))r.push([x.id,`${x.nimi}: ${POHJUS[x.puudub.r]} ${kp(x.puudub.p)}`])}
   for(const x of L)if(x.lopp&&!x.torLopp)r.push([x.id,`${x.nimi}: tee TÖR-i lõppkanne hiljemalt ${kp(pluss(x.lopp,10))}`,1]);
   for(const k of D.kinnitused)if(k.vastus==='viga')r.push(['k:'+k.kuu+k.klient,`${k.klient}, ${KUUD[k.kuu.slice(5)-1].toLowerCase()}: klient ei kinnitanud, ${luhike(k.markus)}`,1]);else if(k.vastus==='kinnitatud'&&!k.arve)r.push(['k:'+k.kuu+k.klient,`${k.klient}, ${KUUD[k.kuu.slice(5)-1].toLowerCase()}: tunnid kinnitatud, arve tegemata`,1]);
@@ -188,11 +201,14 @@ navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data==='uuenda'&&
 function joonistaSoovitused(){const G={};for(const x of D.mehed){const n=x.ankeet?.soovitas?.trim();if(n)(G[n.toLowerCase().replace(/\s+/g,' ')]??={nimi:n,mehed:[]}).mehed.push(x)}
   const read=Object.values(G).sort((a,b)=>a.nimi.localeCompare(b.nimi,'et')),SEIS={kandidaat:'kandidaat',reserv:'reservis',tootaja:'tööl',lopetanud:'lõpetanud'};
   $('soovitused-kast').hidden=!read.length;$('soovitused').innerHTML=read.map(g=>`<div class="kirje" style="display:block"><p><b>${esc(g.nimi)}</b> soovitas:</p>${g.mehed.map(x=>`<p class="y"><span>${esc(x.nimi)}, ${SEIS[x.roll]}</span><span>${arv(x.kokku)} h</span></p>`).join('')}</div>`).join('')}
+// Andmebaasis tööl, äpis puudu: lisamine teeb ainult isikliku lingi, mehele midagi ise ei lähe.
+let BT;
+function joonistaBaasTool(){$('baastool').innerHTML=`<p class="err">${esc(teade.baastool)}</p>`+(BT===undefined?'<button type="button" class="btn" data-t="baastool">Näita, kes on Andmebaasis tööl, aga äpis puudu</button>':BT===null?'<p class="hoia">Andmebaas ei ole kättesaadav.</p>':!BT.length?'<p class="a">Kõik Andmebaasis töötavad mehed on äpis.</p>':'<p class="a">Lisamine teeb mehele isikliku lingi. Lingi saadad sina.</p>'+BT.map(m=>`<div class="kirje"><p><b>${esc(m.nimi)}</b><br><small class="a">${esc(m.klient)}${m.algus?', alates '+kp(m.algus):''}${m.tel?'':', telefon puudub'}</small></p><button type="button" class="link" data-t="baaslisa" data-id="${esc(m.id)}">Lisa äppi</button></div>`).join(''))}
 function joonista(){
   $('teade').hidden=!yldviga;$('teade-tekst').textContent=yldviga;if(!D)return;$('sisu').hidden=false;
   const [a,k]=kuu.split('-'),R=r=>D.mehed.filter(x=>x.roll===r),T=R('tootaja').sort((x,y)=>x.nimi.localeCompare(y.nimi,'et')),K=R('kandidaat').sort((x,y)=>(x.ankeet?.aeg||'')<(y.ankeet?.aeg||'')?1:-1),L=R('lopetanud');
   const koos=[...T,...L.filter(x=>x.tunnid.length)],V=tahele(T,L),Q=R('reserv');
-  $('tahele').hidden=!V.length;$('tahele-read').innerHTML=V.map(([id,s,,w])=>`<div class="kirje" style="display:block"><button type="button" class="link" style="text-align:start;font-weight:500" data-t="mine" data-id="${esc(id)}">${esc(s)}</button>${w?`<a class="link meelde" target="_blank" rel="noopener" href="${w}">Tuleta WhatsAppis meelde</a>`:''}</div>`).join('');
+  $('tahele').hidden=!V.length;$('tahele-read').innerHTML=V.map(([id,s,,w])=>`<div class="kirje" style="display:block"><button type="button" class="link" style="text-align:start;font-weight:500" data-t="mine" data-id="${esc(id)}">${esc(s)}</button>${(w||[]).map(([y,h])=>`<a class="link meelde" target="_blank" rel="noopener" href="${esc(h)}">${y}</a>`).join('')}</div>`).join('');
   const uued=(D.paringud||[]).filter(x=>!x.vastatud).reverse(),vanad=(D.paringud||[]).filter(x=>x.vastatud).reverse();
   $('paringud').innerHTML=uued.map(paring).join('')||'<p class="a">Vastamata päringuid ei ole.</p>';$('vastatud-kast').hidden=!vanad.length;$('vastatud-nimi').textContent=`Vastatud (${vanad.length})`;$('vastatud').innerHTML=vanad.map(paring).join('');joonistaTeavitus();
   $('otsi-kast').hidden=koos.length<8;
@@ -203,7 +219,7 @@ function joonista(){
   $('kuu-nimi').textContent=KUUD[k-1]+' '+a;$('jargmine').disabled=kuu>=tana().slice(0,7);
   $('summa').textContent=`Kokku ${arv(koos.reduce((s,x)=>s+summa(x),0))} h`;
   $('uued-read').innerHTML=(K.length?`<h3>Uued ankeedid (${K.length})</h3>`:'')+K.map(kandidaat).join('');joonistaKand(Q);
-  joonistaSoovitused();joonistaTooampsud();
+  joonistaSoovitused();joonistaTooampsud();joonistaBaasTool();
   const O=otsing.toLowerCase();$('mehed').innerHTML=koos.filter(x=>(x.nimi+' '+x.klient).toLowerCase().includes(O)).map(mees).join('')||(O?'<p>Sellist ei leidnud.</p>':'')||'<p>Tööl ei ole praegu kedagi. Võta kandidaat tööle või lisa mees allpool.</p>';
   const muud=L.filter(x=>!x.tunnid.length);$('lopp-kast').hidden=!muud.length;$('lopp-nimi').textContent=`Lõpetanud (${muud.length})`;$('lopetanud').innerHTML=muud.map(mees).join('');
 }
@@ -214,6 +230,8 @@ $('sisu').addEventListener('click',async e=>{const b=e.target.closest('[data-t]'
   if(t==='mine'&&id.startsWith('k:')){const n=id.slice(9);if(kuu!==id.slice(2,9)){kuu=id.slice(2,9);await tee({a:'koik'})}return document.querySelector(`.klient[data-klient="${CSS.escape(n)}"]`)?.scrollIntoView()}
   if(t==='mine'){lahti.add(id);otsing=$('otsi').value='';const x=D.mehed.find(y=>y.id===id);if(x.roll==='lopetanud')$('lopp-kast').firstElementChild.open=true;joonista();return document.querySelector(`.mees[data-id="${id}"]`)?.scrollIntoView()}
   if(t==='tahtajad'){tahtVorm=id;delete teade[id];joonista();return document.querySelector('[data-tahtajad]').scrollIntoView()}
+  if(t==='baastool'){const r=await tee({a:'baasTool'},'baastool');if(r){BT=r.baasTool;joonista()}return}
+  if(t==='baaslisa'){const m=BT.find(y=>y.id===id),r=await tee({a:'lisaMees',nimi:m.nimi,tel:m.tel,klient:m.klient,algus:m.algus,keel:meheKeel(m.keeled)},'baastool');if(r){BT=BT.filter(y=>y!==m);lahti.add(r.id);joonista()}return}
   if(t==='osk'){oskVorm=id;delete teade[id];joonista();return document.querySelector('[data-oskused]')?.scrollIntoView()}
   if(t==='oskei'){oskVorm=null;return joonista()}
   if(t==='ampsei'){ampsVorm=null;delete teade.amps;return joonista()}
