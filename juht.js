@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const KUUD='Jaanuar Veebruar Märts Aprill Mai Juuni Juuli August September Oktoober November Detsember'.split(' ');
 const OMASTAV='jaanuari veebruari märtsi aprilli mai juuni juuli augusti septembri oktoobri novembri detsembri'.split(' ');
 const PAEV='E T K N R L P'.split(' '),POHJUS={haige:'haige',vaba:'vaba päev',seis:'objektil polnud tööd',muu:'muu põhjus'};
-const AMETID='Abitööline Armeerija Betoneerija Elektrik Fassaaditööline Keevitaja Lihvija Maaler Müürsepp Puusepp Santehnik Üldehitaja'.split(' ');
+const AMETID='Abitööline Armeerija Betoneerija Elektrik Fassaaditööline Keevitaja Lihvija Lukksepp Maaler Müürsepp Puusepp Santehnik Üldehitaja'.split(' ');
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),tana=()=>iso(new Date());
 const kp=p=>p.slice(0,10).split('-').reverse().join('.'),arv=h=>String(Math.round(h*100)/100).replace('.',',');
 const np=p=>{const [a,k,d]=p.split('-').map(Number);return (new Date(a,k-1,d).getDay()+6)%7};
