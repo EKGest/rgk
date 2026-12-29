@@ -1,5 +1,5 @@
 // Äpi failid on telefonis olemas ka levita. Uus versioon tuleb võrgust, kui see on käes.
-const NIMI = 'rgk-14', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'logo-192.png', 'karu-192.png', 'karu-mark.png', 'karu.svg'];
+const NIMI = 'rgk-15', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'logo-192.png', 'karu-192.png', 'karu-mark.png', 'karu.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== NIMI && x !== 'rgk-keel').map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
@@ -13,6 +13,10 @@ self.addEventListener('fetch', e => {
 // Raigo vaatel on oma registreering (scope juht.html), seal tähendab sama tühi märguanne uut päringut.
 const JUHT = self.registration.scope.endsWith('/juht.html');
 self.addEventListener('push', e => e.waitUntil(JUHT ? self.registration.showNotification('RGK', {
-  body: 'Kodulehelt tuli uus päring. Vajuta ja vaata.', icon: 'logo-192.png', badge: 'karu-mark.png', tag: 'paring', renotify: true}) : caches.match('keel').then(r => r ? r.text() : 'et').then(k => self.registration.showNotification('RGK', {
-  body: k === 'en' ? 'Fill in your working hours for today.' : k === 'ru' ? 'Запишите сегодняшние рабочие часы.' : 'Pange tänased töötunnid kirja.', icon: 'logo-192.png', badge: 'karu-mark.png', tag: 'tunnid'}))));
+  body: 'Uus kliendi päring või töölise vastus. Vajuta ja vaata.', icon: 'logo-192.png', badge: 'karu-mark.png', tag: 'paring', renotify: true}) : Promise.all([caches.match('keel').then(r => r ? r.text() : 'et'), caches.match('ampsud')]).then(([k, a]) => {
+  // Märguanne on tühi. Enne kella 18 saab see olla ainult tööpakkumine, hiljem võib olla kumbki.
+  const i = {ru: 1, en: 2}[k] || 0, amps = !!a, ohtu = new Date().getHours() >= 18;
+  const body = (!amps ? ['Pange tänased töötunnid kirja.', 'Запишите сегодняшние рабочие часы.', 'Fill in your working hours for today.'] : ohtu ? ['Vaadake tööpakkumisi ja pange tänased tunnid kirja.', 'Посмотрите предложения работы и запишите сегодняшние часы.', 'Check your job offers and fill in today’s hours.'] : ['Teie tööpakkumistes on midagi uut. Vaadake äppi.', 'В предложениях работы есть новое. Откройте приложение.', 'There is news in your job offers. Open the app.'])[i];
+  return self.registration.showNotification('RGK', {body, icon: 'logo-192.png', badge: 'karu-mark.png', tag: amps && !ohtu ? 'ampsud' : 'tunnid'});
+})));
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({type: 'window'}).then(a => { const k = a.find(x => /juht/.test(x.url) === JUHT && !/klient|ankeet/.test(x.url)); if (k && JUHT) k.postMessage('uuenda'); return k ? k.focus() : self.clients.openWindow(JUHT ? 'juht.html' : './'); })); });

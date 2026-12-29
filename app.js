@@ -1,5 +1,5 @@
 {
-const T={et:{tunnidNupp:'Tunnid',pakettNupp:'Tööle asumine',kysimus:'Küsimuste korral kirjutage või helistage:',
+const T={et:{ampsudH:'Tööpakkumised',ampsudP:'„Võtan“ on soov. Kes tööle läheb, kinnitame meie.',ampsTyhi:'Praegu ei ole teile sobivat pakkumist.',naidis:'Näidis, päris tööd ei ole',votan:'Võtan',eisaa:'Ei saa',eisaaS:'Ei saa siiski',bruto:'€/h bruto',vaja:n=>`Töölisi vaja: ${n}`,as_soovin:'Soov on saadetud. Ootame kinnitust.',as_eisaa:'Vastasite, et ei saa.',as_valitud:'Olete valitud. Tulge kindlasti.',as_tais:'Seekord valiti teised.',as_tyhistatud:'Töö jäi ära.',ampsLabi:'See pakkumine ei ole enam avatud.',ampsValitud:'Olete juba valitud. Kui te ei saa tulla, helistage meile.',tunnidNupp:'Tunnid',pakettNupp:'Tööle asumine',kysimus:'Küsimuste korral kirjutage või helistage:',
 paigaldaH:'Pange RGK telefoni',paigaldaP:'Siis avaneb see ikoonist ja töötab ka ilma levita.',paigaldaN:'Paigalda äpp',
 meeleN:'Tuleta mulle õhtul meelde',meeleP:'Kui tunnid on tööpäeva õhtul kirja panemata, tuleb telefoni teade.',meeleOn:'Meeldetuletus on sees.',meeleV:'Lülita välja',meeleViga:'Ei õnnestunud. Lubage telefonis RGK teavitused ja proovige uuesti.',
 teretulemast:'Tere tulemast',teretulemastP:'Kui otsite tööd, täitke ankeet. Kui juba töötate meie juures, avage isiklik link, mille me teile saatsime.',ankeetN:'Täida tööankeet',
@@ -22,7 +22,7 @@ s4:'Tööpäeva juhised',s4n:'Lugesin läbi ja sain aru',s4t:'Loetud',loe:'Loe j
 juhised:['Tulge õigeks ajaks. Kui jääte hiljaks või ei saa tulla, teatage meile enne tööpäeva algust.','Kandke objektil kiivrit, turvajalanõusid ja kõrgnähtavusriideid.','Alkoholi või narkootikume tarvitanuna tööle tulla ei tohi.','Pange tunnid iga päev siia äppi kirja. Kui objektil on ka paberist tunnileht, laske see kuu lõpus allkirjastada.','Kui töö on ohtlik, peatuge ja öelge töödejuhatajale. Õnnetuse korral helistage 112 ja siis meile.','Palga, puhkuse ja vabade päevade asjus kirjutage meile, mitte kliendile.'],
 s5:'Esimene tööpäev',s5o:'Koha, kellaaja ja kontakti näete siin siis, kui töö on kinnitatud.',algus:'Algus',klient:'Klient',aadress:'Objekt',ametS:'Töö',koht:'Kogunemine',kontakt:'Kontakt objektil',kaasa:'Võtke kaasa isikut tõendav dokument ja töötajakaart.',rent:'See on renditöö: teie tööandja oleme meie ja tööd juhib klient.',kell:'kell',
 s6:'Tööohutuse juhendamine objektil',s6o:'Tehakse enne töö algust. Ilma selleta tööd alustada ei tohi. Pärast juhendamist pange see siia kirja.',s6kes:'Kes juhendas?',s6kp:'Mis päeval?',s6n:'Mind juhendati',s6v:'Kirjutage juhendaja nimi ja õige päev.'},
-ru:{tunnidNupp:'Часы',pakettNupp:'Выход на работу',kysimus:'Если есть вопросы, пишите или звоните:',
+ru:{ampsudH:'Предложения работы',ampsudP:'«Беру» означает желание. Кто выйдет на работу, подтверждаем мы.',ampsTyhi:'Сейчас нет подходящего для вас предложения.',naidis:'Пример, настоящей работы нет',votan:'Беру',eisaa:'Не могу',eisaaS:'Всё-таки не могу',bruto:'€/ч брутто',vaja:n=>`Нужно рабочих: ${n}`,as_soovin:'Ответ отправлен. Ждите подтверждения.',as_eisaa:'Вы ответили, что не можете.',as_valitud:'Вы выбраны. Обязательно приходите.',as_tais:'В этот раз выбрали других.',as_tyhistatud:'Работа отменена.',ampsLabi:'Это предложение уже закрыто.',ampsValitud:'Вас уже выбрали. Если не можете прийти, позвоните нам.',tunnidNupp:'Часы',pakettNupp:'Выход на работу',kysimus:'Если есть вопросы, пишите или звоните:',
 paigaldaH:'Установите RGK на телефон',paigaldaP:'Приложение откроется с иконки и будет работать даже без интернета.',paigaldaN:'Установить приложение',
 meeleN:'Напоминать мне вечером',meeleP:'Если вечером рабочего дня часы не записаны, на телефон придёт уведомление.',meeleOn:'Напоминание включено.',meeleV:'Выключить',meeleViga:'Не получилось. Разрешите уведомления RGK в телефоне и попробуйте ещё раз.',
 teretulemast:'Добро пожаловать',teretulemastP:'Если вы ищете работу, заполните анкету. Если уже работаете у нас, откройте личную ссылку, которую мы вам прислали.',ankeetN:'Заполнить анкету',
@@ -45,7 +45,7 @@ s4:'Правила рабочего дня',s4n:'Я всё прочитал(а) 
 juhised:['Приходите вовремя. Если опаздываете или не можете прийти, сообщите нам до начала рабочего дня.','На объекте носите каску, защитную обувь и сигнальную одежду.','Приходить на работу после алкоголя или наркотиков нельзя.','Записывайте часы в это приложение каждый день. Если на объекте есть бумажный табель, подпишите его в конце месяца.','Если работать опасно, остановитесь и скажите руководителю работ. При несчастном случае звоните 112, потом нам.','По вопросам зарплаты, отпуска и выходных пишите нам, а не клиенту.'],
 s5:'Первый рабочий день',s5o:'Место, время и контакт появятся здесь, когда работа будет подтверждена.',algus:'Начало',klient:'Клиент',aadress:'Объект',ametS:'Работа',koht:'Место сбора',kontakt:'Контакт на объекте',kaasa:'Возьмите с собой документ и карту работника (töötajakaart).',rent:'Это арендная работа: ваш работодатель мы, а работой руководит клиент.',kell:'в',
 s6:'Инструктаж по безопасности на объекте',s6o:'Проводится до начала работы. Без него начинать работу нельзя. После инструктажа отметьте это здесь.',s6kes:'Кто провёл инструктаж?',s6kp:'В какой день?',s6n:'Инструктаж проведён',s6v:'Напишите имя инструктора и правильный день.'},
-en:{tunnidNupp:'Hours',pakettNupp:'Starting work',kysimus:'If you have questions, write or call:',
+en:{ampsudH:'Job offers',ampsudP:'“I want it” is a request. We confirm who goes to work.',ampsTyhi:'There is no suitable offer for you right now.',naidis:'Example, not a real job',votan:'I want it',eisaa:'I cannot',eisaaS:'I cannot after all',bruto:'€/h gross',vaja:n=>`Workers needed: ${n}`,as_soovin:'Request sent. Wait for our confirmation.',as_eisaa:'You answered that you cannot.',as_valitud:'You are chosen. Please be there.',as_tais:'Others were chosen this time.',as_tyhistatud:'The job was cancelled.',ampsLabi:'This offer is no longer open.',ampsValitud:'You are already chosen. If you cannot come, call us.',tunnidNupp:'Hours',pakettNupp:'Starting work',kysimus:'If you have questions, write or call:',
 paigaldaH:'Put RGK on your phone',paigaldaP:'It then opens from an icon and works without a signal too.',paigaldaN:'Install the app',
 meeleN:'Remind me in the evening',meeleP:'If your hours are not filled in on the evening of a working day, you get a notification on your phone.',meeleOn:'The reminder is on.',meeleV:'Turn off',meeleViga:'That did not work. Allow RGK notifications on your phone and try again.',
 teretulemast:'Welcome',teretulemastP:'If you are looking for work, fill in the form. If you already work with us, open the personal link we sent you.',ankeetN:'Fill in the job form',
@@ -139,7 +139,7 @@ function joonista(tasa){
   $('juhile').hidden=ajutine||!S.j;
   $('kleebi').hidden=!!S.v&&!halb;
   $('paigalda').hidden=!paigaldus||!S.v;
-  joonistaMeele(x);
+  joonistaMeele(x);joonistaAmpsud(halb?null:x);
   const pk=x?.roll==='tootaja'&&!halb?x.pakett:null;
   if(!vaade&&x)vaade=pk&&!pk.juhend?'pakett':'tunnid';
   if(!pk)vaade='tunnid';
@@ -254,6 +254,22 @@ $('sammud').addEventListener('submit',async e=>{e.preventDefault();const f=e.tar
   const r=n=>f.querySelector(`[name=${n}]:checked`)?.value||'';
   if(!v('a-nimi').trim()||!v('a-elu').trim()||!r('luba')||!r('kaart')||!r('maks')){$('e-andmed').textContent=t().v_puudu;return}
   if(await teeSamm({a:'andmed',andmed:{nimi:v('a-nimi'),isikukood:v('a-ik'),elukoht:v('a-elu'),konto:v('a-konto'),epost:v('a-epost'),luba:r('luba'),kaart:r('kaart'),riided:v('a-riided'),maksuvaba:r('maks')}},'e-andmed',b)){andmedLahti=false;joonista()}});
+
+/* ---- tööpakkumised ---- */
+// Näha ainult mehel, kelle juures Raigo on need sisse lülitanud.
+let ampsViga={};
+function joonistaAmpsud(x){const s=t(),A=x?.ampsud;$('ampsud').hidden=!A;
+  if('caches' in window&&!ajutine&&x)caches.open('rgk-keel').then(c=>A?c.put('ampsud',new Response('1')):c.delete('ampsud')).catch(()=>{});
+  if(!A)return;
+  $('ampsud-read').innerHTML=A.map(a=>{const amet={ru:AMET_RU,en:AMET_EN}[keel]?.[a.amet]||a.amet,k=esc(a.kood),n=(v,m,pea)=>`<button type="button" class="${pea?'btn pea':'link'}" data-amps="${k}" data-vastus="${v}">${m}</button>`;
+    return `<div class="kirje amps" style="display:block">${a.naidis?`<p class="a">${s.naidis}</p>`:''}<p class="y"><span>${esc(amet)}</span><span>${esc(a.tasu)} ${s.bruto}</span></p>
+<p>${kp(a.algus)}${a.lopp&&a.lopp!==a.algus?' – '+kp(a.lopp):''}${a.kell?`, ${s.kell} ${esc(a.kell)}`:''}</p><p>${esc(a.seis==='valitud'&&a.aadress?a.aadress:a.piirkond)}${a.klient?', '+esc(a.klient):''}</p><p class="a">${s.vaja(a.mitu)}</p>
+${a.seis?`<p class="${a.seis==='valitud'?'ok':'a'}"><b>${s['as_'+a.seis]}</b></p>`:''}<p class="err" role="alert">${esc(ampsViga[a.kood]?s[ampsViga[a.kood]]:'')}</p>
+${a.seis===''?n('soovin',s.votan,1)+n('eisaa',s.eisaa):a.seis==='soovin'?n('eisaa',s.eisaaS):a.seis==='eisaa'?n('soovin',s.votan):''}</div>`}).join('')||`<p class="a">${s.ampsTyhi}</p>`}
+$('ampsud-read').onclick=async e=>{const b=e.target.closest('[data-amps]');if(!b)return;const k=b.dataset.amps;$('ampsud-read').querySelectorAll('button').forEach(x=>x.disabled=true);delete ampsViga[k];
+  try{const {ok,...v}=await RGK.kysi({a:'ampsVastus',v:S.v,kood:k,vastus:b.dataset.vastus});S.seis=v;hoia()}
+  catch(x){ampsViga[k]=x.vastus&&{amps:'ampsLabi',valitud:'ampsValitud'}[x.message]||'v_vork'}
+  joonista(true);if(ampsViga[k]&&ampsViga[k]!=='v_vork')sync()};
 
 /* ---- meeldetuletus ---- */
 // Nupp on näha alles siis, kui teavitused on andmepoolel sisse lülitatud.
