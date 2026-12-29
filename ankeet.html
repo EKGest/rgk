@@ -244,7 +244,7 @@ $('saada').onclick=async()=>{
   const b=$('saada'),s=T[keel];b.disabled=true;b.textContent=s.saadan;$('e-saada').textContent='';
   try{const h=RGK.loe(),tekst=koosta(),v=await RGK.kysi({a:'ankeet',v:h.v,nimi:t('nimi'),tel:t('tel'),keel,tekst,kokkuvote:tekst.split('\n')[1],hoida:on('nousolek','jah'),soovitas:t('soovitas'),lisa:$('lisa-vali').value});
     RGK.hoia({...h,v:v.v,keel});try{localStorage.removeItem(VOTI)}catch{}
-    location.href='index.html'}
+    location.href='index.html';return}
   catch(x){$('e-saada').textContent=x.message==='palju'?s.palju:s.eilainud;$('varu').hidden=false}
   b.disabled=false;b.textContent=T[keel].saada};
 $('muuda').onclick=()=>{naita('vorm');scrollTo(0,0)};

@@ -1,13 +1,18 @@
 // Äpi failid on telefonis olemas ka levita. Uus versioon tuleb võrgust, kui see on käes.
-const NIMI = 'rgk-19', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'logo-192.png', 'karu-192.png', 'karu-mark.png', 'karu.svg'];
+const NIMI = 'rgk-20', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'logo-192.png', 'karu-192.png', 'karu-mark.png', 'karu.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== NIMI && x !== 'rgk-keel').map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => /^rgk-\d+$/.test(x) && x !== NIMI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+let aeglane = 0; // kuni selle ajani võetakse failid kohe telefonist, muidu ootaks iga fail eraldi
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request, {cache: 'no-cache'}).then(r => {
-    if (r.ok) { const k = r.clone(); e.waitUntil(caches.open(NIMI).then(c => c.put(e.request, k))); }
+  const vork = fetch(e.request, {cache: 'no-cache'}).then(async r => {
+    if (r.ok) await caches.open(NIMI).then(c => c.put(e.request.url.split('#')[0], r.clone())).catch(() => {});
     return r;
-  }).catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => r || Response.error())));
+  });
+  e.waitUntil(vork.catch(() => {}));
+  // Nõrga levi korral ei oodata üle nelja sekundi, siis avaneb telefonis olev versioon.
+  e.respondWith(Promise.race([vork, new Promise((_, ei) => setTimeout(ei, Date.now() < aeglane ? 0 : 4000))])
+    .catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => { if (r) aeglane = Date.now() + 15000; return r || vork; })).catch(() => Response.error()));
 });
 // Õhtune meeldetuletus: server saadab tühja märguande, tekst on siin.
 // Raigo vaatel on oma registreering (scope juht.html), seal tähendab sama tühi märguanne uut päringut.

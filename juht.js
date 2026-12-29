@@ -8,7 +8,7 @@ const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padSt
 const kp=p=>p.slice(0,10).split('-').reverse().join('.'),arv=h=>String(Math.round(h*100)/100).replace('.',',');
 const np=p=>{const [a,k,d]=p.split('-').map(Number);return (new Date(a,k-1,d).getDay()+6)%7};
 // WhatsApp vajab riigikoodi. Ilma koodita kirjutatud Eesti mobiilinumber saab ette 372.
-const waNr=t=>/^[58]\d{6,7}$/.test(t)?'372'+t:t.replace(/^00/,'');
+const waNr=x=>{const t=String(x??'').replace(/\D/g,'');return /^[58]\d{6,7}$/.test(t)?'372'+t:t.replace(/^00/,'')};
 const tel=t=>t.replace(/^00/,'+'),luhike=s=>s.length>60?s.slice(0,57)+'…':s;
 // Mitu tööpäeva on viimasest kirjest möödas (täna ja riigipühad ei lähe arvesse).
 function vahe(p){if(!p)return 0;let n=0;const [a,k,x]=p.split('-').map(Number),d=new Date(a,k-1,x+1);for(;iso(d)<tana()&&n<99;d.setDate(d.getDate()+1))if(!RGK.vaba(iso(d)))n++;return n}
@@ -24,7 +24,7 @@ async function tee(p,id){
   try{const v=await RGK.kysi({kuu,...p,v:S.j});D=v;kuu=v.kuu;$('olek').textContent='';return v}
   catch(x){const t=x.vastus&&VEAD[x.message]||'Ei läinud läbi. Kontrolli internetti ja proovi uuesti.';
     $('olek').textContent='';if(id)teade[id]=t;else yldviga=t;return false}
-  finally{toos=false;joonista()}}
+  finally{toos=false;if(D)kuu=D.kuu;joonista()}}
 const sonum=x=>{const l=new URL('index.html',location.href).href.split('#')[0]+'#m='+x.voti;
   return x.keel==='en'?`Hello! This is your personal link to the RGK app: ${l}\nOpen it on your phone and fill in your working hours there every day. Do not send the link to others.`:x.keel==='ru'?`Здравствуйте! Это ваша личная ссылка в приложение RGK: ${l}\nОткройте её на телефоне и записывайте там рабочие часы каждый день. Не пересылайте ссылку другим.`:`Tere! See on sinu isiklik link RGK äppi: ${l}\nAva see telefonis ja pane oma töötunnid seal iga päev kirja. Ära saada linki teistele.`};
 // Valmis sõnum mehele, kelle tunnid on kirja panemata. Saadab Raigo ise.
@@ -208,6 +208,7 @@ let BT;
 function joonistaBaasTool(){$('baastool').innerHTML=`<p class="err">${esc(teade.baastool)}</p>`+(BT===undefined?'<button type="button" class="btn" data-t="baastool">Näita, kes on Andmebaasis tööl, aga äpis puudu</button>':BT===null?'<p class="hoia">Andmebaas ei ole kättesaadav.</p>':!BT.length?'<p class="a">Kõik Andmebaasis töötavad mehed on äpis.</p>':(D.rgeOotel?'<p class="hoia">Need mehed on RGE objektidel. Lisa nad siis, kui RGE objektid on läbi.</p>':'<p class="a">Lisamine teeb mehele isikliku lingi. Lingi saadad sina.</p>')+BT.map(m=>`<div class="kirje"><p><b>${esc(m.nimi)}</b><br><small class="a">${esc(m.klient)}${m.algus?', alates '+kp(m.algus):''}${m.tel?'':', telefon puudub'}</small></p>${D.rgeOotel?'':`<button type="button" class="link" data-t="baaslisa" data-id="${esc(m.id)}">Lisa äppi</button>`}</div>`).join(''))}
 function joonista(){
   $('teade').hidden=!yldviga;$('teade-tekst').textContent=yldviga;if(!D)return;$('sisu').hidden=false;
+  const pooleli=[...document.querySelectorAll('form[data-pakett],form[data-tahtajad],form[data-oskused]')];
   const [a,k]=kuu.split('-'),R=r=>D.mehed.filter(x=>x.roll===r),T=R('tootaja').sort((x,y)=>x.nimi.localeCompare(y.nimi,'et')),K=R('kandidaat').sort((x,y)=>(x.ankeet?.aeg||'')<(y.ankeet?.aeg||'')?1:-1),L=R('lopetanud');
   const koos=[...T,...L.filter(x=>x.tunnid.length)],V=tahele(T,L),Q=R('reserv');
   $('tahele').hidden=!V.length;$('tahele-read').innerHTML=V.map(([id,s,,w])=>`<div class="kirje" style="display:block"><button type="button" class="link" style="text-align:start;font-weight:500" data-t="mine" data-id="${esc(id)}">${esc(s)}</button>${(w||[]).map(([y,h])=>`<a class="link meelde" target="_blank" rel="noopener" href="${esc(h)}">${y}</a>`).join('')}</div>`).join('');
@@ -224,6 +225,7 @@ function joonista(){
   joonistaSoovitused();joonistaTooampsud();joonistaBaasTool();
   const O=otsing.toLowerCase();$('mehed').innerHTML=koos.filter(x=>(x.nimi+' '+x.klient).toLowerCase().includes(O)).map(mees).join('')||(O?'<p>Sellist ei leidnud.</p>':'')||'<p>Tööl ei ole praegu kedagi. Võta kandidaat tööle või lisa mees allpool.</p>';
   const muud=L.filter(x=>!x.tunnid.length);$('lopp-kast').hidden=!muud.length;$('lopp-nimi').textContent=`Lõpetanud (${muud.length})`;$('lopetanud').innerHTML=muud.map(mees).join('');
+  for(const f of pooleli){const u=[...document.forms].find(x=>JSON.stringify(x.dataset)===JSON.stringify(f.dataset));if(u)for(const e of f.elements){const n=e.id&&u.querySelector('#'+e.id);if(n){n.value=e.value;n.checked=e.checked}}}
 }
 document.addEventListener('toggle',e=>{const i=e.target.dataset?.id;if(i&&e.target.matches('.mees,.veel'))e.target.open?lahti.add(i):lahti.delete(i)},true);
 $('sisu').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const {t,id}=b.dataset;

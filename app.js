@@ -89,13 +89,14 @@ const m=location.hash.match(/^#([mea])=([0-9a-f]{40})(et|ru|en)?$/),ajutine=m?.[
 let S={ootel:{},...(ajutine?{}:RGK.loe())};
 if(m&&m[2]!==S.v&&!(m[1]==='a'&&S.v)){
   // Teise mehe link samas telefonis: eelmise mehe saatmata päevad jäävad alles ja lähevad oma nime alt.
-  const muud={...S.muud};if(S.v&&Object.keys(S.ootel).length)muud[S.v]=S.ootel;
-  S={v:m[2],ootel:muud[m[2]]||{},keel:ajutine?'et':m[3]||S.keel,j:S.j,muud};delete S.muud[m[2]]}
+  vahetaMees(m[2],ajutine?'et':m[3]||S.keel)}
+function vahetaMees(v,k){const muud={...S.muud},n=Object.keys(S.ootel).length;if(S.v&&n)muud[S.v]=S.ootel;
+  S={v,ootel:muud[v]||{},keel:k,j:S.j,muud,vana:n&&S.seis?{v:S.v,nimi:S.seis.nimi}:S.vana};delete S.muud[v]}
 if(location.hash)try{history.replaceState(null,'',location.pathname)}catch{}
 let keel=S.keel in T?S.keel:{et:'et',ru:'ru',uk:'ru',be:'ru'}[(navigator.language||'et').slice(0,2).toLowerCase()]||'en';
 let kuu=tana().slice(0,7),muudan=null,puudutatud=false,kustutan=null,avatud=tana(),vaade='',viga='',saadan=false,uuesti=false,kysitud=false,paigaldus=null,vorm,muuP=false,muuO=false,muuM=false;
 const t=()=>T[keel],nr=()=>({et:1,ru:2,en:3})[keel],silt=(r,k)=>V[r].find(x=>x[0]===k)?.[nr()]||'';
-const hoia=()=>ajutine||RGK.hoia({...S,keel}),seis=()=>S.seis||null;
+const hoia=()=>ajutine||RGK.hoia({...S,j:RGK.loe().j,keel}),seis=()=>S.seis||null;
 function elus(){const r=new Map((seis()?.tunnid||[]).map(k=>[k.id,k]));
   for(const [id,k] of Object.entries(S.ootel))k.kustuta?r.delete(id):r.set(id,{...k,id,ootab:true});
   return [...r.values()].sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:a.id<b.id?-1:1)}
@@ -117,9 +118,9 @@ async function sync(){
     const v=vastus;
     if(S.seis&&S.seis.roll!==v.roll||!S.seis)vaade='';
     S.seis=v;viga='';hoia();
-    for(const [k,o] of Object.entries(S.muud||{})){try{await RGK.kysi({a:'tunnid',v:k,kirjed:Object.entries(o).map(([id,x])=>({...x,id}))});delete S.muud[k];hoia()}catch(x){if(x.vastus){delete S.muud[k];hoia()}}}
+    for(const [k,o] of Object.entries(S.muud||{})){try{await RGK.kysi({a:'tunnid',v:k,kirjed:Object.entries(o).map(([id,x])=>({...x,id}))});delete S.muud[k];hoia()}catch(x){if(x.vastus&&['voti','roll'].includes(x.message)){if(x.message==='voti'&&S.vana?.v===k&&S.vana.nimi===v.nimi){Object.assign(S.ootel,o);uuesti=true}delete S.muud[k];hoia()}}}
   }catch(x){viga=x.vastus&&x.message==='voti'?'voti':'vork';
-    if(x.vastus&&x.message==='roll'&&S.seis){delete S.seis;hoia()}}
+    if(x.vastus&&x.message==='roll')try{const {ok,...v}=await RGK.kysi({a:'seis',v:S.v});S.seis=v;viga='';vaade='';hoia()}catch{}}
   saadan=false;kysitud=true;joonista(true);
   if(uuesti){uuesti=false;sync()}
 }
@@ -210,7 +211,7 @@ $('teine').onclick=()=>{uusVorm(vorm.paev);vorm.objekt='';puudutatud=true;puhast
 $('vorm').addEventListener('submit',e=>{e.preventDefault();
   const s=t(),vead=[],vig=(f,k,fook=f)=>{$('e-'+f).textContent=k?s[k]:'';if(k)vead.push(fook)};
   const p=$('paev').value,too=vorm.liik==='too',o=puhas(vorm.objekt),h=loeTunnid(vorm.tunnid),samal=elus().filter(k=>k.p===p&&k.id!==muudan&&k.liik==='too');
-  vig('paev',!p||p>tana()?'v_paev':lukus(p.slice(0,7))?'v_lukus':'');
+  vig('paev',!p||p>tana()?'v_paev':lukus(p.slice(0,7))||(seis()?.tunnid||[]).some(k=>k.id===muudan&&k.kinni)?'v_lukus':'');
   vig('objekt',!too?'':!o?'v_objekt':samal.some(k=>k.o.toLowerCase()===o.toLowerCase())?'v_topelt':'');
   vig('tunnid',!too?'':Number.isNaN(h)?'v_tunnid':samal.reduce((z,k)=>z+k.h,h)>24?'v_palju':'');
   vig('louna',too&&!vorm.louna?'v_louna':'','louna-sees');vig('pohjus',!too&&!vorm.pohjus?'v_pohjus':'','pohjus-haige');
@@ -235,6 +236,7 @@ const vli=(i,x,l='')=>`<div class="f"><label class="lab" for="${i}">${x}</label>
 function joonistaPakett(k){
   const s=t(),i=k.info,rida=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:'';
   const ametN={ru:AMET_RU,en:AMET_EN}[keel]?.[k.amet]||k.amet;
+  const vanad=[...$('sammud').querySelectorAll('input')];
   $('sammud').innerHTML=samm(1,k.andmed,s.s1,(k.andmed?`<p>${s.tehtudKp} ${kp(k.andmed)}</p>`:`<p>${s.s1p}</p>`)+(k.andmed&&!andmedLahti?(k.leping?'':`<button type="button" class="link" id="ava-andmed">${s.muudaAndmeid}</button>`):
     `<form id="andmed" novalidate style="margin-top:14px">${vli('a-nimi',s.a_nimi,`value="${esc(seis().nimi)}" maxlength="80"`)}${vli('a-ik',s.a_ik,'inputmode="decimal" maxlength="14"')}${vli('a-elu',s.a_elu,'maxlength="160"')}${vli('a-konto',s.a_konto,'maxlength="42" autocapitalize="characters"')}${vli('a-epost',s.a_epost,'inputmode="email" maxlength="120"')}${vali('luba',s.a_luba,[['ei',s.l_ei],['elamisluba',s.l_luba],['viisa',s.l_viisa]])}${vali('kaart',s.a_kaart,[['jah',s.jah],['ei',s.ei]])}${vli('a-riided',s.a_riided,'maxlength="60"')}${vali('maks',s.a_maks,[['jah',s.jah],['ei',s.ei]])}<p class="vaike">${s.lubaP}</p><p class="err" id="e-andmed" role="alert"></p><button class="btn pea" type="submit">${s.saadaAndmed}</button></form>`))
   +samm(2,k.leping,s.s2,`<p>${k.leping?s.s2t+' '+kp(k.leping):s.s2o}</p>`)
@@ -242,6 +244,7 @@ function joonistaPakett(k){
   +samm(4,k.loetud,s.s4,k.loetud?`<p>${s.s4t} ${kp(k.loetud)}</p><details><summary>${s.loe}</summary><ol>${s.juhised.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:`<ol>${s.juhised.map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="btn pea" id="loetud">${s.s4n}</button><p class="err" id="e-loetud" role="alert"></p>`)
   +samm(5,i,s.s5,`<dl>${rida(s.algus,(k.algus?kp(k.algus):'')+(i?.kell?` ${s.kell} ${i.kell}`:''))}${rida(s.ametS,ametN)}${i?rida(s.aadress,i.aadress)+rida(s.klient,i.klient)+rida(s.koht,i.koht)+rida(s.kontakt,i.kontakt):''}</dl><p>${i?s.kaasa+(k.rent?' '+s.rent:''):s.s5o}</p>`)
   +samm(6,k.juhend,s.s6,k.juhend?`<p>${kp(k.juhend)}, ${esc(k.juhendas)}</p>`:`<p>${s.s6o}</p>${i?juhLahti?`<form id="juh" novalidate style="margin-top:14px">${vli('j-kes',s.s6kes,'maxlength="80"')}<div class="f"><label class="lab" for="j-kp">${s.s6kp}</label><input id="j-kp" type="date" max="${tana()}" value="${tana()}"></div><p class="err" id="e-juh" role="alert"></p><button class="btn pea" type="submit">${s.s6n}</button></form>`:`<button type="button" class="btn" id="ava-juh">${s.s6n}</button>`:''}`);
+  for(const e of vanad){const r=e.type==='radio',u=r?$('sammud').querySelector(`input[name="${e.name}"][value="${e.value}"]`):$(e.id);if(u)r?u.checked=e.checked:u.value=e.value}
 }
 async function teeSamm(p,veakoht,nupp){nupp.disabled=true;$(veakoht).textContent='';
   try{const {ok,...v}=await RGK.kysi({...p,v:S.v});S.seis=v;hoia();return true}
@@ -299,8 +302,11 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();paigaldus=e;$('pai
 addEventListener('appinstalled',()=>{paigaldus=null;$('paigalda').hidden=true});
 $('paigalda-nupp').onclick=async()=>{const p=paigaldus;paigaldus=null;$('paigalda').hidden=true;await p?.prompt()};
 addEventListener('online',()=>sync());
-$('kleebi-vorm').addEventListener('submit',e=>{e.preventDefault();const x=$('kleebi-link').value.match(/#m=([0-9a-f]{40})(?![0-9a-f])/);if(!x){$('e-kleebi').textContent=t().kleebiV;return}S={v:x[1],ootel:{},keel,j:S.j,muud:S.muud};viga='';kysitud=false;vaade='';vorm=null;hoia();joonista();sync()});
+// Teine kaart samas telefonis võis vahepeal midagi salvestada.
+function loeUuesti(){const n=RGK.loe(),v=S.v;if(ajutine||!n.v)return;S={ootel:{},...n};if(S.v!==v)location.reload();else joonista(true)}
+addEventListener('storage',e=>{if(e.key==='rgk')loeUuesti()});
+$('kleebi-vorm').addEventListener('submit',e=>{e.preventDefault();const x=$('kleebi-link').value.match(/#m=([0-9a-f]{40})(?![0-9a-f])/);if(!x){$('e-kleebi').textContent=t().kleebiV;return}vahetaMees(x[1],keel);viga='';kysitud=false;vaade='';vorm=null;hoia();joonista();sync()});
 addEventListener('hashchange',()=>{if(/^#[me]=/.test(location.hash))location.reload()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=tana();if(n!==avatud){avatud=n;if(vorm&&!puudutatud){kuu=n.slice(0,7);valiPaev(n)}}sync()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;loeUuesti();const n=tana();if(n!==avatud){avatud=n;if(vorm&&!puudutatud){kuu=n.slice(0,7);valiPaev(n)}}sync()});
 hoia();joonista();sync();
 }
