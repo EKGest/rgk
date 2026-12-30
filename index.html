@@ -25,9 +25,10 @@
 <section id="ampsud" hidden><h2 data-t="ampsudH"></h2><p class="vaike" data-t="ampsudP"></p><div id="ampsud-read"></div></section>
 <div id="vaade-tunnid" hidden>
 <section id="lisa" tabindex="-1">
-<div class="f" id="puudu-paevad" hidden><p class="lab" data-t="puuduP"></p><div class="chips" id="puudu-read"></div></div>
 <h2 id="vormi-pealkiri"></h2>
 <form id="vorm" novalidate>
+<div id="koond" hidden><p class="koond-paev" id="koond-paev"></p><p id="koond-sisu"></p><p class="ok" id="koond-kirjas"></p></div>
+<div id="valjad">
 <div class="f"><p class="lab" id="paev-silt" data-t="paev"></p><div class="chips"><button type="button" id="tana" data-t="tana"></button><button type="button" id="eile" data-t="eile"></button><button type="button" id="muupaev" data-t="muupaev"></button></div><div id="paev-kast"><input type="date" id="paev" aria-labelledby="paev-silt"></div><p class="vaike" id="oo" data-t="oo" style="margin-top:6px"></p><p class="err" id="e-paev" role="alert"></p></div>
 <fieldset><legend data-t="mis"></legend><div class="chips" id="liik"></div></fieldset>
 <div id="too">
@@ -38,11 +39,14 @@
 <fieldset id="puudu" hidden><legend data-t="miks"></legend><div class="chips" id="pohjus"></div><p class="err" id="e-pohjus" role="alert"></p></fieldset>
 <button type="button" class="link" id="ava-markus" data-t="avaMarkus" style="margin-bottom:8px"></button>
 <div class="f" id="markus-kast" hidden><label class="lab" for="markus"><span data-t="markus"></span> <span class="opt" data-t="vaba"></span></label><input type="text" id="markus" maxlength="140" autocomplete="off"></div>
+</div>
 <button class="btn pea" type="submit" id="salvesta"></button>
+<div class="paar" id="koond-nupud" hidden><button class="btn" type="button" id="koond-muuda" data-t="muudaP"></button><button class="btn" type="button" id="koond-ei" data-t="eiTool"></button></div>
 <button class="btn" type="button" id="teine" data-t="teine" hidden></button>
 <p id="teade" role="status"></p>
 </form>
 <div id="haige" class="kast" hidden><h3 data-t="haigeH"></h3><ol><li data-t="haige1"></li><li data-t="haige2"></li></ol><a class="btn" href="tel:+37254740446" data-t="ohtRgk"></a><form id="haige-vorm" novalidate><label class="lab" for="haige-kp" data-t="haigeK"></label><input type="date" id="haige-kp"><p class="err" id="e-haige" role="alert"></p><button class="btn" type="submit" data-t="haigeS"></button></form><p id="haige-ok" role="status"></p></div>
+<div class="f" id="puudu-paevad" hidden><p class="lab" data-t="puuduP"></p><p class="vaike" id="mitu-abi" data-t="mituP" hidden></p><div class="chips" id="puudu-read"></div><div id="mitu" hidden><p id="mitu-sisu"></p><button type="button" class="btn pea" id="mitu-too"></button><button type="button" class="btn" id="mitu-haige"></button></div><button type="button" class="link" id="mitu-nupp"></button></div>
 </section>
 <section>
 <div class="kuu"><button type="button" class="nool" id="eelmine">‹</button><h2 id="kuu-nimi"></h2><button type="button" class="nool" id="jargmine">›</button></div>

@@ -123,3 +123,9 @@ dialog h2{margin:0;min-width:0;font-size:24px;overflow-wrap:break-word}dialog .u
 .kast{margin-top:20px;padding:16px;border-radius:6px;background:var(--soft)}
 .kast h3{margin:0 0 8px;font-size:19px;line-height:1.25}.kast ol{margin:0;padding-inline-start:22px}.kast li{margin-bottom:8px}.kast form{margin-top:18px}.kast>p{margin:14px 0 0;font-weight:600}.kast>p:empty,dialog>p:empty{display:none}
 .kirje.hada{border-inline-start:4px solid var(--bad);padding-inline-start:12px}
+/* Tavaline päev ühe reana */
+#koond{margin-bottom:14px}#koond p{margin:0}#koond .koond-paev{font:800 26px/1.2 Archivo,"Golos Text",Arial,sans-serif;margin-bottom:6px}#koond-sisu{font-size:19px;line-height:1.35;overflow-wrap:anywhere}#koond-kirjas:not(:empty){margin-top:6px}
+.paar{display:flex;gap:10px;margin-top:10px}.paar .btn{flex:1;margin:0}
+#mitu{margin-top:14px}#mitu p{margin:0 0 10px}#mitu .btn+.btn{margin-top:10px}#puudu-paevad{margin-top:22px}
+form[data-tund]:has(#h-liik option:not([value=too]):checked) .toos{display:none}
+.tab td[colspan]{white-space:normal;font-weight:400;padding:4px 0 14px;text-align:left}.tab td .link{min-height:40px;padding:6px 0 6px 12px}

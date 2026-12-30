@@ -1,5 +1,5 @@
 // Äpi failid on telefonis olemas ka levita. Uus versioon tuleb võrgust, kui see on käes.
-const NIMI = 'rgk-21', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'logo-192.png', 'karu-192.png', 'karu-mark.png', 'karu.svg'];
+const NIMI = 'rgk-22', FAILID = ['./', 'index.html', 'app.js', 'stiil.css', 'seaded.js', 'ankeet.html', 'juht.html', 'juht.js', 'klient.html', 'klient.js', 'juht.webmanifest', 'manifest.webmanifest', 'logo-192.png', 'karu-192.png', 'karu-mark.png', 'karu.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => /^rgk-\d+$/.test(x) && x !== NIMI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 let aeglane = 0; // kuni selle ajani võetakse failid kohe telefonist, muidu ootaks iga fail eraldi
