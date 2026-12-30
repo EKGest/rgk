@@ -111,3 +111,15 @@ textarea:focus-visible{outline:3px solid light-dark(#2f6382,#fff);outline-offset
 .taust li{margin-bottom:4px;overflow-wrap:anywhere}
 .mees .ok{font-weight:600}
 .nupud a.link{display:inline-flex;align-items:center;min-height:44px}
+/* Õnnetuse nupp on alati ekraani all, kirjutamise ajal eest ära. */
+#oht-riba{position:fixed;inset:auto 0 0;z-index:5;width:100%;min-height:48px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border:0;border-top:2px solid var(--bad);background:var(--bg);color:var(--bad);font:700 17px/1.2 Archivo,"Golos Text",Arial,sans-serif;cursor:pointer}
+#oht-riba:focus-visible{outline:3px solid var(--bad);outline-offset:-6px}
+body:has(input:is([type=text],[type=email]):focus) #oht-riba{display:none}
+.ribaga{padding-bottom:64px}html:has(.ribaga){scroll-padding-bottom:72px}
+dialog{width:min(100% - 24px,560px);max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:0;border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0d1418b3}
+dialog h2{margin:0;min-width:0;font-size:24px;overflow-wrap:break-word}dialog .ules .link{flex:none}dialog>p{margin:16px 0 0;font-weight:600}dialog form{margin-top:22px;border-top:1px solid var(--line)}
+.btn.hada{background:light-dark(#a3271b,#ff9d8c);border-color:light-dark(#a3271b,#ff9d8c)}
+.kast{margin-top:20px;padding:16px;border-radius:6px;background:var(--soft)}
+.kast h3{margin:0 0 8px;font-size:19px;line-height:1.25}.kast ol{margin:0;padding-inline-start:22px}.kast li{margin-bottom:8px}.kast form{margin-top:18px}.kast>p{margin:14px 0 0;font-weight:600}.kast>p:empty,dialog>p:empty{display:none}
+.kirje.hada{border-inline-start:4px solid var(--bad);padding-inline-start:12px}

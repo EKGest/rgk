@@ -42,6 +42,7 @@
 <button class="btn" type="button" id="teine" data-t="teine" hidden></button>
 <p id="teade" role="status"></p>
 </form>
+<div id="haige" class="kast" hidden><h3 data-t="haigeH"></h3><ol><li data-t="haige1"></li><li data-t="haige2"></li></ol><a class="btn" href="tel:+37254740446" data-t="ohtRgk"></a><form id="haige-vorm" novalidate><label class="lab" for="haige-kp" data-t="haigeK"></label><input type="date" id="haige-kp"><p class="err" id="e-haige" role="alert"></p><button class="btn" type="submit" data-t="haigeS"></button></form><p id="haige-ok" role="status"></p></div>
 </section>
 <section>
 <div class="kuu"><button type="button" class="nool" id="eelmine">‹</button><h2 id="kuu-nimi"></h2><button type="button" class="nool" id="jargmine">›</button></div>
@@ -54,6 +55,12 @@
 </div>
 <div id="vaade-pakett" hidden><section><h2 data-t="pakettH"></h2><div id="sammud"></div></section></div>
 </main>
+<button type="button" id="oht-riba" data-t="ohtN" hidden></button>
+<dialog id="oht" aria-labelledby="oht-h"><div class="ules"><h2 id="oht-h" data-t="ohtN"></h2><button type="button" class="link" id="oht-sulge" data-t="sulge"></button></div>
+<p data-t="oht1"></p><p id="oht-koht"><span data-t="ohtKoht"></span>: <b id="oht-aadress"></b></p><a class="btn pea hada" href="tel:112" data-t="oht112"></a>
+<p data-t="oht2"></p><a class="btn" href="tel:+37254740446" data-t="ohtRgk"></a>
+<form id="oht-vorm" novalidate><p data-t="oht3"></p><fieldset><legend data-t="ohtMis"></legend><div class="chips"><label><input type="radio" name="oht-liik" value="onnetus"><span data-t="ohtA"></span></label><label><input type="radio" name="oht-liik" value="oht"><span data-t="ohtB"></span></label></div></fieldset>
+<label class="lab" for="oht-tekst"><span data-t="ohtT"></span> <span class="opt" data-t="vaba"></span></label><input type="text" id="oht-tekst" maxlength="300" autocomplete="off"><p class="err" id="e-oht" role="alert"></p><button class="btn" type="submit" id="oht-saada" data-t="ohtS"></button></form><p id="oht-ok" role="status"></p></dialog>
 <footer class="in"><p class="vaike"><span data-t="kysimus"></span> <a href="https://wa.me/37254740446">+372 5474 0446</a></p><p class="vaike">RGK Karu Grupp OÜ</p></footer>
 <script src="seaded.js"></script>
 <script src="app.js"></script>

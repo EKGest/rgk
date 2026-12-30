@@ -1,5 +1,5 @@
 {
-const T={et:{tahtH:'Minu tähtajad',tahtLeping:'Tööleping kuni',tahtTervis:'Tervisekontroll hiljemalt',ampsudH:'Tööpakkumised',ampsudP:'„Võtan“ on soov. Kes tööle läheb, kinnitame meie.',ampsTyhi:'Praegu ei ole teile sobivat pakkumist.',naidis:'Näidis, päris tööd ei ole',votan:'Võtan',eisaa:'Ei saa',eisaaS:'Ei saa siiski',bruto:'€/h bruto',vaja:n=>`Töölisi vaja: ${n}`,as_soovin:'Soov on saadetud. Ootame kinnitust.',as_eisaa:'Vastasite, et ei saa.',as_valitud:'Olete valitud. Tulge kindlasti.',as_tais:'Seekord valiti teised.',as_tyhistatud:'Töö jäi ära.',ampsLabi:'See pakkumine ei ole enam avatud.',ampsValitud:'Olete juba valitud. Kui te ei saa tulla, helistage meile.',tunnidNupp:'Tunnid',pakettNupp:'Tööle asumine',kysimus:'Küsimuste korral kirjutage või helistage:',
+const T={et:{salvestaE:'Salvesta eilne päev',loppL:'Kui mõni päev on kirja panemata, lisage see siin. Saate seda teha kuni',eilaeku:n=>`Saatmata päevi: ${n}. Kirjutage meile.`,ohtN:'Õnnetus või oht',oht1:'Kui keegi on viga saanud või elu on ohus, helistage kohe 112.',oht112:'Helista 112',ohtKoht:'Teie objekt',oht2:'Siis helistage meile.',ohtRgk:'Helista RGK-le',oht3:'Saatke meile ka lühike teade.',ohtMis:'Mis juhtus?',ohtA:'Õnnetus',ohtB:'Ohtlik koht või töö',ohtT:'Paari sõnaga',ohtS:'Saada teade',ohtOk:'Teade on meil käes. Kui te ei ole veel helistanud, helistage kohe.',ohtV:'Teade ei läinud läbi. Helistage meile.',ohtVali:'Valige, mis juhtus.',sulge:'Sulge',haigeH:'Mida teha, kui olete haige',haige1:'Kui te ei ole meile veel öelnud, et tööle ei tule, helistage kohe.',haige2:'Võtke täna ühendust perearstiga ja küsige haigusleht. Kui perearsti ei ole, helistage nõuandetelefonile 1220.',haigeK:'Millal arvate, et tulete tagasi?',haigeS:'Saada kuupäev',haigeOk:'Aitäh! Kuupäev on kirjas. Saage terveks!',haigeV:'Valige homne või hilisem päev.',tahtH:'Minu tähtajad',tahtLeping:'Tööleping kuni',tahtTervis:'Tervisekontroll hiljemalt',ampsudH:'Tööpakkumised',ampsudP:'„Võtan“ on soov. Kes tööle läheb, kinnitame meie.',ampsTyhi:'Praegu ei ole teile sobivat pakkumist.',naidis:'Näidis, päris tööd ei ole',votan:'Võtan',eisaa:'Ei saa',eisaaS:'Ei saa siiski',bruto:'€/h bruto',vaja:n=>`Töölisi vaja: ${n}`,as_soovin:'Soov on saadetud. Ootame kinnitust.',as_eisaa:'Vastasite, et ei saa.',as_valitud:'Olete valitud. Tulge kindlasti.',as_tais:'Seekord valiti teised.',as_tyhistatud:'Töö jäi ära.',ampsLabi:'See pakkumine ei ole enam avatud.',ampsValitud:'Olete juba valitud. Kui te ei saa tulla, helistage meile.',tunnidNupp:'Tunnid',pakettNupp:'Tööle asumine',kysimus:'Küsimuste korral kirjutage või helistage:',
 paigaldaH:'Pange RGK telefoni',paigaldaP:'Siis avaneb see ikoonist ja töötab ka ilma levita.',paigaldaN:'Paigalda äpp',
 meeleN:'Tuleta mulle õhtul meelde',meeleP:'Kui tunnid on tööpäeva õhtul kirja panemata, tuleb telefoni teade.',meeleOn:'Meeldetuletus on sees.',meeleV:'Lülita välja',meeleViga:'Ei õnnestunud. Lubage telefonis RGK teavitused ja proovige uuesti.',
 teretulemast:'Tere tulemast',teretulemastP:'Kui otsite tööd, täitke ankeet. Kui juba töötate meie juures, avage isiklik link, mille me teile saatsime.',ankeetN:'Täida tööankeet',
@@ -22,7 +22,7 @@ s4:'Tööpäeva juhised',s4n:'Lugesin läbi ja sain aru',s4t:'Loetud',loe:'Loe j
 juhised:['Tulge õigeks ajaks. Kui jääte hiljaks või ei saa tulla, teatage meile enne tööpäeva algust.','Kandke objektil kiivrit, turvajalanõusid ja kõrgnähtavusriideid.','Alkoholi või narkootikume tarvitanuna tööle tulla ei tohi.','Pange tunnid iga päev siia äppi kirja. Kui objektil on ka paberist tunnileht, laske see kuu lõpus allkirjastada.','Kui töö on ohtlik, peatuge ja öelge töödejuhatajale. Õnnetuse korral helistage 112 ja siis meile.','Palga, puhkuse ja vabade päevade asjus kirjutage meile, mitte kliendile.'],
 s5:'Esimene tööpäev',s5o:'Koha, kellaaja ja kontakti näete siin siis, kui töö on kinnitatud.',algus:'Algus',klient:'Klient',aadress:'Objekt',ametS:'Töö',koht:'Kogunemine',kontakt:'Kontakt objektil',kaasa:'Võtke kaasa isikut tõendav dokument ja töötajakaart.',rent:'See on renditöö: teie tööandja oleme meie ja tööd juhib klient.',kell:'kell',
 s6:'Tööohutuse juhendamine objektil',s6o:'Tehakse enne töö algust. Ilma selleta tööd alustada ei tohi. Pärast juhendamist pange see siia kirja.',s6kes:'Kes juhendas?',s6kp:'Mis päeval?',s6n:'Mind juhendati',s6v:'Kirjutage juhendaja nimi ja õige päev.'},
-ru:{tahtH:'Мои сроки',tahtLeping:'Трудовой договор до',tahtTervis:'Медосмотр не позднее',ampsudH:'Предложения работы',ampsudP:'«Беру» означает желание. Кто выйдет на работу, подтверждаем мы.',ampsTyhi:'Сейчас нет подходящего для вас предложения.',naidis:'Пример, настоящей работы нет',votan:'Беру',eisaa:'Не могу',eisaaS:'Всё-таки не могу',bruto:'€/ч брутто',vaja:n=>`Нужно рабочих: ${n}`,as_soovin:'Ответ отправлен. Ждите подтверждения.',as_eisaa:'Вы ответили, что не можете.',as_valitud:'Вы выбраны. Обязательно приходите.',as_tais:'В этот раз выбрали других.',as_tyhistatud:'Работа отменена.',ampsLabi:'Это предложение уже закрыто.',ampsValitud:'Вас уже выбрали. Если не можете прийти, позвоните нам.',tunnidNupp:'Часы',pakettNupp:'Выход на работу',kysimus:'Если есть вопросы, пишите или звоните:',
+ru:{salvestaE:'Сохранить вчерашний день',loppL:'Если какой-то день не записан, добавьте его здесь. Это можно сделать до',eilaeku:n=>`Не отправлено дней: ${n}. Напишите нам.`,ohtN:'Травма или опасность',oht1:'Если кто-то пострадал или есть угроза жизни, сразу звоните 112.',oht112:'Позвонить 112',ohtKoht:'Ваш объект',oht2:'Потом позвоните нам.',ohtRgk:'Позвонить в RGK',oht3:'Отправьте нам также короткое сообщение.',ohtMis:'Что случилось?',ohtA:'Несчастный случай',ohtB:'Опасное место или работа',ohtT:'В двух словах',ohtS:'Отправить сообщение',ohtOk:'Сообщение получено. Если вы ещё не звонили, позвоните сейчас.',ohtV:'Сообщение не отправлено. Позвоните нам.',ohtVali:'Выберите, что случилось.',sulge:'Закрыть',haigeH:'Что делать, если вы заболели',haige1:'Если вы ещё не сообщили нам, что не выйдете на работу, позвоните сейчас.',haige2:'Сегодня же свяжитесь с семейным врачом и попросите больничный лист. Если семейного врача нет, позвоните на консультационную линию 1220.',haigeK:'Когда вы думаете вернуться?',haigeS:'Отправить дату',haigeOk:'Спасибо! Дата записана. Выздоравливайте!',haigeV:'Выберите завтрашний или более поздний день.',tahtH:'Мои сроки',tahtLeping:'Трудовой договор до',tahtTervis:'Медосмотр не позднее',ampsudH:'Предложения работы',ampsudP:'«Беру» означает желание. Кто выйдет на работу, подтверждаем мы.',ampsTyhi:'Сейчас нет подходящего для вас предложения.',naidis:'Пример, настоящей работы нет',votan:'Беру',eisaa:'Не могу',eisaaS:'Всё-таки не могу',bruto:'€/ч брутто',vaja:n=>`Нужно рабочих: ${n}`,as_soovin:'Ответ отправлен. Ждите подтверждения.',as_eisaa:'Вы ответили, что не можете.',as_valitud:'Вы выбраны. Обязательно приходите.',as_tais:'В этот раз выбрали других.',as_tyhistatud:'Работа отменена.',ampsLabi:'Это предложение уже закрыто.',ampsValitud:'Вас уже выбрали. Если не можете прийти, позвоните нам.',tunnidNupp:'Часы',pakettNupp:'Выход на работу',kysimus:'Если есть вопросы, пишите или звоните:',
 paigaldaH:'Установите RGK на телефон',paigaldaP:'Приложение откроется с иконки и будет работать даже без интернета.',paigaldaN:'Установить приложение',
 meeleN:'Напоминать мне вечером',meeleP:'Если вечером рабочего дня часы не записаны, на телефон придёт уведомление.',meeleOn:'Напоминание включено.',meeleV:'Выключить',meeleViga:'Не получилось. Разрешите уведомления RGK в телефоне и попробуйте ещё раз.',
 teretulemast:'Добро пожаловать',teretulemastP:'Если вы ищете работу, заполните анкету. Если уже работаете у нас, откройте личную ссылку, которую мы вам прислали.',ankeetN:'Заполнить анкету',
@@ -45,7 +45,7 @@ s4:'Правила рабочего дня',s4n:'Я всё прочитал(а) 
 juhised:['Приходите вовремя. Если опаздываете или не можете прийти, сообщите нам до начала рабочего дня.','На объекте носите каску, защитную обувь и сигнальную одежду.','Приходить на работу после алкоголя или наркотиков нельзя.','Записывайте часы в это приложение каждый день. Если на объекте есть бумажный табель, подпишите его в конце месяца.','Если работать опасно, остановитесь и скажите руководителю работ. При несчастном случае звоните 112, потом нам.','По вопросам зарплаты, отпуска и выходных пишите нам, а не клиенту.'],
 s5:'Первый рабочий день',s5o:'Место, время и контакт появятся здесь, когда работа будет подтверждена.',algus:'Начало',klient:'Клиент',aadress:'Объект',ametS:'Работа',koht:'Место сбора',kontakt:'Контакт на объекте',kaasa:'Возьмите с собой документ и карту работника (töötajakaart).',rent:'Это арендная работа: ваш работодатель мы, а работой руководит клиент.',kell:'в',
 s6:'Инструктаж по безопасности на объекте',s6o:'Проводится до начала работы. Без него начинать работу нельзя. После инструктажа отметьте это здесь.',s6kes:'Кто провёл инструктаж?',s6kp:'В какой день?',s6n:'Инструктаж проведён',s6v:'Напишите имя инструктора и правильный день.'},
-en:{tahtH:'My deadlines',tahtLeping:'Contract until',tahtTervis:'Health check by',ampsudH:'Job offers',ampsudP:'“I want it” is a request. We confirm who goes to work.',ampsTyhi:'There is no suitable offer for you right now.',naidis:'Example, not a real job',votan:'I want it',eisaa:'I cannot',eisaaS:'I cannot after all',bruto:'€/h gross',vaja:n=>`Workers needed: ${n}`,as_soovin:'Request sent. Wait for our confirmation.',as_eisaa:'You answered that you cannot.',as_valitud:'You are chosen. Please be there.',as_tais:'Others were chosen this time.',as_tyhistatud:'The job was cancelled.',ampsLabi:'This offer is no longer open.',ampsValitud:'You are already chosen. If you cannot come, call us.',tunnidNupp:'Hours',pakettNupp:'Starting work',kysimus:'If you have questions, write or call:',
+en:{salvestaE:'Save yesterday',loppL:'If a day is missing, add it here. You can do this until',eilaeku:n=>`Days not sent: ${n}. Write to us.`,ohtN:'Accident or danger',oht1:'If someone is hurt or a life is in danger, call 112 now.',oht112:'Call 112',ohtKoht:'Your site',oht2:'Then call us.',ohtRgk:'Call RGK',oht3:'Send us a short message as well.',ohtMis:'What happened?',ohtA:'Accident',ohtB:'Dangerous place or work',ohtT:'In a few words',ohtS:'Send the message',ohtOk:'We have your message. If you have not called yet, call now.',ohtV:'The message was not sent. Call us.',ohtVali:'Choose what happened.',sulge:'Close',haigeH:'What to do when you are sick',haige1:'If you have not told us yet that you are not coming to work, call now.',haige2:'Contact your family doctor today and ask for a sick leave certificate (haigusleht). If you do not have a family doctor, call the advice line 1220.',haigeK:'When do you think you will be back?',haigeS:'Send the date',haigeOk:'Thank you! The date is saved. Get well soon!',haigeV:'Choose tomorrow or a later day.',tahtH:'My deadlines',tahtLeping:'Contract until',tahtTervis:'Health check by',ampsudH:'Job offers',ampsudP:'“I want it” is a request. We confirm who goes to work.',ampsTyhi:'There is no suitable offer for you right now.',naidis:'Example, not a real job',votan:'I want it',eisaa:'I cannot',eisaaS:'I cannot after all',bruto:'€/h gross',vaja:n=>`Workers needed: ${n}`,as_soovin:'Request sent. Wait for our confirmation.',as_eisaa:'You answered that you cannot.',as_valitud:'You are chosen. Please be there.',as_tais:'Others were chosen this time.',as_tyhistatud:'The job was cancelled.',ampsLabi:'This offer is no longer open.',ampsValitud:'You are already chosen. If you cannot come, call us.',tunnidNupp:'Hours',pakettNupp:'Starting work',kysimus:'If you have questions, write or call:',
 paigaldaH:'Put RGK on your phone',paigaldaP:'It then opens from an icon and works without a signal too.',paigaldaN:'Install the app',
 meeleN:'Remind me in the evening',meeleP:'If your hours are not filled in on the evening of a working day, you get a notification on your phone.',meeleOn:'The reminder is on.',meeleV:'Turn off',meeleViga:'That did not work. Allow RGK notifications on your phone and try again.',
 teretulemast:'Welcome',teretulemastP:'If you are looking for work, fill in the form. If you already work with us, open the personal link we sent you.',ankeetN:'Fill in the job form',
@@ -100,6 +100,8 @@ const hoia=()=>ajutine||RGK.hoia({...S,j:RGK.loe().j,keel}),seis=()=>S.seis||nul
 function elus(){const r=new Map((seis()?.tunnid||[]).map(k=>[k.id,k]));
   for(const [id,k] of Object.entries(S.ootel))k.kustuta?r.delete(id):r.set(id,{...k,id,ootab:true});
   return [...r.values()].sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:a.id<b.id?-1:1)}
+// Lõpetanud mees saab veel mõne päeva puuduvaid tunde lisada.
+const lisada=()=>seis()?.roll==='lopetanud'&&!!seis().lisada,saabLisada=()=>seis()?.roll==='tootaja'||lisada();
 const lukus=q=>(seis()?.tunnid||[]).some(k=>k.kinni&&!k.kl&&k.p.startsWith(q));
 
 async function sync(){
@@ -126,7 +128,7 @@ async function sync(){
 }
 function joonistaSeis(){const s=t(),n=Object.keys(S.ootel).length;
   $('seis-nimi').textContent=S.v&&viga!=='voti'?seis()?.nimi||'':'';
-  $('seis-sync').textContent=!S.v||!seis()||viga==='voti'?'':saadan?s.saatmisel:n?s.ootab(n):viga?'':s.kohal}
+  $('seis-sync').textContent=!S.v||!seis()||viga==='voti'?'':saadan?s.saatmisel:n?viga!=='vork'&&seis().roll==='lopetanud'&&!lisada()?s.eilaeku(n):s.ootab(n):viga?'':s.kohal}
 // tasa: ainult andmed vahetuvad, pooleli vormi ei puututa
 function joonista(tasa){
   const s=t(),x=seis(),halb=viga==='voti',tootaja=!halb&&(x?.roll==='tootaja'||x?.roll==='lopetanud');
@@ -136,7 +138,7 @@ function joonista(tasa){
   joonistaSeis();
   const vv=halb?['vana','vanaP','']:!S.v?['teretulemast','teretulemastP','ankeetN']:!x?[kysitud?'ootan':'laen','','']:x.roll==='kandidaat'?['kasH','kasP','ankeetM']:x.roll==='lopetanud'?['lopp','loppP','ankeetM']:null;
   $('vastuvott').hidden=!vv;
-  if(vv){$('vv-pealkiri').textContent=s[vv[0]];$('vv-tekst').textContent=vv[1]?s[vv[1]]:'';$('vv-ankeet').hidden=!vv[2];$('vv-ankeet').textContent=vv[2]?s[vv[2]]:'';$('vv-ankeet').href='ankeet.html#'+keel;$('vv-abi').textContent=''}
+  if(vv){$('vv-pealkiri').textContent=s[vv[0]];$('vv-tekst').textContent=(vv[1]?s[vv[1]]:'')+(vv[0]==='lopp'&&lisada()?` ${s.loppL} ${kp(pluss(x.lopp,7))}.`:'');$('vv-ankeet').hidden=!vv[2];$('vv-ankeet').textContent=vv[2]?s[vv[2]]:'';$('vv-ankeet').href='ankeet.html#'+keel;$('vv-abi').textContent=''}
   $('juhile').hidden=ajutine||!S.j;
   $('kleebi').hidden=!!S.v&&!halb;
   $('paigalda').hidden=!paigaldus||!S.v;
@@ -149,8 +151,9 @@ function joonista(tasa){
   // Uus mees, kelle esimene tööpäev on ees: tunde veel ei ole vaja.
   const ees=pk&&pk.algus>tana()&&!elus().length;if(ees){vaade='pakett';$('vaated').hidden=true}
   $('vaade-tunnid').hidden=!tootaja||vaade!=='tunnid';$('vaade-pakett').hidden=!pk||vaade!=='pakett';
-  $('lisa').hidden=x?.roll!=='tootaja';
-  if(tootaja){if(!vorm)valiPaev(tana(),true);if(!tasa)puhastaVead();
+  $('lisa').hidden=!saabLisada();
+  $('oht-riba').hidden=$('oht').open||ajutine||halb||x?.roll!=='tootaja';document.body.classList.toggle('ribaga',!$('oht-riba').hidden);
+  if(tootaja){if(!vorm){const p=algPaev();kuu=p.slice(0,7);valiPaev(p,true)};if(!tasa)puhastaVead();
     if(tasa&&!puudutatud&&!muudan)uusVorm(vorm.paev);
     if(!tasa||!puudutatud)joonistaVorm();joonistaPuudu();joonistaKuu()}
   if(pk&&!(tasa&&$('sammud').contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName)))joonistaPakett(pk);
@@ -159,12 +162,12 @@ function joonista(tasa){
 /* ---- tunnid ---- */
 // Viimase 35 päeva tööpäevad (sama piir on serveris), mille kohta ei ole midagi kirjas. Loetakse esimesest kirjest või esimesest tööpäevast.
 function puuduvad(){const r=elus(),on=new Set(r.map(k=>k.p)),a=seis()?.pakett?.algus,esimene=[r[0]?.p,a].filter(Boolean).sort()[0],n=[];
-  if(!esimene||seis()?.roll!=='tootaja')return n;
-  for(let i=35;i>0;i--){const d=new Date();d.setDate(d.getDate()-i);const p=iso(d);if(p>=esimene&&!on.has(p)&&!RGK.vaba(p)&&!lukus(p.slice(0,7)))n.push(p)}return n}
+  if(!esimene||!saabLisada())return n;const lopp=lisada()?seis().lopp:'';
+  for(let i=35;i>0;i--){const d=new Date();d.setDate(d.getDate()-i);const p=iso(d);if(p>=esimene&&(!lopp||p<=lopp)&&!on.has(p)&&!RGK.vaba(p)&&!lukus(p.slice(0,7)))n.push(p)}return n}
 function joonistaPuudu(){const n=puuduvad();$('puudu-paevad').hidden=!n.length;$('puudu-read').innerHTML=n.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===vorm.paev}">${NADAL[keel][nadalapaev(p)]} ${kp(p).slice(0,5)}</button>`).join('')}
 function valikud(r,k){$(r).innerHTML=V[r].map(x=>`<label><input type="radio" name="${r}" id="${r}-${x[0]}" value="${x[0]}"${x[0]===k?' checked':''}><span>${x[nr()]}</span></label>`).join('')}
-function joonistaVorm(){const s=t();
-  $('vormi-pealkiri').textContent=muudan?s.muudan:s.uus;$('salvesta').textContent=muudan?s.salvestaM:s.salvesta;$('teine').hidden=!muudan;
+function joonistaVorm(){const s=t();if(haigeId&&muudan!==haigeId)naitaHaige('');
+  $('vormi-pealkiri').textContent=muudan?s.muudan:s.uus;$('salvesta').textContent=muudan?s.salvestaM:vorm.paev===eile()?s.salvestaE:s.salvesta;$('teine').hidden=!muudan;
   $('objekt').placeholder=s.objektP;$('maha').setAttribute('aria-label',s.maha);$('juurde').setAttribute('aria-label',s.juurde);
   $('paev').max=tana();$('paev').value=vorm.paev;
   $('tana').setAttribute('aria-pressed',vorm.paev===tana());$('eile').setAttribute('aria-pressed',vorm.paev===eile());
@@ -173,12 +176,12 @@ function joonistaVorm(){const s=t();
   for(const r in V)valikud(r,vorm[r]);liigiOsa();
   for(const i of ['objekt','tunnid','markus'])$(i).value=vorm[i];joonistaObjektid()}
 const liigiOsa=()=>{$('too').hidden=vorm.liik!=='too';$('puudu').hidden=vorm.liik!=='puudu'};
-function joonistaObjektid(){const o=[...new Set(elus().filter(k=>k.liik==='too').reverse().map(k=>k.o))].slice(0,4);
+function joonistaObjektid(){const o=[...new Set([paketiObjekt(vorm.paev),...elus().filter(k=>k.liik==='too').reverse().map(k=>k.o)].filter(Boolean))].slice(0,4);
   $('objektid').innerHTML=o.map(x=>`<button type="button" data-o="${esc(x)}" aria-pressed="${!muuO&&x===puhas(vorm.objekt)}">${esc(x)}</button>`).join('')+(o.length?`<button type="button" data-muu="1" aria-pressed="${muuO||!o.includes(puhas(vorm.objekt))}">${t().muuobjekt}</button>`:'');
   $('objekt').hidden=!!o.length&&!muuO&&o.includes(puhas(vorm.objekt))}
 const kuuSumma=r=>{const x=r.filter(k=>k.liik==='too');return [new Set(x.map(k=>k.p)).size,x.reduce((s,k)=>s+k.h,0)]};
 function joonistaKuu(){
-  const s=t(),[a,k]=kuu.split('-').map(Number),n=new Date(a,k,0).getDate(),ees=(new Date(a,k-1,1).getDay()+6)%7,tn=tana(),read=elus().filter(x=>x.p.startsWith(kuu)),kinni=lukus(kuu)||seis()?.roll!=='tootaja';
+  const s=t(),[a,k]=kuu.split('-').map(Number),n=new Date(a,k,0).getDate(),ees=(new Date(a,k-1,1).getDay()+6)%7,tn=tana(),read=elus().filter(x=>x.p.startsWith(kuu)),kinni=lukus(kuu)||!saabLisada();
   $('kuu-nimi').textContent=KUUD[keel][k-1]+' '+a;$('jargmine').disabled=kuu>=tn.slice(0,7);
   $('eelmine').setAttribute('aria-label',s.ek);$('jargmine').setAttribute('aria-label',s.jk);
   const [p,h]=kuuSumma(read);$('summa').textContent=read.length?s.kokku(p,arv(h)):s.tyhi;
@@ -192,22 +195,39 @@ function joonistaKuu(){
 <p>${x.liik==='too'?esc(x.o)+', '+(x.l==='sees'?s.lsees:s.lmaha):s.puudus+': '+silt('pohjus',x.r).toLowerCase()}</p>${x.m?`<p class="a">${esc(x.m)}</p>`:''}
 <div><span class="a">${x.viga?s.vigane:x.ootab?s.saatmata:x.kinni?s.kinni:s.saadetud}</span>${kinni||x.kinni?'':kustutan===x.id?`<button type="button" class="link" data-kindel="${id}">${s.kindel}</button><button type="button" class="link" data-jata="1">${s.katkesta}</button>`:`<button type="button" class="link" data-muuda="${id}">${s.muuda}</button><button type="button" class="link" data-kustuta="${id}">${s.kustuta}</button>`}</div></div>`}).join('')}
 const puhastaVead=()=>document.querySelectorAll('#vorm .err').forEach(e=>e.textContent='');
-const viimane=()=>elus().filter(k=>k.liik==='too').at(-1);
-function uusVorm(p){muuP=muuO=muuM=false;const v=viimane();muudan=null;puudutatud=false;vorm={paev:p,liik:'too',objekt:v?.o||'',tunnid:v?arv(v.h):'8',louna:v?.l||'',pohjus:'',markus:''}}
-function avaKirje(k){muuP=muuO=muuM=false;const v=viimane();muudan=k.id;puudutatud=false;vorm={paev:k.p,liik:k.liik,objekt:k.o||v?.o||'',tunnid:k.h?arv(k.h):'8',louna:k.l||v?.l||'',pohjus:k.r||'',markus:k.m||''}}
+const viimane=()=>elus().filter(k=>k.liik==='too').at(-1),pluss=(p,n)=>{const [a,k,d]=p.split('-').map(Number);return iso(new Date(a,k-1,d+n))};
+// Paketi aadress on objekti nimi alates paketi esimesest tööpäevast.
+function paketiObjekt(p){const k=seis()?.pakett;return k?.algus&&p>=k.algus&&k.info?.aadress?puhas(k.info.aadress).slice(0,80):''}
+// Objekt tuleb viimasest tööpäevast samal objektil. Kui vahepeal algas uus pakett, vana nime ei pakuta.
+function tavaObjekt(p){const a=seis()?.pakett?.algus||'',r=elus().filter(k=>k.liik==='too'&&(!a||(k.p>=a)===(p>=a))),v=r.at(-1);
+  return v?r.filter(k=>k.p===v.p).reduce((x,k)=>k.h>x.h?k:x).o:paketiObjekt(p)}
+// Tavalised tunnid: kõige sagedasem viimase kümne ühe objektiga päeva seas. Lühike või kahe objektiga päev neid ei muuda.
+function tavaTunnid(p){const P={};for(const k of elus())if(k.liik==='too')(P[k.p]??=[]).push(k.h);
+  const h=Object.keys(P).filter(d=>d!==p).sort().reverse().map(d=>P[d]).filter(x=>x.length===1).slice(0,10).map(x=>x[0]),n=x=>h.filter(y=>y===x).length;
+  const tava=h.length?h.reduce((a,x)=>n(x)>n(a)?x:a):8,jaab=tava-(P[p]||[]).reduce((z,x)=>z+x,0);return jaab>0?arv(jaab):''}
+// Hommikul on kirja panemata eilne päev see, mida mees tahab: nii läheb ka öövahetus õige päeva alla.
+let paevIse=false;
+function algPaev(){const e=eile(),r=elus(),on=p=>r.some(k=>k.p===p),a=[r[0]?.p,seis()?.pakett?.algus].filter(Boolean).sort()[0];paevIse=false;
+  if(lisada())return puuduvad().at(-1)||(r.at(-1)?.p??seis().lopp);
+  if(new Date().getHours()<12&&a&&e>=a&&!on(e)&&!on(tana())&&!lukus(e.slice(0,7))&&(!RGK.vaba(e)||RGK.vaba(tana()))){paevIse=true;return e}
+  return tana()}
+function uusVorm(p){muuP=muuO=muuM=false;const v=viimane();muudan=null;puudutatud=false;vorm={paev:p,liik:'too',objekt:tavaObjekt(p),tunnid:tavaTunnid(p),louna:v?.l||'',pohjus:'',markus:''}}
+function avaKirje(k){muuP=muuO=muuM=false;const v=viimane();muudan=k.id;puudutatud=false;vorm={paev:k.p,liik:k.liik,objekt:k.o||tavaObjekt(k.p),tunnid:k.h?arv(k.h):tavaTunnid(k.p),louna:k.l||v?.l||'',pohjus:k.r||'',markus:k.m||''}}
 function valiPaev(p,ara){const k=elus().find(x=>x.p===p);k?avaKirje(k):uusVorm(p);if(ara)return;puhastaVead();$('teade').textContent='';joonistaVorm();joonistaPuudu();joonistaKuu()}
 const keri=i=>{$(i).focus({preventScroll:true});$(i).scrollIntoView()};
 $('puudu-read').onclick=e=>{const p=e.target.dataset.p;if(p){kuu=p.slice(0,7);valiPaev(p)}};
-$('tana').onclick=()=>{kuu=tana().slice(0,7);valiPaev(tana())};$('eile').onclick=()=>{kuu=eile().slice(0,7);valiPaev(eile())};
+$('tana').onclick=()=>{paevIse=false;kuu=tana().slice(0,7);valiPaev(tana())};$('eile').onclick=()=>{paevIse=false;kuu=eile().slice(0,7);valiPaev(eile())};
 $('muupaev').onclick=()=>{muuP=true;joonistaVorm();$('paev').focus();try{$('paev').showPicker()}catch{}};
 $('ava-markus').onclick=()=>{muuM=true;$('markus-kast').hidden=false;$('ava-markus').hidden=true;$('markus').focus()};
-$('paev').onchange=()=>{const p=$('paev').value;if(!p)return;if((muudan||!puudutatud)&&p<=tana()){kuu=p.slice(0,7);valiPaev(p)}else{vorm.paev=p;puudutatud=true;puhastaVead();joonistaVorm()}};
-$('vorm').addEventListener('change',e=>{const r=e.target.name;if(!V[r])return;vorm[r]=e.target.value;puudutatud=true;liigiOsa();if($('e-'+r))$('e-'+r).textContent=''});
+$('paev').onchange=()=>{paevIse=false;const p=$('paev').value;if(!p)return;if((muudan||!puudutatud)&&p<=tana()){kuu=p.slice(0,7);valiPaev(p)}else{vorm.paev=p;puudutatud=true;puhastaVead();joonistaVorm()}};
+$('vorm').addEventListener('change',e=>{const r=e.target.name;if(!V[r])return;vorm[r]=e.target.value;puudutatud=true;liigiOsa();
+  // Kes hommikul märgib, et tööl ei ole, räägib tänasest päevast.
+  if(r==='liik'&&vorm.liik==='puudu'&&paevIse&&vorm.paev===eile()){paevIse=false;vorm.paev=tana();joonistaVorm();$('liik-puudu').focus()}if($('e-'+r))$('e-'+r).textContent=''});
 $('vorm').addEventListener('input',e=>{const i=e.target.id;if($('e-'+i))$('e-'+i).textContent='';if(['objekt','tunnid','markus'].includes(i)){vorm[i]=e.target.value;puudutatud=true;if(i==='objekt'){muuO=true;joonistaObjektid()}}});
 $('objektid').onclick=e=>{const b=e.target.closest('[data-o]');if(!b){if(e.target.dataset.muu){muuO=true;vorm.objekt=$('objekt').value='';joonistaObjektid();$('objekt').focus()}return}muuO=false;vorm.objekt=$('objekt').value=b.dataset.o;puudutatud=true;$('e-objekt').textContent='';joonistaObjektid()};
 function astu(d){const h=loeTunnid($('tunnid').value);vorm.tunnid=$('tunnid').value=arv(Number.isNaN(h)?8:Math.min(24,Math.max(.5,h+d)));puudutatud=true;$('e-tunnid').textContent=''}
 $('maha').onclick=()=>astu(-.5);$('juurde').onclick=()=>astu(.5);
-$('teine').onclick=()=>{uusVorm(vorm.paev);vorm.objekt='';puudutatud=true;puhastaVead();$('teade').textContent='';joonistaVorm();$('objekt').focus()};
+$('teine').onclick=()=>{uusVorm(vorm.paev);vorm.objekt='';muuO=true;puudutatud=true;puhastaVead();$('teade').textContent='';joonistaVorm();$('objekt').focus()};
 $('vorm').addEventListener('submit',e=>{e.preventDefault();
   const s=t(),vead=[],vig=(f,k,fook=f)=>{$('e-'+f).textContent=k?s[k]:'';if(k)vead.push(fook)};
   const p=$('paev').value,too=vorm.liik==='too',o=puhas(vorm.objekt),h=loeTunnid(vorm.tunnid),samal=elus().filter(k=>k.p===p&&k.id!==muudan&&k.liik==='too');
@@ -218,7 +238,7 @@ $('vorm').addEventListener('submit',e=>{e.preventDefault();
   if(vead.length){const x=$(vead[0]);x.focus({preventScroll:true});x.scrollIntoView({block:'center'});return}
   const uus={p,liik:vorm.liik,m:puhas(vorm.markus),...(too?{o,h,l:vorm.louna}:{r:vorm.pohjus})};
   const id=muudan||Date.now().toString(36)+'-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
-  S.ootel[id]=uus;hoia();avaKirje({...uus,id});kuu=p.slice(0,7);joonistaVorm();joonistaPuudu();joonistaKuu();$('teade').textContent=s.korras;sync()});
+  S.ootel[id]=uus;hoia();avaKirje({...uus,id});kuu=p.slice(0,7);joonistaVorm();joonistaPuudu();joonistaKuu();$('teade').textContent=s.korras;naitaHaige(uus.r==='haige'&&p>=eile()?id:'');sync()});
 function liigu(d){const [a,k]=kuu.split('-').map(Number);kuu=iso(new Date(a,k-1+d,1)).slice(0,7);kustutan=null;joonistaKuu()}
 $('eelmine').onclick=()=>liigu(-1);$('jargmine').onclick=()=>liigu(1);
 $('kalender').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;valiPaev(b.dataset.p);keri('lisa')};
@@ -227,6 +247,25 @@ $('loend').onclick=e=>{const d=e.target.dataset;
   else if(d.kustuta){kustutan=d.kustuta;joonistaKuu()}
   else if(d.jata){kustutan=null;joonistaKuu()}
   else if(d.kindel){const k=elus().find(x=>x.id===d.kindel);S.ootel[k.id]={p:k.p,kustuta:true};kustutan=null;if(muudan===k.id)uusVorm(vorm.paev);hoia();joonistaVorm();joonistaPuudu();joonistaKuu();$('teade').textContent=t().kustutatud;sync()}};
+
+// Haige mehe juhis. Tagasituleku kuupäev läheb selle päeva märkusesse, nii töötab see ka levita.
+let haigeId='';
+function naitaHaige(id){haigeId=id;$('haige').hidden=!id;$('e-haige').textContent=$('haige-ok').textContent='';if(id){$('haige-kp').min=pluss(tana(),1);$('haige-kp').value='';$('haige-vorm').hidden=false}}
+$('haige-vorm').addEventListener('submit',e=>{e.preventDefault();const k=elus().find(x=>x.id===haigeId),p=$('haige-kp').value;
+  if(!p||p<=tana()){$('e-haige').textContent=t().haigeV;return}if(!k)return;
+  S.ootel[k.id]={p:k.p,liik:'puudu',r:k.r,m:puhas(`tagasi ${kp(p)} ${(k.m||'').replace(/tagasi \d\d\.\d\d\.\d{4}/,'')}`).slice(0,140)};
+  hoia();vorm.markus=S.ootel[k.id].m;joonistaKuu();$('e-haige').textContent='';$('haige-vorm').hidden=true;$('haige-ok').textContent=t().haigeOk;sync()});
+
+/* ---- õnnetus või oht ---- */
+let ohtKord='';
+$('oht-riba').onclick=()=>{ohtKord=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');$('oht-vorm').reset();$('oht-vorm').hidden=false;$('oht-ok').textContent=$('e-oht').textContent='';
+  const p=tana(),a=paketiObjekt(p)||elus().filter(k=>k.liik==='too').at(-1)?.o||'';$('oht-koht').hidden=!a;$('oht-aadress').textContent=a;$('oht').showModal();$('oht-riba').hidden=true};
+$('oht').addEventListener('close',()=>joonista(true));$('oht-sulge').onclick=()=>$('oht').close();
+$('oht-vorm').addEventListener('submit',async e=>{e.preventDefault();const b=$('oht-saada'),liik=document.querySelector('[name=oht-liik]:checked')?.value;
+  $('e-oht').textContent=liik?'':t().ohtVali;if(!liik)return;b.disabled=true;
+  try{await RGK.kysi({a:'oht',v:S.v,kord:ohtKord,liik,tekst:$('oht-tekst').value,objekt:$('oht-aadress').textContent});$('oht-vorm').hidden=true;$('oht-ok').textContent=t().ohtOk}
+  catch{$('e-oht').textContent=t().ohtV}
+  b.disabled=false});
 
 /* ---- tööle asumine ---- */
 let andmedLahti=false,juhLahti=false;
@@ -307,6 +346,6 @@ function loeUuesti(){const n=RGK.loe(),v=S.v;if(ajutine||!n.v)return;S={ootel:{}
 addEventListener('storage',e=>{if(e.key==='rgk')loeUuesti()});
 $('kleebi-vorm').addEventListener('submit',e=>{e.preventDefault();const x=$('kleebi-link').value.match(/#m=([0-9a-f]{40})(?![0-9a-f])/);if(!x){$('e-kleebi').textContent=t().kleebiV;return}vahetaMees(x[1],keel);viga='';kysitud=false;vaade='';vorm=null;hoia();joonista();sync()});
 addEventListener('hashchange',()=>{if(/^#[me]=/.test(location.hash))location.reload()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;loeUuesti();const n=tana();if(n!==avatud){avatud=n;if(vorm&&!puudutatud){kuu=n.slice(0,7);valiPaev(n)}}sync()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;loeUuesti();const n=tana();if(n!==avatud){avatud=n;if(vorm&&!puudutatud){const p=algPaev();kuu=p.slice(0,7);valiPaev(p)}}sync()});
 hoia();joonista();sync();
 }
