@@ -91,12 +91,14 @@ function helistaVaade(m){
   var d=el('section',{c:'e'},[el('h3',{},x.firma),el('p',{},x.objekt),el('p',{c:'m'},['Pakkuda: '+x.paku,x.miks,x.kes?'Küsi: '+x.kes:'',x.kiri?'Kiri läks '+x.kiri+' päeva tagasi':'',x.eelmine?'Eelmine kõne: '+x.eelmine:''].filter(Boolean).join('. ')+'.'),el('a',{c:'tel',href:'tel:'+x.tel.replace(/[^\d+]/g,'')},'Helista '+x.tel)]);
   var n=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
   d.append(el('div',{c:'n'},[el('button',{onclick:t('huvitatud')},'Huvitatud'),el('button',{onclick:t('ei vastanud')},'Ei vastanud'),el('button',{onclick:t('hiljem',n)},'Kahe nädala pärast'),el('button',{c:'bad',onclick:function(){kinnitaAken(x.firma+' ei soovi?','Sellele firmale ei lähe enam ühtegi RGK kirja ega kõnet.','Jah, ei soovi',t('ei soovi'))}},'Ei soovi')]));m.append(d)})}
-function sponsoriVaade(m){var l=S.sponsorid||[],tana=S.nyyd.slice(0,10);function mitu(f){return l.filter(f).length}
+function sponsoriVaade(m){var k=S.sponsorid||[],o=k.filter(function(x){return x.etapp==='RGK'}),l=k.filter(function(x){return x.etapp!=='RGK'}),tana=S.nyyd.slice(0,10);function mitu(f){return l.filter(f).length}
  arvud([['Saadetud',mitu(function(x){return x.kiri})],['Ootab',mitu(function(x){return!x.kiri&&x.staatus==='ootab'})],['Vastanud',mitu(function(x){return x.vastus})]]);
- $('jarg').textContent='Kirjad lähevad sinu isiklikust Gmailist. Siin on seis, saatmist see leht ei tee.';
+ $('jarg').textContent='Sponsorite kirjad lähevad sinu isiklikust Gmailist. Siin on seis, saatmist see leht ei tee.';
  if(/^https:/.test(S.sponsorileht))m.append(el('p',{},el('a',{href:S.sponsorileht,target:'_blank',rel:'noopener'},'Loe sponsorite kirju')));
  var on=[];l.forEach(function(x){if(on.indexOf(x.etapp)<0)on.push(x.etapp)});
- on.forEach(function(e){var r=l.filter(function(x){return x.etapp===e}),d=el('section',{c:'e'},[el('h3',{},e.replace(/^S/,'')+'. etapp, '+r.length+(r.length===1?' ettevõte':' ettevõtet'))]);
+ if(o.length)on.unshift('RGK');
+ on.forEach(function(e){var R=e==='RGK',r=R?o:l.filter(function(x){return x.etapp===e}),d=el('section',{c:'e'},[el('h3',{},R?'RGK kirjad, '+r.length+(r.length===1?' ettevõte':' ettevõtet'):e.replace(/^S/,'')+'. etapp, '+r.length+(r.length===1?' ettevõte':' ettevõtet'))]);
+  if(R&&o.some(function(x){return!x.kiri&&x.staatus==='ootab'}))d.append(el('p',{},'Tekstid on RGK postkasti mustandites. Ära ei lähe enne, kui ütled „saada“.'));
   r.forEach(function(x){var s=x.vastus?'vastas: '+x.vastus:x.kiri?'saadetud '+kp(x.kiri):x.staatus==='ootab'?(x.paev?(x.paev<tana?'plaanis oli ':'plaanis ')+kp(x.paev):'kuupäeva ei ole'):x.staatus==='tingimus'?'ainult siis, kui varasem ettevõte ei vasta':x.staatus;
    d.append(el('div',{c:'f'},el('div',{},[el('b',{},x.firma),el('div',{c:'m'},s+(x.kanal==='vorm'?', nende kodulehe vorm':x.kanal==='helista'&&x.staatus==='ootab'?', enne helista':''))])))});m.append(d)});
  if(!l.length)m.append(el('p',{},'Sponsorite nimekirja ei ole.'))}
